@@ -1,5 +1,7 @@
+
 # ============================================================
 # pages/Historial.py
+# Historial de conciliaciones
 # ============================================================
 
 import json
@@ -32,21 +34,66 @@ HISTORIAL_DIR = ROOT_DIR / "historial"
 
 
 # ============================================================
+# ESTILOS MÍNIMOS
+# IMPORTANTE:
+# No se ocultan textos ni elementos de Streamlit.
+# ============================================================
+
+st.markdown(
+    """
+    <style>
+
+    .block-container {
+        max-width: 1400px;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    #MainMenu {
+        visibility: hidden;
+    }
+
+    footer {
+        visibility: hidden;
+    }
+
+    @media (max-width: 768px) {
+
+        .block-container {
+            padding-top: 1.5rem;
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+            padding-bottom: 2rem;
+        }
+
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
+# ============================================================
 # FUNCIONES
 # ============================================================
 
 def cargar_historial():
-    """Carga historial.json y devuelve una lista."""
+    """Carga historial.json."""
 
     if not ARCHIVO_HISTORIAL.exists():
         return []
 
     try:
+
         with open(
             ARCHIVO_HISTORIAL,
             "r",
             encoding="utf-8",
         ) as archivo:
+
             datos = json.load(archivo)
 
         if isinstance(datos, list):
@@ -55,21 +102,25 @@ def cargar_historial():
         return []
 
     except Exception as error:
+
         st.error(
             f"❌ Error leyendo historial.json: {error}"
         )
+
         return []
 
 
 def guardar_historial(historial):
-    """Guarda el historial en historial.json."""
+    """Guarda historial.json."""
 
     try:
+
         with open(
             ARCHIVO_HISTORIAL,
             "w",
             encoding="utf-8",
         ) as archivo:
+
             json.dump(
                 historial,
                 archivo,
@@ -80,29 +131,33 @@ def guardar_historial(historial):
         return True
 
     except OSError as error:
+
         st.error(
             f"❌ No se pudo guardar historial.json: {error}"
         )
+
         return False
 
 
 def obtener_entero(valor):
-    """Convierte un valor a entero de forma segura."""
+    """Convierte un valor a entero."""
 
     try:
         return int(valor or 0)
 
     except (TypeError, ValueError):
+
         return 0
 
 
 def obtener_decimal(valor):
-    """Convierte un valor a decimal de forma segura."""
+    """Convierte un valor a decimal."""
 
     try:
         return float(valor or 0)
 
     except (TypeError, ValueError):
+
         return 0.0
 
 
@@ -138,16 +193,15 @@ def conciliacion_correcta(registro):
 
 
 def obtener_ruta_excel(nombre_archivo):
-    """Obtiene la ruta segura del Excel asociado."""
+    """Obtiene la ruta segura del Excel."""
 
     if not nombre_archivo:
         return None
 
-    nombre_seguro = Path(
-        str(nombre_archivo)
-    ).name
-
-    return HISTORIAL_DIR / nombre_seguro
+    return (
+        HISTORIAL_DIR
+        / Path(str(nombre_archivo)).name
+    )
 
 
 def cargar_excel_historial(nombre_archivo):
@@ -158,12 +212,14 @@ def cargar_excel_historial(nombre_archivo):
     )
 
     if ruta_excel is None:
+
         return (
             None,
             "No hay archivo asociado.",
         )
 
     if not ruta_excel.exists():
+
         return (
             None,
             "El Excel asociado ya no existe "
@@ -171,6 +227,7 @@ def cargar_excel_historial(nombre_archivo):
         )
 
     try:
+
         hojas = pd.read_excel(
             ruta_excel,
             sheet_name=None,
@@ -179,6 +236,7 @@ def cargar_excel_historial(nombre_archivo):
         return hojas, None
 
     except Exception as error:
+
         return (
             None,
             f"No se pudo leer el Excel: {error}",
@@ -199,22 +257,23 @@ def eliminar_excel(nombre_archivo):
         return True
 
     try:
+
         if ruta_excel.exists():
             ruta_excel.unlink()
 
         return True
 
     except OSError as error:
+
         st.error(
             f"❌ No se pudo eliminar el Excel: {error}"
         )
+
         return False
 
 
-def sincronizar_sesion_al_eliminar(
-    nombre_excel,
-):
-    """Limpia datos de sesión relacionados con el archivo eliminado."""
+def sincronizar_sesion_al_eliminar(nombre_excel):
+    """Limpia datos relacionados de session_state."""
 
     archivo_actual = st.session_state.get(
         "ultima_conciliacion_archivo"
@@ -238,32 +297,41 @@ def sincronizar_sesion_al_eliminar(
     ]
 
     for clave in claves:
+
         st.session_state.pop(
             clave,
             None,
         )
 
 
+# ============================================================
+# MOSTRAR DETALLE DEL EXCEL
+# ============================================================
+
 def mostrar_detalle_excel(
     nombre_excel,
     numero_conciliacion,
 ):
-    """Muestra el contenido del Excel asociado."""
+    """Muestra el contenido del Excel."""
 
     hojas, error = cargar_excel_historial(
         nombre_excel
     )
 
     if error:
+
         st.warning(
             f"⚠️ {error}"
         )
+
         return
 
     if not hojas:
+
         st.info(
             "ℹ️ El Excel no contiene hojas con información."
         )
+
         return
 
     st.subheader(
@@ -271,7 +339,10 @@ def mostrar_detalle_excel(
     )
 
     st.caption(
-        f"Conciliación #{numero_conciliacion} · "
+        f"Conciliación #{numero_conciliacion}"
+    )
+
+    st.caption(
         f"Archivo: {nombre_excel}"
     )
 
@@ -287,18 +358,18 @@ def mostrar_detalle_excel(
 
         resumen_df = hojas["Resumen"]
 
-        if not resumen_df.empty:
+        if resumen_df.empty:
+
+            st.info(
+                "La hoja Resumen está vacía."
+            )
+
+        else:
 
             st.dataframe(
                 resumen_df,
                 width="stretch",
                 hide_index=True,
-            )
-
-        else:
-
-            st.info(
-                "La hoja Resumen está vacía."
             )
 
     # --------------------------------------------------------
@@ -333,10 +404,6 @@ def mostrar_detalle_excel(
 
     if not nombres_tabs:
         return
-
-    # --------------------------------------------------------
-    # TABS
-    # --------------------------------------------------------
 
     st.markdown(
         "#### 📋 Información detallada"
@@ -377,7 +444,7 @@ def mostrar_detalle_excel(
 
 
 # ============================================================
-# ENCABEZADO
+# TÍTULO
 # ============================================================
 
 st.title(
@@ -419,10 +486,7 @@ if not historial:
 # RESUMEN GENERAL
 # ============================================================
 
-total_conciliaciones = len(
-    historial
-)
-
+total_conciliaciones = len(historial)
 
 total_facturas = sum(
     obtener_entero(
@@ -434,7 +498,6 @@ total_facturas = sum(
     for registro in historial
 )
 
-
 total_pagos = sum(
     obtener_entero(
         registro.get(
@@ -444,7 +507,6 @@ total_pagos = sum(
     )
     for registro in historial
 )
-
 
 total_conciliados = sum(
     obtener_entero(
@@ -456,7 +518,6 @@ total_conciliados = sum(
     for registro in historial
 )
 
-
 total_sin_factura = sum(
     obtener_entero(
         registro.get(
@@ -466,7 +527,6 @@ total_sin_factura = sum(
     )
     for registro in historial
 )
-
 
 total_facturado = sum(
     obtener_decimal(
@@ -478,7 +538,6 @@ total_facturado = sum(
     for registro in historial
 )
 
-
 total_pagos_banco = sum(
     obtener_decimal(
         registro.get(
@@ -488,7 +547,6 @@ total_pagos_banco = sum(
     )
     for registro in historial
 )
-
 
 diferencia_acumulada = sum(
     obtener_decimal(
@@ -511,12 +569,13 @@ st.caption(
 
 
 # ============================================================
-# MÉTRICAS RESUMEN
+# MÉTRICAS DEL RESUMEN
 # ============================================================
 
 col1, col2, col3, col4 = st.columns(4)
 
 with col1:
+
     st.metric(
         "📚 Conciliaciones",
         formatear_numero(
@@ -525,6 +584,7 @@ with col1:
     )
 
 with col2:
+
     st.metric(
         "📄 Facturas",
         formatear_numero(
@@ -533,6 +593,7 @@ with col2:
     )
 
 with col3:
+
     st.metric(
         "🏦 Pagos banco",
         formatear_numero(
@@ -541,6 +602,7 @@ with col3:
     )
 
 with col4:
+
     st.metric(
         "✅ Conciliados",
         formatear_numero(
@@ -552,6 +614,7 @@ with col4:
 col5, col6, col7, col8 = st.columns(4)
 
 with col5:
+
     st.metric(
         "⚠️ Sin factura",
         formatear_numero(
@@ -560,6 +623,7 @@ with col5:
     )
 
 with col6:
+
     st.metric(
         "💰 Total facturado",
         formatear_dinero(
@@ -568,6 +632,7 @@ with col6:
     )
 
 with col7:
+
     st.metric(
         "💳 Pagos bancarios",
         formatear_dinero(
@@ -576,6 +641,7 @@ with col7:
     )
 
 with col8:
+
     st.metric(
         "🔎 Diferencia acumulada",
         formatear_dinero(
@@ -604,9 +670,7 @@ with filtro_col1:
 
     busqueda = st.text_input(
         "Buscar",
-        placeholder=(
-            "Fecha, número o nombre de Excel..."
-        ),
+        placeholder="Fecha, número o nombre de Excel...",
         key="historial_busqueda",
     )
 
@@ -637,15 +701,13 @@ with filtro_col3:
 
 
 # ============================================================
-# FILTRAR
+# FILTRAR HISTORIAL
 # ============================================================
 
 historial_filtrado = []
 
 
-for indice, registro in enumerate(
-    historial
-):
+for indice, registro in enumerate(historial):
 
     texto_busqueda = (
         f"{registro.get('fecha', '')} "
@@ -666,12 +728,14 @@ for indice, registro in enumerate(
         filtro_estado == "Correctas"
         and not correcta
     ):
+
         continue
 
     if (
         filtro_estado == "Con diferencias"
         and correcta
     ):
+
         continue
 
     historial_filtrado.append(
@@ -692,10 +756,8 @@ if filtro_orden == "Más recientes":
 # ============================================================
 
 st.caption(
-    f"Mostrando "
-    f"{len(historial_filtrado):,} "
-    f"de "
-    f"{len(historial):,} conciliaciones."
+    f"Mostrando {len(historial_filtrado):,} "
+    f"de {len(historial):,} conciliaciones."
 )
 
 
@@ -721,7 +783,7 @@ st.subheader(
 
 
 # ============================================================
-# RECORRER HISTORIAL
+# TARJETAS DE CONCILIACIONES
 # ============================================================
 
 for indice_real, registro in historial_filtrado:
@@ -740,55 +802,49 @@ for indice_real, registro in historial_filtrado:
         registro
     )
 
-    correcta = (
-        abs(diferencia) < 0.01
-    )
+    correcta = abs(diferencia) < 0.01
 
     numero = indice_real + 1
 
-    # --------------------------------------------------------
-    # CONTENEDOR
-    # --------------------------------------------------------
 
-    with st.container(
-        border=True
-    ):
+    # ========================================================
+    # CONTENEDOR
+    # ========================================================
+
+    with st.container(border=True):
 
         # ----------------------------------------------------
         # CABECERA
         # ----------------------------------------------------
 
-        col_titulo, col_estado = st.columns(
-            [4, 1]
+        st.subheader(
+            f"📊 Conciliación #{numero}"
         )
 
-        with col_titulo:
+        st.caption(
+            f"🕐 {fecha}"
+        )
 
-            st.subheader(
-                f"📊 Conciliación #{numero}"
+        if correcta:
+
+            st.success(
+                "🟢 CORRECTA"
             )
 
-            st.caption(
-                f"🕐 {fecha}"
+        else:
+
+            st.warning(
+                "🟠 CON DIFERENCIAS"
             )
 
-        with col_estado:
-
-            if correcta:
-
-                st.success(
-                    "🟢 CORRECTA"
-                )
-
-            else:
-
-                st.warning(
-                    "🟠 CON DIFERENCIAS"
-                )
 
         # ----------------------------------------------------
-        # ESTADÍSTICAS
+        # CANTIDADES
         # ----------------------------------------------------
+
+        st.markdown(
+            "#### 📦 Cantidades"
+        )
 
         col1, col2, col3, col4 = st.columns(4)
 
@@ -840,12 +896,13 @@ for indice_real, registro in historial_filtrado:
                 ),
             )
 
+
         # ----------------------------------------------------
         # IMPORTES
         # ----------------------------------------------------
 
         st.markdown(
-            "**💰 Importes**"
+            "#### 💰 Importes"
         )
 
         col1, col2, col3 = st.columns(3)
@@ -883,33 +940,34 @@ for indice_real, registro in historial_filtrado:
                 ),
             )
 
+
         # ----------------------------------------------------
-        # ESTADO
+        # MENSAJE DE ESTADO
         # ----------------------------------------------------
 
         if correcta:
 
             st.success(
                 "🟢 Conciliación correcta — "
-                f"Diferencia: "
-                f"{formatear_dinero(diferencia)}"
+                f"Diferencia: {formatear_dinero(diferencia)}"
             )
 
         else:
 
             st.warning(
                 "🟠 Existen diferencias — "
-                f"Diferencia: "
-                f"{formatear_dinero(diferencia)}"
+                f"Diferencia: {formatear_dinero(diferencia)}"
             )
 
+
         # ----------------------------------------------------
-        # ARCHIVO EXCEL
+        # EXCEL
         # ----------------------------------------------------
 
         ruta_excel = obtener_ruta_excel(
             nombre_excel
         )
+
 
         if (
             nombre_excel
@@ -926,6 +984,7 @@ for indice_real, registro in historial_filtrado:
 
                     contenido_excel = archivo.read()
 
+
                 st.download_button(
                     label="📥 Descargar Excel",
                     data=contenido_excel,
@@ -935,8 +994,7 @@ for indice_real, registro in historial_filtrado:
                         "spreadsheetml.sheet"
                     ),
                     key=(
-                        f"download_historial_"
-                        f"{indice_real}"
+                        f"download_historial_{indice_real}"
                     ),
                     width="stretch",
                 )
@@ -950,8 +1008,8 @@ for indice_real, registro in historial_filtrado:
         elif nombre_excel:
 
             st.warning(
-                "⚠️ El registro existe, pero el Excel "
-                "asociado ya no está en la carpeta historial."
+                "⚠️ El registro existe, pero el Excel asociado "
+                "ya no está en la carpeta historial."
             )
 
         else:
@@ -961,60 +1019,92 @@ for indice_real, registro in historial_filtrado:
                 "un archivo Excel asociado."
             )
 
+
         # ----------------------------------------------------
         # ACCIONES
         # ----------------------------------------------------
 
         st.markdown(
-            "**⚙️ Acciones**"
+            "#### ⚙️ Acciones"
         )
 
-        col_detalle, col_eliminar = st.columns(
-            2
-        )
-
-        # ----------------------------------------------------
-        # DETALLE
-        # ----------------------------------------------------
 
         detalle_estado_key = (
             f"detalle_abierto_{indice_real}"
         )
 
-        detalle_boton_key = (
-            f"btn_detalle_{indice_real}"
+        confirmar_key = (
+            f"confirmar_eliminar_{indice_real}"
         )
+
+
+        col_detalle, col_eliminar = st.columns(2)
+
+
+        # ====================================================
+        # DETALLE
+        # ====================================================
 
         with col_detalle:
 
-            texto_boton = (
-                "🔽 Ocultar detalle"
-                if st.session_state.get(
-                    detalle_estado_key,
-                    False,
-                )
-                else
-                "🔍 Ver detalle"
+            detalle_abierto = st.session_state.get(
+                detalle_estado_key,
+                False,
             )
 
-            if st.button(
-                texto_boton,
-                key=detalle_boton_key,
-                width="stretch",
-            ):
+            if detalle_abierto:
+
+                boton_detalle = st.button(
+                    "🔽 Ocultar detalle",
+                    key=f"btn_detalle_{indice_real}",
+                    width="stretch",
+                )
+
+            else:
+
+                boton_detalle = st.button(
+                    "🔍 Ver detalle",
+                    key=f"btn_detalle_{indice_real}",
+                    width="stretch",
+                )
+
+
+            if boton_detalle:
 
                 st.session_state[
                     detalle_estado_key
-                ] = not st.session_state.get(
-                    detalle_estado_key,
-                    False,
-                )
+                ] = not detalle_abierto
 
                 st.rerun()
 
-        # ----------------------------------------------------
+
+        # ====================================================
+        # ELIMINAR
+        # ====================================================
+
+        with col_eliminar:
+
+            if not st.session_state.get(
+                confirmar_key,
+                False,
+            ):
+
+                if st.button(
+                    "🗑️ Eliminar conciliación",
+                    key=f"eliminar_{indice_real}",
+                    width="stretch",
+                ):
+
+                    st.session_state[
+                        confirmar_key
+                    ] = True
+
+                    st.rerun()
+
+
+        # ====================================================
         # MOSTRAR DETALLE
-        # ----------------------------------------------------
+        # ====================================================
 
         if st.session_state.get(
             detalle_estado_key,
@@ -1028,39 +1118,10 @@ for indice_real, registro in historial_filtrado:
                 numero_conciliacion=numero,
             )
 
-        # ----------------------------------------------------
-        # ELIMINAR
-        # ----------------------------------------------------
 
-        confirmar_key = (
-            f"confirmar_eliminar_{indice_real}"
-        )
-
-        with col_eliminar:
-
-            if not st.session_state.get(
-                confirmar_key,
-                False,
-            ):
-
-                if st.button(
-                    "🗑️ Eliminar conciliación",
-                    key=(
-                        f"eliminar_"
-                        f"{indice_real}"
-                    ),
-                    width="stretch",
-                ):
-
-                    st.session_state[
-                        confirmar_key
-                    ] = True
-
-                    st.rerun()
-
-        # ----------------------------------------------------
-        # CONFIRMACIÓN
-        # ----------------------------------------------------
+        # ====================================================
+        # CONFIRMACIÓN DE ELIMINACIÓN
+        # ====================================================
 
         if st.session_state.get(
             confirmar_key,
@@ -1072,36 +1133,28 @@ for indice_real, registro in historial_filtrado:
                 "del historial y su Excel asociado."
             )
 
-            col_confirmar, col_cancelar = st.columns(
-                2
-            )
+
+            col_confirmar, col_cancelar = st.columns(2)
+
 
             with col_confirmar:
 
                 confirmar = st.button(
                     "✅ Sí, eliminar",
-                    key=(
-                        f"confirmar_si_"
-                        f"{indice_real}"
-                    ),
+                    key=f"confirmar_si_{indice_real}",
                     type="primary",
                     width="stretch",
                 )
+
 
             with col_cancelar:
 
                 cancelar = st.button(
                     "❌ Cancelar",
-                    key=(
-                        f"confirmar_no_"
-                        f"{indice_real}"
-                    ),
+                    key=f"confirmar_no_{indice_real}",
                     width="stretch",
                 )
 
-            # ------------------------------------------------
-            # CANCELAR
-            # ------------------------------------------------
 
             if cancelar:
 
@@ -1112,9 +1165,6 @@ for indice_real, registro in historial_filtrado:
 
                 st.rerun()
 
-            # ------------------------------------------------
-            # CONFIRMAR ELIMINACIÓN
-            # ------------------------------------------------
 
             if confirmar:
 
@@ -1131,11 +1181,11 @@ for indice_real, registro in historial_filtrado:
 
                     st.stop()
 
-                registro_eliminado = (
-                    historial[
-                        indice_real
-                    ]
-                )
+
+                registro_eliminado = historial[
+                    indice_real
+                ]
+
 
                 nombre_excel_eliminar = (
                     registro_eliminado.get(
@@ -1143,6 +1193,7 @@ for indice_real, registro in historial_filtrado:
                         "",
                     )
                 )
+
 
                 # --------------------------------------------
                 # ELIMINAR EXCEL
@@ -1152,16 +1203,19 @@ for indice_real, registro in historial_filtrado:
                     nombre_excel_eliminar
                 )
 
+
                 if not excel_eliminado:
                     st.stop()
 
+
                 # --------------------------------------------
-                # ELIMINAR REGISTRO
+                # ELIMINAR DEL HISTORIAL
                 # --------------------------------------------
 
                 historial.pop(
                     indice_real
                 )
+
 
                 if guardar_historial(
                     historial
@@ -1177,8 +1231,7 @@ for indice_real, registro in historial_filtrado:
                     )
 
                     st.success(
-                        "✅ Conciliación eliminada "
-                        "correctamente."
+                        "✅ Conciliación eliminada correctamente."
                     )
 
                     st.rerun()
@@ -1226,3 +1279,4 @@ with st.expander(
 st.caption(
     "Historial de conciliaciones · Sistema de conciliación"
 )
+
