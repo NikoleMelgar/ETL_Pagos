@@ -3,12 +3,12 @@
 # pages/Historial.py
 # ============================================================
 
-import html
 import json
+import html
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
+import pandas as pd
 
 
 # ============================================================
@@ -48,9 +48,9 @@ st.markdown(
         padding-right: 0.75rem;
     }
 
-    /* -------------------------------------------------------
+    /* ======================================================
        HERO
-       ------------------------------------------------------- */
+       ====================================================== */
 
     .hero {
         background: linear-gradient(
@@ -89,12 +89,13 @@ st.markdown(
         color: #64748b;
         font-size: 0.98rem;
         line-height: 1.55;
-        max-width: 800px;
+        max-width: 850px;
     }
 
-    /* -------------------------------------------------------
+
+    /* ======================================================
        TÍTULOS DE SECCIÓN
-       ------------------------------------------------------- */
+       ====================================================== */
 
     .section-title {
         font-size: 1.35rem;
@@ -108,13 +109,14 @@ st.markdown(
     .section-description {
         color: #64748b;
         font-size: 0.88rem;
-        line-height: 1.45;
+        line-height: 1.5;
         margin-bottom: 1rem;
     }
 
-    /* -------------------------------------------------------
+
+    /* ======================================================
        TARJETAS KPI
-       ------------------------------------------------------- */
+       ====================================================== */
 
     .kpi-card {
         height: 100%;
@@ -144,11 +146,12 @@ st.markdown(
         text-transform: uppercase;
         letter-spacing: 0.035em;
         margin-bottom: 0.25rem;
+        line-height: 1.3;
     }
 
     .kpi-value {
         color: #0f172a;
-        font-size: 1.35rem;
+        font-size: 1.45rem;
         font-weight: 800;
         line-height: 1.25;
         overflow-wrap: anywhere;
@@ -156,18 +159,22 @@ st.markdown(
     }
 
     .kpi-money {
-        font-size: 1.12rem;
+        font-size: 1.15rem;
     }
 
-    /* -------------------------------------------------------
-       TARJETA DE CONCILIACIÓN
-       ------------------------------------------------------- */
+
+    /* ======================================================
+       TARJETA DE HISTORIAL
+       ====================================================== */
 
     .historial-card {
         background: #ffffff;
+
         border: 1px solid #e5e7eb;
         border-radius: 18px;
-        padding: 1.1rem;
+
+        padding: 1.15rem;
+
         margin-bottom: 1rem;
 
         box-shadow:
@@ -179,49 +186,46 @@ st.markdown(
         font-size: 1.05rem;
         font-weight: 800;
         line-height: 1.3;
+        margin-bottom: 0.2rem;
     }
 
     .historial-card-date {
         color: #64748b;
         font-size: 0.82rem;
-        margin-top: 0.25rem;
-    }
-
-    .historial-file {
-        color: #475569;
-        font-size: 0.82rem;
         line-height: 1.4;
-        overflow-wrap: anywhere;
-        word-break: break-word;
+        margin-bottom: 0.9rem;
     }
 
-    /* -------------------------------------------------------
-       FILTROS
-       ------------------------------------------------------- */
 
-    .filter-box {
+    /* ======================================================
+       INFORMACIÓN
+       ====================================================== */
+
+    .info-box {
         background: #f8fafc;
         border: 1px solid #e2e8f0;
-        border-radius: 18px;
-        padding: 1rem;
+        border-radius: 16px;
+        padding: 1rem 1.1rem;
         margin-bottom: 1rem;
     }
 
-    /* -------------------------------------------------------
-       DETALLE
-       ------------------------------------------------------- */
-
-    .detail-title {
-        color: #334155;
+    .info-title {
+        color: #0f172a;
         font-size: 0.95rem;
         font-weight: 800;
-        margin-top: 0.8rem;
-        margin-bottom: 0.3rem;
+        margin-bottom: 0.35rem;
     }
 
-    /* -------------------------------------------------------
+    .info-text {
+        color: #64748b;
+        font-size: 0.84rem;
+        line-height: 1.5;
+    }
+
+
+    /* ======================================================
        RESPONSIVE
-       ------------------------------------------------------- */
+       ====================================================== */
 
     @media (max-width: 768px) {
 
@@ -237,10 +241,6 @@ st.markdown(
             border-radius: 18px;
         }
 
-        .hero-kicker {
-            font-size: 0.62rem;
-        }
-
         .hero-title {
             font-size: 1.65rem;
         }
@@ -251,7 +251,6 @@ st.markdown(
 
         .section-title {
             font-size: 1.15rem;
-            margin-top: 1.3rem;
         }
 
         .section-description {
@@ -264,44 +263,29 @@ st.markdown(
         }
 
         .kpi-icon {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
         }
 
         .kpi-label {
-            font-size: 0.64rem;
+            font-size: 0.68rem;
         }
 
         .kpi-value {
-            font-size: 1.05rem;
+            font-size: 1.15rem;
         }
 
         .kpi-money {
-            font-size: 0.95rem;
+            font-size: 1rem;
         }
 
         .historial-card {
             padding: 0.9rem;
-            border-radius: 15px;
-        }
-
-        .historial-card-title {
-            font-size: 0.95rem;
         }
 
         .stButton > button,
         .stDownloadButton > button {
             width: 100%;
             min-height: 2.8rem;
-        }
-
-        [data-baseweb="tab-list"] {
-            overflow-x: auto;
-            flex-wrap: nowrap;
-        }
-
-        [data-baseweb="tab"] {
-            white-space: nowrap;
-            font-size: 0.82rem;
         }
     }
 
@@ -381,7 +365,6 @@ def obtener_entero(valor):
         TypeError,
         ValueError,
     ):
-
         return 0
 
 
@@ -394,7 +377,6 @@ def obtener_decimal(valor):
         TypeError,
         ValueError,
     ):
-
         return 0.0
 
 
@@ -453,8 +435,7 @@ def cargar_excel_historial(nombre_archivo):
 
         return (
             None,
-            "El Excel asociado ya no existe "
-            "en la carpeta historial.",
+            "El Excel asociado ya no existe en la carpeta historial.",
         )
 
     try:
@@ -568,7 +549,7 @@ def mostrar_tarjeta_kpi(
 
 
 # ============================================================
-# DETALLE EXCEL
+# DETALLE DEL EXCEL
 # ============================================================
 
 def mostrar_detalle_excel(
@@ -601,6 +582,10 @@ def mostrar_detalle_excel(
         <div class="section-title">
             🔎 Detalle de la conciliación
         </div>
+
+        <div class="section-description">
+            Información guardada en el Excel de esta conciliación.
+        </div>
         """
     )
 
@@ -613,7 +598,7 @@ def mostrar_detalle_excel(
 
         st.html(
             """
-            <div class="detail-title">
+            <div class="section-title">
                 📊 Resumen
             </div>
             """
@@ -666,14 +651,17 @@ def mostrar_detalle_excel(
 
     st.html(
         """
-        <div class="detail-title">
+        <div class="section-title">
             📋 Información detallada
         </div>
         """
     )
 
     tabs = st.tabs(
-        nombres_tabs
+        [
+            str(nombre)
+            for nombre in nombres_tabs
+        ]
     )
 
     for tab, nombre_hoja in zip(
@@ -707,7 +695,7 @@ def mostrar_detalle_excel(
 
 
 # ============================================================
-# HERO
+# ENCABEZADO
 # ============================================================
 
 st.html(
@@ -750,8 +738,10 @@ if not historial:
     )
 
     st.markdown(
-        "Procesá tus archivos desde **Procesar** "
-        "para comenzar a generar historial."
+        """
+        Procesá tus archivos desde **Procesar**
+        para comenzar a generar historial.
+        """
     )
 
     st.stop()
@@ -834,6 +824,10 @@ diferencia_acumulada = sum(
 )
 
 
+# ============================================================
+# TÍTULO RESUMEN
+# ============================================================
+
 st.html(
     """
     <div class="section-title">
@@ -848,7 +842,7 @@ st.html(
 
 
 # ============================================================
-# KPIs - REGISTROS
+# KPIs DE CANTIDADES
 # ============================================================
 
 col1, col2, col3, col4 = st.columns(4)
@@ -877,7 +871,7 @@ with col3:
 
     mostrar_tarjeta_kpi(
         "🏦",
-        "Pagos banco",
+        "Pagos bancarios",
         formatear_numero(
             total_pagos
         ),
@@ -959,18 +953,12 @@ st.html(
 )
 
 
-st.markdown(
-    '<div class="filter-box">',
-    unsafe_allow_html=True,
-)
-
-
-filtro_col1, filtro_col2, filtro_col3 = st.columns(
+col1, col2, col3 = st.columns(
     [2, 1, 1]
 )
 
 
-with filtro_col1:
+with col1:
 
     busqueda = st.text_input(
         "Buscar",
@@ -979,7 +967,7 @@ with filtro_col1:
     )
 
 
-with filtro_col2:
+with col2:
 
     filtro_estado = st.selectbox(
         "Estado",
@@ -992,7 +980,7 @@ with filtro_col2:
     )
 
 
-with filtro_col3:
+with col3:
 
     filtro_orden = st.selectbox(
         "Orden",
@@ -1004,18 +992,11 @@ with filtro_col3:
     )
 
 
-st.markdown(
-    "</div>",
-    unsafe_allow_html=True,
-)
-
-
 # ============================================================
-# FILTRAR HISTORIAL
+# FILTRAR
 # ============================================================
 
 historial_filtrado = []
-
 
 for indice, registro in enumerate(
     historial
@@ -1067,6 +1048,10 @@ if filtro_orden == "Más recientes":
     )
 
 
+# ============================================================
+# RESULTADO FILTROS
+# ============================================================
+
 st.caption(
     f"Mostrando "
     f"{len(historial_filtrado):,} "
@@ -1098,15 +1083,15 @@ st.html(
     </div>
 
     <div class="section-description">
-        Consultá el resultado, descargá el Excel
-        o eliminá una conciliación del historial.
+        Consultá cada conciliación, descargá su Excel
+        o revisá el detalle de los registros.
     </div>
     """
 )
 
 
 # ============================================================
-# TARJETAS
+# TARJETAS DE HISTORIAL
 # ============================================================
 
 for indice_real, registro in historial_filtrado:
@@ -1136,25 +1121,10 @@ for indice_real, registro in historial_filtrado:
     # TARJETA
     # ========================================================
 
-    st.markdown(
-        '<div class="historial-card">',
-        unsafe_allow_html=True,
-    )
+    st.html(
+        f"""
+        <div class="historial-card">
 
-
-    # ========================================================
-    # CABECERA
-    # ========================================================
-
-    col_titulo, col_estado = st.columns(
-        [4, 1]
-    )
-
-
-    with col_titulo:
-
-        st.html(
-            f"""
             <div class="historial-card-title">
                 📊 Conciliación #{numero}
             </div>
@@ -1162,23 +1132,27 @@ for indice_real, registro in historial_filtrado:
             <div class="historial-card-date">
                 🕐 {html.escape(str(fecha))}
             </div>
-            """
+
+        </div>
+        """
+    )
+
+
+    # ========================================================
+    # ESTADO
+    # ========================================================
+
+    if correcta:
+
+        st.success(
+            "🟢 Conciliación correcta"
         )
 
+    else:
 
-    with col_estado:
-
-        if correcta:
-
-            st.success(
-                "🟢 CORRECTA"
-            )
-
-        else:
-
-            st.warning(
-                "🟠 CON DIFERENCIAS"
-            )
+        st.warning(
+            "🟠 Existen diferencias"
+        )
 
 
     # ========================================================
@@ -1190,8 +1164,9 @@ for indice_real, registro in historial_filtrado:
 
     with col1:
 
-        st.metric(
-            "📄 Facturas",
+        mostrar_tarjeta_kpi(
+            "📄",
+            "Facturas",
             formatear_numero(
                 registro.get(
                     "cantidad_facturas",
@@ -1203,8 +1178,9 @@ for indice_real, registro in historial_filtrado:
 
     with col2:
 
-        st.metric(
-            "🏦 Pagos",
+        mostrar_tarjeta_kpi(
+            "🏦",
+            "Pagos bancarios",
             formatear_numero(
                 registro.get(
                     "cantidad_pagos",
@@ -1216,8 +1192,9 @@ for indice_real, registro in historial_filtrado:
 
     with col3:
 
-        st.metric(
-            "✅ Conciliados",
+        mostrar_tarjeta_kpi(
+            "✅",
+            "Conciliados",
             formatear_numero(
                 registro.get(
                     "cantidad_conciliados",
@@ -1229,8 +1206,9 @@ for indice_real, registro in historial_filtrado:
 
     with col4:
 
-        st.metric(
-            "⚠️ Sin factura",
+        mostrar_tarjeta_kpi(
+            "⚠️",
+            "Sin factura",
             formatear_numero(
                 registro.get(
                     "cantidad_sin_factura",
@@ -1246,8 +1224,12 @@ for indice_real, registro in historial_filtrado:
 
     st.html(
         """
-        <div class="detail-title">
+        <div class="section-title">
             💰 Importes
+        </div>
+
+        <div class="section-description">
+            Resumen financiero de esta conciliación.
         </div>
         """
     )
@@ -1258,7 +1240,8 @@ for indice_real, registro in historial_filtrado:
 
     with col1:
 
-        st.metric(
+        mostrar_tarjeta_kpi(
+            "💰",
             "Total facturado",
             formatear_dinero(
                 registro.get(
@@ -1266,12 +1249,14 @@ for indice_real, registro in historial_filtrado:
                     0,
                 )
             ),
+            "kpi-money",
         )
 
 
     with col2:
 
-        st.metric(
+        mostrar_tarjeta_kpi(
+            "💳",
             "Pagos bancarios",
             formatear_dinero(
                 registro.get(
@@ -1279,52 +1264,25 @@ for indice_real, registro in historial_filtrado:
                     0,
                 )
             ),
+            "kpi-money",
         )
 
 
     with col3:
 
-        st.metric(
+        mostrar_tarjeta_kpi(
+            "🔎",
             "Diferencia",
             formatear_dinero(
                 diferencia
             ),
+            "kpi-money",
         )
 
 
     # ========================================================
-    # ESTADO
+    # ARCHIVO EXCEL
     # ========================================================
-
-    if correcta:
-
-        st.success(
-            "🟢 Conciliación correcta — "
-            f"Diferencia: {formatear_dinero(diferencia)}"
-        )
-
-    else:
-
-        st.warning(
-            "🟠 Existen diferencias — "
-            f"Diferencia: {formatear_dinero(diferencia)}"
-        )
-
-
-    # ========================================================
-    # ARCHIVO
-    # ========================================================
-
-    if nombre_excel:
-
-        st.html(
-            f"""
-            <div class="historial-file">
-                📎 Archivo: {html.escape(str(nombre_excel))}
-            </div>
-            """
-        )
-
 
     ruta_excel = obtener_ruta_excel(
         nombre_excel
@@ -1356,8 +1314,7 @@ for indice_real, registro in historial_filtrado:
                     "spreadsheetml.sheet"
                 ),
                 key=(
-                    f"download_historial_"
-                    f"{indice_real}"
+                    f"download_historial_{indice_real}"
                 ),
                 width="stretch",
             )
@@ -1392,16 +1349,14 @@ for indice_real, registro in historial_filtrado:
 
     st.html(
         """
-        <div class="detail-title">
+        <div class="section-title">
             ⚙️ Acciones
         </div>
         """
     )
 
 
-    col_detalle, col_eliminar = st.columns(
-        2
-    )
+    col_detalle, col_eliminar = st.columns(2)
 
 
     # ========================================================
@@ -1426,7 +1381,8 @@ for indice_real, registro in historial_filtrado:
                     detalle_estado_key,
                     False,
                 )
-                else "🔍 Ver detalle"
+                else
+                "🔍 Ver detalle"
             ),
             key=detalle_boton_key,
             width="stretch",
@@ -1478,8 +1434,7 @@ for indice_real, registro in historial_filtrado:
             if st.button(
                 "🗑️ Eliminar conciliación",
                 key=(
-                    f"eliminar_"
-                    f"{indice_real}"
+                    f"eliminar_{indice_real}"
                 ),
                 width="stretch",
             ):
@@ -1506,9 +1461,7 @@ for indice_real, registro in historial_filtrado:
         )
 
 
-        col_confirmar, col_cancelar = st.columns(
-            2
-        )
+        col_confirmar, col_cancelar = st.columns(2)
 
 
         with col_confirmar:
@@ -1516,8 +1469,7 @@ for indice_real, registro in historial_filtrado:
             confirmar = st.button(
                 "✅ Sí, eliminar",
                 key=(
-                    f"confirmar_si_"
-                    f"{indice_real}"
+                    f"confirmar_si_{indice_real}"
                 ),
                 type="primary",
                 width="stretch",
@@ -1529,8 +1481,7 @@ for indice_real, registro in historial_filtrado:
             cancelar = st.button(
                 "❌ Cancelar",
                 key=(
-                    f"confirmar_no_"
-                    f"{indice_real}"
+                    f"confirmar_no_{indice_real}"
                 ),
                 width="stretch",
             )
@@ -1577,14 +1528,12 @@ for indice_real, registro in historial_filtrado:
             )
 
 
-            # --------------------------------------------
+            # ------------------------------------------------
             # ELIMINAR EXCEL
-            # --------------------------------------------
+            # ------------------------------------------------
 
-            excel_eliminado = (
-                eliminar_excel(
-                    nombre_excel_eliminar
-                )
+            excel_eliminado = eliminar_excel(
+                nombre_excel_eliminar
             )
 
 
@@ -1592,9 +1541,9 @@ for indice_real, registro in historial_filtrado:
                 st.stop()
 
 
-            # --------------------------------------------
-            # ELIMINAR JSON
-            # --------------------------------------------
+            # ------------------------------------------------
+            # ELIMINAR REGISTRO
+            # ------------------------------------------------
 
             historial.pop(
                 indice_real
@@ -1609,30 +1558,16 @@ for indice_real, registro in historial_filtrado:
                     nombre_excel_eliminar
                 )
 
-
                 st.session_state.pop(
                     confirmar_key,
                     None,
                 )
 
-
                 st.success(
-                    "✅ Conciliación eliminada "
-                    "correctamente."
+                    "✅ Conciliación eliminada correctamente."
                 )
 
-
                 st.rerun()
-
-
-    # ========================================================
-    # CIERRE TARJETA
-    # ========================================================
-
-    st.markdown(
-        "</div>",
-        unsafe_allow_html=True,
-    )
 
 
 # ============================================================
@@ -1648,39 +1583,82 @@ st.html(
     </div>
 
     <div class="section-description">
-        Cómo funciona el almacenamiento de las conciliaciones.
+        Administración de las conciliaciones realizadas.
     </div>
     """
 )
 
 
-with st.expander(
-    "📖 Ver información"
-):
+st.html(
+    """
+    <div class="info-box">
 
-    st.write(
-        "El historial almacena cada ejecución de conciliación."
-    )
+        <div class="info-title">
+            🔎 Ver detalle
+        </div>
 
-    st.write(
-        "🔍 **Ver detalle:** permite consultar directamente "
-        "la información guardada en el Excel de esa conciliación."
-    )
+        <div class="info-text">
+            Permite consultar directamente la información
+            guardada en el Excel de esa conciliación.
+        </div>
 
-    st.write(
-        "📥 **Descargar:** permite recuperar el Excel "
-        "generado durante esa conciliación."
-    )
+    </div>
+    """
+)
 
-    st.write(
-        "🗑️ **Eliminar:** elimina el registro de "
-        "`historial.json` y el Excel asociado."
-    )
 
-    st.write(
-        "🔒 Eliminar una conciliación no elimina clientes "
-        "ni modifica `clientes.json`."
-    )
+st.html(
+    """
+    <div class="info-box">
+
+        <div class="info-title">
+            📥 Descargar
+        </div>
+
+        <div class="info-text">
+            Permite recuperar el Excel generado durante
+            esa conciliación.
+        </div>
+
+    </div>
+    """
+)
+
+
+st.html(
+    """
+    <div class="info-box">
+
+        <div class="info-title">
+            🗑️ Eliminar
+        </div>
+
+        <div class="info-text">
+            Elimina el registro de historial.json y el
+            Excel asociado.
+        </div>
+
+    </div>
+    """
+)
+
+
+st.html(
+    """
+    <div class="info-box">
+
+        <div class="info-title">
+            🔒 Seguridad
+        </div>
+
+        <div class="info-text">
+            Eliminar una conciliación no elimina clientes
+            ni modifica clientes.json.
+        </div>
+
+    </div>
+    """
+)
 
 
 # ============================================================
@@ -1690,3 +1668,4 @@ with st.expander(
 st.caption(
     "Historial de conciliaciones · Sistema de conciliación"
 )
+
