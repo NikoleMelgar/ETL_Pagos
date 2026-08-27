@@ -6,8 +6,8 @@
 import json
 from pathlib import Path
 
-import streamlit as st
 import pandas as pd
+import streamlit as st
 
 
 # ============================================================
@@ -34,19 +34,13 @@ HISTORIAL_DIR = ROOT_DIR / "historial"
 
 # ============================================================
 # ESTILOS
+# IMPORTANTE:
+# Esta página NO utiliza HTML.
 # ============================================================
 
 st.markdown(
     """
     <style>
-
-    .block-container {
-        max-width: 1400px;
-        padding-top: 1.4rem;
-        padding-bottom: 3rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
 
     #MainMenu {
         visibility: hidden;
@@ -56,78 +50,26 @@ st.markdown(
         visibility: hidden;
     }
 
-    .historial-kicker {
-        font-size: 0.75rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        color: #64748b;
-        margin-bottom: 0.35rem;
+    [data-testid="stMetric"] {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
     }
 
-    .historial-titulo {
-        font-size: 2.25rem;
-        font-weight: 800;
-        color: #0f172a;
-        line-height: 1.15;
-        margin-bottom: 0.35rem;
+    [data-testid="stMetricLabel"] {
+        color: #64748b !important;
+        font-weight: 700 !important;
     }
 
-    .historial-descripcion {
-        color: #64748b;
-        font-size: 0.98rem;
-        margin-bottom: 1.5rem;
+    [data-testid="stMetricValue"] {
+        color: #0f172a !important;
+        font-weight: 800 !important;
     }
 
-    .stButton > button {
-        min-height: 44px;
-        border-radius: 10px;
-        font-weight: 700;
-    }
-
-    .stDownloadButton > button {
-        min-height: 44px;
-        border-radius: 10px;
-        font-weight: 700;
-        width: 100%;
-    }
-
-    @media (max-width: 768px) {
-
-        .block-container {
-            padding-top: 0.8rem;
-            padding-left: 0.65rem;
-            padding-right: 0.65rem;
-            padding-bottom: 2rem;
-        }
-
-        .historial-titulo {
-            font-size: 1.7rem;
-        }
-
-        .historial-descripcion {
-            font-size: 0.88rem;
-        }
-
-        [data-testid="stHorizontalBlock"] {
-            gap: 0.5rem;
-        }
-
-        .stButton > button,
-        .stDownloadButton > button {
-            width: 100%;
-        }
-    }
-
-    @media (max-width: 480px) {
-
-        .block-container {
-            padding-left: 0.45rem;
-            padding-right: 0.45rem;
-        }
-
-        .historial-titulo {
-            font-size: 1.45rem;
-        }
+    .block-container {
+        max-width: 1400px !important;
+        padding-top: 2.5rem !important;
+        padding-bottom: 3rem !important;
     }
 
     </style>
@@ -200,28 +142,18 @@ def guardar_historial(historial):
 def obtener_entero(valor):
 
     try:
-
         return int(valor or 0)
 
-    except (
-        TypeError,
-        ValueError,
-    ):
-
+    except (TypeError, ValueError):
         return 0
 
 
 def obtener_decimal(valor):
 
     try:
-
         return float(valor or 0)
 
-    except (
-        TypeError,
-        ValueError,
-    ):
-
+    except (TypeError, ValueError):
         return 0.0
 
 
@@ -257,10 +189,11 @@ def obtener_ruta_excel(nombre_archivo):
     if not nombre_archivo:
         return None
 
-    return (
-        HISTORIAL_DIR
-        / Path(str(nombre_archivo)).name
-    )
+    nombre_seguro = Path(
+        str(nombre_archivo)
+    ).name
+
+    return HISTORIAL_DIR / nombre_seguro
 
 
 def cargar_excel_historial(nombre_archivo):
@@ -363,7 +296,7 @@ def sincronizar_sesion_al_eliminar(
 
 
 # ============================================================
-# DETALLE EXCEL
+# MOSTRAR DETALLE DEL EXCEL
 # ============================================================
 
 def mostrar_detalle_excel(
@@ -383,7 +316,6 @@ def mostrar_detalle_excel(
 
         return
 
-
     if not hojas:
 
         st.info(
@@ -391,7 +323,6 @@ def mostrar_detalle_excel(
         )
 
         return
-
 
     st.markdown(
         "### 🔎 Detalle de la conciliación"
@@ -404,7 +335,7 @@ def mostrar_detalle_excel(
 
 
     # ========================================================
-    # RESUMEN
+    # RESUMEN DEL EXCEL
     # ========================================================
 
     if "Resumen" in hojas:
@@ -415,23 +346,23 @@ def mostrar_detalle_excel(
 
         resumen_df = hojas["Resumen"]
 
-        if not resumen_df.empty:
-
-            st.dataframe(
-                resumen_df,
-                width="stretch",
-                hide_index=True,
-            )
-
-        else:
+        if resumen_df.empty:
 
             st.info(
                 "La hoja Resumen está vacía."
             )
 
+        else:
+
+            st.dataframe(
+                resumen_df,
+                use_container_width=True,
+                hide_index=True,
+            )
+
 
     # ========================================================
-    # TABS
+    # ORDEN DE HOJAS
     # ========================================================
 
     nombres_preferidos = [
@@ -465,15 +396,17 @@ def mostrar_detalle_excel(
         return
 
 
+    # ========================================================
+    # TABS
+    # ========================================================
+
     st.markdown(
         "#### 📋 Información detallada"
     )
 
-
     tabs = st.tabs(
         nombres_tabs
     )
-
 
     for tab, nombre_hoja in zip(
         tabs,
@@ -500,31 +433,27 @@ def mostrar_detalle_excel(
 
                 st.dataframe(
                     dataframe,
-                    width="stretch",
+                    use_container_width=True,
                     hide_index=True,
                 )
 
 
 # ============================================================
 # ENCABEZADO
+# SIN HTML
 # ============================================================
 
-st.markdown(
-    """
-    <div class="historial-kicker">
-        CONTROL FINANCIERO
-    </div>
+st.caption(
+    "CONTROL FINANCIERO"
+)
 
-    <div class="historial-titulo">
-        📚 Historial
-    </div>
+st.title(
+    "📚 Historial"
+)
 
-    <div class="historial-descripcion">
-        Consultá, descargá y administrá todas las
-        conciliaciones realizadas.
-    </div>
-    """,
-    unsafe_allow_html=True,
+st.write(
+    "Consultá, descargá y administrá todas las "
+    "conciliaciones realizadas."
 )
 
 
@@ -554,81 +483,92 @@ if not historial:
 
 
 # ============================================================
-# RESUMEN
+# RESUMEN GENERAL
 # ============================================================
 
 total_conciliaciones = len(historial)
 
+
 total_facturas = sum(
     obtener_entero(
-        r.get(
+        registro.get(
             "cantidad_facturas",
             0,
         )
     )
-    for r in historial
+    for registro in historial
 )
+
 
 total_pagos = sum(
     obtener_entero(
-        r.get(
+        registro.get(
             "cantidad_pagos",
             0,
         )
     )
-    for r in historial
+    for registro in historial
 )
+
 
 total_conciliados = sum(
     obtener_entero(
-        r.get(
+        registro.get(
             "cantidad_conciliados",
             0,
         )
     )
-    for r in historial
+    for registro in historial
 )
+
 
 total_sin_factura = sum(
     obtener_entero(
-        r.get(
+        registro.get(
             "cantidad_sin_factura",
             0,
         )
     )
-    for r in historial
+    for registro in historial
 )
+
 
 total_facturado = sum(
     obtener_decimal(
-        r.get(
+        registro.get(
             "total_facturado",
             0,
         )
     )
-    for r in historial
+    for registro in historial
 )
+
 
 total_pagos_banco = sum(
     obtener_decimal(
-        r.get(
+        registro.get(
             "total_pagos_banco",
             0,
         )
     )
-    for r in historial
+    for registro in historial
 )
+
 
 diferencia_acumulada = sum(
     obtener_decimal(
-        r.get(
+        registro.get(
             "diferencia",
             0,
         )
     )
-    for r in historial
+    for registro in historial
 )
 
+
+# ============================================================
+# RESUMEN
+# ============================================================
 
 st.subheader(
     "📊 Resumen general"
@@ -640,123 +580,97 @@ st.caption(
 
 
 # ============================================================
-# TARJETAS RESUMEN
+# FILA 1
 # ============================================================
 
-resumen = [
+col1, col2, col3, col4 = st.columns(4)
 
-    (
-        "📚",
-        "Conciliaciones",
+
+with col1:
+
+    st.metric(
+        "📚 Conciliaciones",
         formatear_numero(
             total_conciliaciones
         ),
-    ),
+    )
 
-    (
-        "📄",
-        "Facturas",
+
+with col2:
+
+    st.metric(
+        "📄 Facturas",
         formatear_numero(
             total_facturas
         ),
-    ),
+    )
 
-    (
-        "🏦",
-        "Pagos banco",
+
+with col3:
+
+    st.metric(
+        "🏦 Pagos banco",
         formatear_numero(
             total_pagos
         ),
-    ),
+    )
 
-    (
-        "✅",
-        "Conciliados",
+
+with col4:
+
+    st.metric(
+        "✅ Conciliados",
         formatear_numero(
             total_conciliados
         ),
-    ),
+    )
 
-    (
-        "⚠️",
-        "Sin factura",
+
+# ============================================================
+# FILA 2
+# ============================================================
+
+col1, col2, col3, col4 = st.columns(4)
+
+
+with col1:
+
+    st.metric(
+        "⚠️ Sin factura",
         formatear_numero(
             total_sin_factura
         ),
-    ),
+    )
 
-    (
-        "💰",
-        "Total facturado",
+
+with col2:
+
+    st.metric(
+        "💰 Total facturado",
         formatear_dinero(
             total_facturado
         ),
-    ),
+    )
 
-    (
-        "💳",
-        "Pagos bancarios",
+
+with col3:
+
+    st.metric(
+        "💳 Pagos bancarios",
         formatear_dinero(
             total_pagos_banco
         ),
-    ),
+    )
 
-    (
-        "🔎",
-        "Diferencia acumulada",
+
+with col4:
+
+    st.metric(
+        "🔎 Diferencia acumulada",
         formatear_dinero(
             diferencia_acumulada
         ),
-    ),
-]
-
-
-# ============================================================
-# RESUMEN NATIVO STREAMLIT
-# ============================================================
-
-for inicio in range(
-    0,
-    len(resumen),
-    4,
-):
-
-    fila = resumen[
-        inicio:inicio + 4
-    ]
-
-    columnas = st.columns(
-        len(fila)
     )
-
-    for columna, (
-        icono,
-        etiqueta,
-        valor,
-    ) in zip(
-        columnas,
-        fila,
-    ):
-
-        with columna:
-
-            with st.container(
-                border=True
-            ):
-
-                st.markdown(
-                    f"### {icono}"
-                )
-
-                st.caption(
-                    etiqueta
-                )
-
-                st.metric(
-                    etiqueta,
-                    valor,
-                    label_visibility="collapsed",
-                )
 
 
 # ============================================================
@@ -779,7 +693,9 @@ with filtro_col1:
 
     busqueda = st.text_input(
         "Buscar",
-        placeholder="🔎 Fecha, número o nombre de Excel...",
+        placeholder=(
+            "🔎 Fecha, número o nombre de Excel..."
+        ),
         key="historial_busqueda",
     )
 
@@ -862,17 +778,17 @@ for indice, registro in enumerate(
     )
 
 
-if filtro_orden != "Más antiguas":
+# ============================================================
+# ORDEN
+# ============================================================
 
-    historial_filtrado = list(
-        reversed(
-            historial_filtrado
-        )
-    )
+if filtro_orden == "Más recientes":
+
+    historial_filtrado.reverse()
 
 
 # ============================================================
-# RESULTADO FILTROS
+# RESULTADO
 # ============================================================
 
 st.caption(
@@ -905,7 +821,7 @@ st.subheader(
 
 
 # ============================================================
-# TARJETAS
+# RECORRER HISTORIAL
 # ============================================================
 
 for indice_real, registro in historial_filtrado:
@@ -915,33 +831,37 @@ for indice_real, registro in historial_filtrado:
         "Sin fecha",
     )
 
+
     nombre_excel = registro.get(
         "archivo_excel",
         "",
     )
 
+
     diferencia = obtener_diferencia(
         registro
     )
+
 
     correcta = (
         abs(diferencia) < 0.01
     )
 
+
     numero = indice_real + 1
 
 
     # ========================================================
-    # TARJETA PRINCIPAL
+    # CONTENEDOR
     # ========================================================
 
     with st.container(
         border=True
     ):
 
-        # ----------------------------------------------------
+        # ====================================================
         # CABECERA
-        # ----------------------------------------------------
+        # ====================================================
 
         col_titulo, col_estado = st.columns(
             [4, 1]
@@ -950,8 +870,8 @@ for indice_real, registro in historial_filtrado:
 
         with col_titulo:
 
-            st.markdown(
-                f"### 📊 Conciliación #{numero}"
+            st.subheader(
+                f"📊 Conciliación #{numero}"
             )
 
             st.caption(
@@ -974,9 +894,9 @@ for indice_real, registro in historial_filtrado:
                 )
 
 
-        # ----------------------------------------------------
+        # ====================================================
         # ESTADÍSTICAS
-        # ----------------------------------------------------
+        # ====================================================
 
         col1, col2, col3, col4 = st.columns(4)
 
@@ -1033,9 +953,9 @@ for indice_real, registro in historial_filtrado:
             )
 
 
-        # ----------------------------------------------------
+        # ====================================================
         # IMPORTES
-        # ----------------------------------------------------
+        # ====================================================
 
         st.markdown(
             "**💰 Importes**"
@@ -1081,9 +1001,9 @@ for indice_real, registro in historial_filtrado:
             )
 
 
-        # ----------------------------------------------------
+        # ====================================================
         # ESTADO
-        # ----------------------------------------------------
+        # ====================================================
 
         if correcta:
 
@@ -1100,9 +1020,9 @@ for indice_real, registro in historial_filtrado:
             )
 
 
-        # ----------------------------------------------------
-        # ARCHIVO
-        # ----------------------------------------------------
+        # ====================================================
+        # ARCHIVO EXCEL
+        # ====================================================
 
         ruta_excel = obtener_ruta_excel(
             nombre_excel
@@ -1137,7 +1057,7 @@ for indice_real, registro in historial_filtrado:
                         f"download_historial_"
                         f"{indice_real}"
                     ),
-                    width="stretch",
+                    use_container_width=True,
                 )
 
 
@@ -1164,18 +1084,16 @@ for indice_real, registro in historial_filtrado:
             )
 
 
-        # ----------------------------------------------------
+        # ====================================================
         # ACCIONES
-        # ----------------------------------------------------
+        # ====================================================
 
         st.markdown(
             "**⚙️ Acciones**"
         )
 
 
-        col_detalle, col_eliminar = st.columns(
-            2
-        )
+        col_detalle, col_eliminar = st.columns(2)
 
 
         # ====================================================
@@ -1185,6 +1103,7 @@ for indice_real, registro in historial_filtrado:
         detalle_estado_key = (
             f"detalle_abierto_{indice_real}"
         )
+
 
         detalle_boton_key = (
             f"btn_detalle_{indice_real}"
@@ -1200,11 +1119,10 @@ for indice_real, registro in historial_filtrado:
                         detalle_estado_key,
                         False,
                     )
-                    else
-                    "🔍 Ver detalle"
+                    else "🔍 Ver detalle"
                 ),
                 key=detalle_boton_key,
-                width="stretch",
+                use_container_width=True,
             ):
 
                 st.session_state[
@@ -1252,11 +1170,8 @@ for indice_real, registro in historial_filtrado:
 
                 if st.button(
                     "🗑️ Eliminar conciliación",
-                    key=(
-                        f"eliminar_"
-                        f"{indice_real}"
-                    ),
-                    width="stretch",
+                    key=f"eliminar_{indice_real}",
+                    use_container_width=True,
                 ):
 
                     st.session_state[
@@ -1290,12 +1205,9 @@ for indice_real, registro in historial_filtrado:
 
                 confirmar = st.button(
                     "✅ Sí, eliminar",
-                    key=(
-                        f"confirmar_si_"
-                        f"{indice_real}"
-                    ),
+                    key=f"confirmar_si_{indice_real}",
                     type="primary",
-                    width="stretch",
+                    use_container_width=True,
                 )
 
 
@@ -1303,11 +1215,8 @@ for indice_real, registro in historial_filtrado:
 
                 cancelar = st.button(
                     "❌ Cancelar",
-                    key=(
-                        f"confirmar_no_"
-                        f"{indice_real}"
-                    ),
-                    width="stretch",
+                    key=f"confirmar_no_{indice_real}",
+                    use_container_width=True,
                 )
 
 
@@ -1337,11 +1246,9 @@ for indice_real, registro in historial_filtrado:
                     st.stop()
 
 
-                registro_eliminado = (
-                    historial[
-                        indice_real
-                    ]
-                )
+                registro_eliminado = historial[
+                    indice_real
+                ]
 
 
                 nombre_excel_eliminar = (
@@ -1356,10 +1263,8 @@ for indice_real, registro in historial_filtrado:
                 # ELIMINAR EXCEL
                 # --------------------------------------------
 
-                excel_eliminado = (
-                    eliminar_excel(
-                        nombre_excel_eliminar
-                    )
+                excel_eliminado = eliminar_excel(
+                    nombre_excel_eliminar
                 )
 
 
@@ -1368,7 +1273,7 @@ for indice_real, registro in historial_filtrado:
 
 
                 # --------------------------------------------
-                # ELIMINAR JSON
+                # ELIMINAR REGISTRO DEL HISTORIAL
                 # --------------------------------------------
 
                 historial.pop(
