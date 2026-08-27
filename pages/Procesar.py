@@ -1,3 +1,4 @@
+
 # ============================================================
 # pages/Procesar.py
 # ============================================================
@@ -91,21 +92,39 @@ st.markdown(
        ====================================================== */
 
     .titulo-principal {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+
+        color: #0f172a !important;
+
         font-size: 2.35rem;
         font-weight: 800;
         line-height: 1.15;
         letter-spacing: -0.02em;
+
         margin: 0 0 0.35rem 0;
     }
 
     .subtitulo-principal {
-        color: #64748b;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+
+        color: #64748b !important;
+
         font-size: 1rem;
         line-height: 1.55;
         margin-bottom: 1.5rem;
     }
 
     .seccion-titulo {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+
+        color: #0f172a !important;
+
         font-size: 1.35rem;
         font-weight: 750;
         margin-top: 0.5rem;
@@ -114,15 +133,36 @@ st.markdown(
     }
 
     .seccion-descripcion {
-        color: #64748b;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+
+        color: #64748b !important;
+
         font-size: 0.88rem;
         line-height: 1.45;
         margin-bottom: 0.9rem;
     }
 
-    /* Títulos móviles propios */
-    .titulo-mobile {
-        display: none;
+
+    /* ======================================================
+       SUBTITULOS STREAMLIT
+       ====================================================== */
+
+    h1,
+    h2,
+    h3 {
+        color: #0f172a !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    [data-testid="stMarkdownContainer"] h1,
+    [data-testid="stMarkdownContainer"] h2,
+    [data-testid="stMarkdownContainer"] h3 {
+        color: #0f172a !important;
+        visibility: visible !important;
+        opacity: 1 !important;
     }
 
 
@@ -147,19 +187,35 @@ st.markdown(
         border: 1px solid #e5e7eb;
         border-radius: 14px;
         padding: 0.85rem 0.9rem;
-        background: #ffffff;
+        background: #ffffff !important;
         min-height: 95px;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+
+        visibility: visible !important;
+        opacity: 1 !important;
     }
 
     [data-testid="stMetricLabel"] {
+        color: #475569 !important;
         font-size: 0.82rem;
         font-weight: 600;
+
+        visibility: visible !important;
+        opacity: 1 !important;
     }
 
     [data-testid="stMetricValue"] {
+        color: #0f172a !important;
         font-size: 1.45rem;
         font-weight: 750;
+
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    [data-testid="stMetricDelta"] {
+        visibility: visible !important;
+        opacity: 1 !important;
     }
 
 
@@ -261,30 +317,103 @@ st.markdown(
     @media (max-width: 768px) {
 
         .block-container {
-            padding-top: 0.8rem;
-            padding-left: 0.7rem;
-            padding-right: 0.7rem;
-            padding-bottom: 2rem;
+            max-width: 100% !important;
+
+            padding-top: 0.9rem !important;
+            padding-left: 0.75rem !important;
+            padding-right: 0.75rem !important;
+            padding-bottom: 2rem !important;
         }
 
+
+        /* --------------------------------------------------
+           TITULO PRINCIPAL
+           -------------------------------------------------- */
+
         .titulo-principal {
-            font-size: 1.65rem;
-            line-height: 1.2;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+
+            color: #0f172a !important;
+
+            font-size: 1.55rem !important;
+            line-height: 1.2 !important;
+
+            margin-top: 0 !important;
+            margin-bottom: 0.45rem !important;
+
+            white-space: normal !important;
+            overflow: visible !important;
         }
 
         .subtitulo-principal {
-            font-size: 0.88rem;
-            margin-bottom: 1rem;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+
+            color: #64748b !important;
+
+            font-size: 0.88rem !important;
+            line-height: 1.5 !important;
+
+            margin-bottom: 1.1rem !important;
+
+            white-space: normal !important;
+            overflow: visible !important;
         }
 
+
+        /* --------------------------------------------------
+           TITULOS DE SECCION
+           -------------------------------------------------- */
+
         .seccion-titulo {
-            font-size: 1.15rem;
-            line-height: 1.35;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+
+            color: #0f172a !important;
+
+            font-size: 1.18rem !important;
+            line-height: 1.3 !important;
+
+            margin-top: 0.6rem !important;
+            margin-bottom: 0.25rem !important;
+
+            white-space: normal !important;
+            overflow: visible !important;
         }
 
         .seccion-descripcion {
-            font-size: 0.82rem;
-            line-height: 1.45;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+
+            color: #64748b !important;
+
+            font-size: 0.82rem !important;
+            line-height: 1.45 !important;
+
+            margin-bottom: 0.8rem !important;
+        }
+
+
+        /* --------------------------------------------------
+           SUBHEADERS DE STREAMLIT
+           -------------------------------------------------- */
+
+        h1,
+        h2,
+        h3,
+        [data-testid="stMarkdownContainer"] h1,
+        [data-testid="stMarkdownContainer"] h2,
+        [data-testid="stMarkdownContainer"] h3 {
+            color: #0f172a !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            white-space: normal !important;
+            overflow: visible !important;
         }
 
 
@@ -303,25 +432,59 @@ st.markdown(
            -------------------------------------------------- */
 
         [data-testid="stMetric"] {
-            min-height: 78px;
-            padding: 0.65rem 0.7rem;
-            margin-bottom: 0.35rem;
+            width: 100% !important;
+
+            min-height: 78px !important;
+
+            padding: 0.7rem 0.75rem !important;
+
+            margin-bottom: 0.35rem !important;
+
+            border-radius: 14px !important;
+
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+
+            overflow: visible !important;
+
+            visibility: visible !important;
+            opacity: 1 !important;
         }
 
         [data-testid="stMetricLabel"] {
-            font-size: 0.72rem !important;
+            display: block !important;
+
+            color: #475569 !important;
+
+            font-size: 0.75rem !important;
             line-height: 1.25 !important;
+
             white-space: normal !important;
             overflow: visible !important;
             text-overflow: clip !important;
-            word-break: normal !important;
+
+            visibility: visible !important;
+            opacity: 1 !important;
         }
 
         [data-testid="stMetricValue"] {
-            font-size: 1.05rem !important;
-            line-height: 1.2 !important;
+            display: block !important;
+
+            color: #0f172a !important;
+
+            font-size: 1.12rem !important;
+            line-height: 1.25 !important;
+
             white-space: normal !important;
             overflow: visible !important;
+            text-overflow: clip !important;
+
+            visibility: visible !important;
+            opacity: 1 !important;
         }
 
 
@@ -330,11 +493,7 @@ st.markdown(
            -------------------------------------------------- */
 
         [data-testid="stFileUploaderDropzone"] {
-            padding: 0.7rem;
-        }
-
-        [data-testid="stFileUploaderDropzone"] section {
-            width: 100%;
+            padding: 0.7rem !important;
         }
 
 
@@ -344,8 +503,8 @@ st.markdown(
 
         .stButton > button,
         .stDownloadButton > button {
-            width: 100%;
-            min-height: 2.9rem;
+            width: 100% !important;
+            min-height: 2.9rem !important;
         }
 
 
@@ -359,7 +518,6 @@ st.markdown(
             white-space: nowrap !important;
             scrollbar-width: none;
             display: flex !important;
-            width: 100%;
         }
 
         [data-baseweb="tab-list"]::-webkit-scrollbar {
@@ -368,11 +526,9 @@ st.markdown(
 
         button[data-baseweb="tab"] {
             min-width: max-content !important;
-            flex-shrink: 0 !important;
             padding-left: 0.7rem !important;
             padding-right: 0.7rem !important;
             font-size: 0.8rem !important;
-            white-space: nowrap !important;
         }
 
 
@@ -382,8 +538,7 @@ st.markdown(
 
         [data-testid="stDataFrame"] {
             font-size: 0.74rem;
-            width: 100%;
-            overflow-x: auto;
+            max-width: 100%;
         }
 
 
@@ -393,39 +548,6 @@ st.markdown(
 
         .stCaption {
             font-size: 0.76rem;
-        }
-
-
-        /* --------------------------------------------------
-           SUBHEADER NATIVO
-           Evita que el título quede recortado.
-           -------------------------------------------------- */
-
-        [data-testid="stSubheader"] {
-            width: 100% !important;
-            overflow: visible !important;
-        }
-
-        [data-testid="stSubheader"] h3 {
-            white-space: normal !important;
-            overflow: visible !important;
-            text-overflow: clip !important;
-            word-break: normal !important;
-            overflow-wrap: anywhere !important;
-            line-height: 1.3 !important;
-        }
-
-
-        /* --------------------------------------------------
-           MARKDOWN
-           -------------------------------------------------- */
-
-        .stMarkdown {
-            max-width: 100%;
-        }
-
-        .stMarkdown p {
-            overflow-wrap: anywhere;
         }
     }
 
@@ -437,29 +559,29 @@ st.markdown(
     @media (max-width: 480px) {
 
         .block-container {
-            padding-left: 0.5rem;
-            padding-right: 0.5rem;
+            padding-left: 0.55rem !important;
+            padding-right: 0.55rem !important;
         }
 
         .titulo-principal {
-            font-size: 1.45rem;
+            font-size: 1.4rem !important;
         }
 
         .subtitulo-principal {
-            font-size: 0.82rem;
+            font-size: 0.82rem !important;
         }
 
         .seccion-titulo {
-            font-size: 1.05rem;
+            font-size: 1.05rem !important;
         }
 
         .seccion-descripcion {
-            font-size: 0.79rem;
+            font-size: 0.78rem !important;
         }
 
         [data-testid="stMetric"] {
-            padding: 0.55rem;
-            min-height: 72px;
+            min-height: 72px !important;
+            padding: 0.6rem !important;
         }
 
         [data-testid="stMetricLabel"] {
@@ -467,18 +589,13 @@ st.markdown(
         }
 
         [data-testid="stMetricValue"] {
-            font-size: 0.92rem !important;
+            font-size: 0.98rem !important;
         }
 
         button[data-baseweb="tab"] {
             font-size: 0.74rem !important;
             padding-left: 0.55rem !important;
             padding-right: 0.55rem !important;
-        }
-
-        [data-testid="stSubheader"] h3 {
-            font-size: 1rem !important;
-            line-height: 1.3 !important;
         }
     }
 
@@ -491,46 +608,6 @@ st.markdown(
 # ============================================================
 # FUNCIONES AUXILIARES
 # ============================================================
-
-def titulo_seccion(
-    titulo,
-    descripcion=None,
-):
-
-    st.markdown(
-        f"""
-        <div class="seccion-titulo">
-            {titulo}
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    if descripcion:
-
-        st.markdown(
-            f"""
-            <div class="seccion-descripcion">
-                {descripcion}
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-
-def subtitulo(
-    texto,
-):
-
-    st.markdown(
-        f"""
-        <div class="seccion-titulo">
-            {texto}
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
 
 def obtener_estado_normalizado(df):
 
@@ -1329,17 +1406,21 @@ def guardar_excel_historial(
 # ============================================================
 
 st.markdown(
-    "<div class='titulo-principal'>"
-    "📊 Conciliación de pagos"
-    "</div>",
+    """
+    <div class="titulo-principal">
+        📊 Conciliación de pagos
+    </div>
+    """,
     unsafe_allow_html=True,
 )
 
 st.markdown(
-    "<div class='subtitulo-principal'>"
-    "Cargá la facturación y los pagos bancarios "
-    "para ejecutar el proceso automático de conciliación."
-    "</div>",
+    """
+    <div class="subtitulo-principal">
+        Cargá la facturación y los pagos bancarios
+        para ejecutar el proceso automático de conciliación.
+    </div>
+    """,
     unsafe_allow_html=True,
 )
 
@@ -1348,10 +1429,23 @@ st.markdown(
 # ARCHIVOS DE ENTRADA
 # ============================================================
 
-titulo_seccion(
-    "📂 Archivos de entrada",
-    "Seleccioná los archivos que querés utilizar "
-    "en esta conciliación.",
+st.markdown(
+    """
+    <div class="seccion-titulo">
+        📂 Archivos de entrada
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    """
+    <div class="seccion-descripcion">
+        Seleccioná los archivos que querés utilizar
+        en esta conciliación.
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 
@@ -1423,16 +1517,29 @@ if archivo_facturacion or archivo_pagos:
 
     st.divider()
 
-    titulo_seccion(
-        "👁️ Vista previa",
-        "Revisá rápidamente los primeros registros "
-        "antes de ejecutar la conciliación.",
+    st.markdown(
+        """
+        <div class="seccion-titulo">
+            👁️ Vista previa
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        """
+        <div class="seccion-descripcion">
+            Revisá rápidamente los primeros registros
+            antes de ejecutar la conciliación.
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
 
     if archivo_facturacion:
 
-        subtitulo(
+        st.subheader(
             "📄 Facturación"
         )
 
@@ -1465,7 +1572,7 @@ if archivo_facturacion or archivo_pagos:
 
     if archivo_pagos:
 
-        subtitulo(
+        st.subheader(
             "🏦 Pagos bancarios"
         )
 
@@ -1504,11 +1611,24 @@ if archivo_facturacion and archivo_pagos:
 
     st.divider()
 
-    titulo_seccion(
-        "🚀 Ejecutar conciliación",
-        "Los dos archivos están listos. "
-        "Ejecutá el proceso para comparar facturación "
-        "contra pagos bancarios.",
+    st.markdown(
+        """
+        <div class="seccion-titulo">
+            🚀 Ejecutar conciliación
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        """
+        <div class="seccion-descripcion">
+            Los dos archivos están listos.
+            Ejecutá el proceso para comparar facturación
+            contra pagos bancarios.
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
     ejecutar = st.button(
@@ -1764,10 +1884,23 @@ if archivo_facturacion and archivo_pagos:
 
             st.divider()
 
-            titulo_seccion(
-                "📊 Resultado de la conciliación",
-                "Resumen de los registros procesados "
-                "en esta ejecución.",
+            st.markdown(
+                """
+                <div class="seccion-titulo">
+                    📊 Resultado de la conciliación
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+            st.markdown(
+                """
+                <div class="seccion-descripcion">
+                    Resumen de los registros procesados
+                    en esta ejecución.
+                </div>
+                """,
+                unsafe_allow_html=True,
             )
 
 
@@ -1775,7 +1908,7 @@ if archivo_facturacion and archivo_pagos:
             # RESUMEN DE REGISTROS
             # =================================================
 
-            subtitulo(
+            st.subheader(
                 "📦 Resumen de registros"
             )
 
@@ -1818,7 +1951,7 @@ if archivo_facturacion and archivo_pagos:
             # IMPORTES
             # =================================================
 
-            subtitulo(
+            st.subheader(
                 "💰 Resumen financiero"
             )
 
@@ -1869,7 +2002,7 @@ if archivo_facturacion and archivo_pagos:
             )
 
 
-            subtitulo(
+            st.subheader(
                 "🔎 Estado de conciliación"
             )
 
@@ -2018,10 +2151,23 @@ if st.session_state.get(
 # DASHBOARD
 # ============================================================
 
-titulo_seccion(
-    "📊 Resultado del procesamiento",
-    "Consultá los resultados de la última conciliación "
-    "y revisá cada grupo de operaciones.",
+st.markdown(
+    """
+    <div class="seccion-titulo">
+        📊 Resultado del procesamiento
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    """
+    <div class="seccion-descripcion">
+        Consultá los resultados de la última conciliación
+        y revisá cada grupo de operaciones.
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 
@@ -2029,7 +2175,7 @@ titulo_seccion(
 # RESUMEN DE REGISTROS
 # ============================================================
 
-subtitulo(
+st.subheader(
     "📦 Resumen de registros"
 )
 
@@ -2072,7 +2218,7 @@ with col2:
 # RESUMEN FINANCIERO
 # ============================================================
 
-subtitulo(
+st.subheader(
     "💰 Resumen financiero"
 )
 
@@ -2123,7 +2269,7 @@ diferencia = float(
 )
 
 
-subtitulo(
+st.subheader(
     "🔎 Estado de conciliación"
 )
 
@@ -2178,7 +2324,7 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs(
 
 with tab1:
 
-    subtitulo(
+    st.subheader(
         "📊 Estados"
     )
 
@@ -2200,7 +2346,7 @@ with tab1:
     )
 
 
-    subtitulo(
+    st.subheader(
         "🏦 Pagos bancarios actuales"
     )
 
@@ -2218,7 +2364,7 @@ with tab1:
 
 with tab2:
 
-    subtitulo(
+    st.subheader(
         f"✅ Facturas conciliadas ({len(conciliados):,})"
     )
 
@@ -2261,7 +2407,7 @@ with tab2:
 
 with tab3:
 
-    subtitulo(
+    st.subheader(
         f"⚠️ Pendientes ({len(pendientes):,})"
     )
 
@@ -2302,7 +2448,7 @@ with tab3:
 
 with tab4:
 
-    subtitulo(
+    st.subheader(
         f"🏦 Pagos sin factura ({len(pagos_sin_factura):,})"
     )
 
@@ -2344,7 +2490,7 @@ with tab4:
 
 with tab5:
 
-    subtitulo(
+    st.subheader(
         f"📋 Resultado completo ({len(resultado_final):,})"
     )
 
@@ -2362,10 +2508,23 @@ with tab5:
 
 st.divider()
 
-titulo_seccion(
-    "📥 Descargar resultados",
-    "Descargá el resultado completo de la conciliación "
-    "en formato Excel.",
+st.markdown(
+    """
+    <div class="seccion-titulo">
+        📥 Descargar resultados
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    """
+    <div class="seccion-descripcion">
+        Descargá el resultado completo de la conciliación
+        en formato Excel.
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 
@@ -2407,3 +2566,4 @@ if st.button(
     st.switch_page(
         "pages/Historial.py"
     )
+
