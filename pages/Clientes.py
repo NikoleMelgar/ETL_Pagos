@@ -5,6 +5,7 @@
 
 import sys
 import json
+import html
 import re
 from pathlib import Path
 from datetime import datetime
@@ -61,32 +62,50 @@ st.markdown(
        ===================================================== */
 
     .block-container {
+        max-width: 1450px;
         padding-top: 1.5rem;
         padding-bottom: 3rem;
-        max-width: 1400px;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
     }
 
 
     /* =====================================================
-       CABECERA
+       HERO
        ===================================================== */
+
+    .clientes-hero {
+        background: linear-gradient(
+            135deg,
+            #f8fafc 0%,
+            #eef4ff 100%
+        );
+
+        border: 1px solid #e2e8f0;
+        border-radius: 22px;
+
+        padding: 1.8rem 2rem;
+        margin-bottom: 1.5rem;
+
+        box-shadow:
+            0 8px 25px rgba(15, 23, 42, 0.05);
+    }
 
     .clientes-kicker {
         color: #64748b;
-        font-size: 0.78rem;
+        font-size: 0.72rem;
         font-weight: 800;
         letter-spacing: 0.12em;
-        margin-bottom: 0.25rem;
+        margin-bottom: 0.35rem;
     }
 
     .clientes-title {
         color: #0f172a;
-        font-size: 2.2rem;
+        font-size: 2.25rem;
         font-weight: 800;
-        line-height: 1.2;
-        margin-bottom: 0.35rem;
+        line-height: 1.15;
+        margin-bottom: 0.45rem;
 
-        /* Evita que el título se corte horizontalmente */
         white-space: normal;
         overflow: visible;
         word-break: normal;
@@ -95,18 +114,109 @@ st.markdown(
 
     .clientes-description {
         color: #64748b;
-        font-size: 1rem;
-        line-height: 1.5;
-        margin-bottom: 1.4rem;
+        font-size: 0.98rem;
+        line-height: 1.55;
+        max-width: 850px;
     }
 
 
     /* =====================================================
-       TARJETAS
+       TÍTULOS
        ===================================================== */
 
-    .cliente-card-header {
-        padding: 0.15rem 0 0.7rem 0;
+    .section-title {
+        font-size: 1.35rem;
+        font-weight: 750;
+        color: #111827;
+        margin-top: 1.7rem;
+        margin-bottom: 0.15rem;
+        line-height: 1.3;
+
+        white-space: normal;
+        overflow: visible;
+        overflow-wrap: anywhere;
+    }
+
+    .section-description {
+        color: #64748b;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+
+    /* =====================================================
+       TARJETAS KPI
+       ===================================================== */
+
+    .cliente-kpi {
+        height: 100%;
+        box-sizing: border-box;
+
+        background: #ffffff;
+
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+
+        padding: 1.05rem 1.1rem;
+
+        box-shadow:
+            0 5px 18px rgba(15, 23, 42, 0.045);
+    }
+
+    .cliente-kpi-icon {
+        font-size: 1.35rem;
+        line-height: 1.2;
+        margin-bottom: 0.45rem;
+    }
+
+    .cliente-kpi-label {
+        color: #64748b;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.035em;
+        margin-bottom: 0.25rem;
+        line-height: 1.3;
+
+        white-space: normal;
+        overflow: visible;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    .cliente-kpi-value {
+        color: #0f172a;
+        font-size: 1.35rem;
+        font-weight: 800;
+        line-height: 1.25;
+
+        white-space: normal;
+        overflow: visible;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+
+    /* =====================================================
+       TARJETAS DE CLIENTES
+       ===================================================== */
+
+    .cliente-card {
+        background: #ffffff;
+
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+
+        padding: 1.15rem;
+
+        margin-bottom: 1rem;
+
+        box-shadow:
+            0 5px 18px rgba(15, 23, 42, 0.04);
     }
 
     .cliente-card-title {
@@ -114,12 +224,20 @@ st.markdown(
         font-size: 1.08rem;
         font-weight: 800;
         line-height: 1.3;
+
+        white-space: normal;
+        overflow: visible;
+        overflow-wrap: anywhere;
+        word-break: normal;
     }
 
     .cliente-card-cuit {
         color: #64748b;
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         margin-top: 0.2rem;
+
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 
 
@@ -139,22 +257,36 @@ st.markdown(
         color: #0f172a;
         font-size: 1rem;
         font-weight: 700;
-    }
 
-    .detalle-titulo {
-        color: #0f172a;
-        font-size: 1.15rem;
-        font-weight: 800;
-        margin-bottom: 0.3rem;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 
 
     /* =====================================================
-       MÉTRICAS
+       BOTONES
+       ===================================================== */
+
+    .stButton > button,
+    .stDownloadButton > button {
+        width: 100%;
+        min-height: 2.8rem;
+
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+
+        line-height: 1.25 !important;
+    }
+
+
+    /* =====================================================
+       MÉTRICAS NATIVAS
        ===================================================== */
 
     div[data-testid="stMetric"] {
         min-width: 0 !important;
+        overflow: visible !important;
     }
 
     div[data-testid="stMetricLabel"] {
@@ -179,110 +311,118 @@ st.markdown(
 
 
     /* =====================================================
-       CELULAR
+       RESPONSIVE
        ===================================================== */
 
     @media (max-width: 768px) {
 
-        /* -----------------------------------------------
-           CONTENEDOR
-           ----------------------------------------------- */
-
         .block-container {
-            padding-left: 0.75rem;
-            padding-right: 0.75rem;
-            padding-top: 1.35rem;
+            padding-top: 0.75rem;
+            padding-left: 0.65rem;
+            padding-right: 0.65rem;
             padding-bottom: 2rem;
-            max-width: 100%;
         }
 
 
-        /* -----------------------------------------------
-           TÍTULO
-           ----------------------------------------------- */
+        /* -------------------------------------------------
+           HERO
+           ------------------------------------------------- */
+
+        .clientes-hero {
+            padding: 1.25rem;
+            border-radius: 18px;
+        }
 
         .clientes-kicker {
-            font-size: 0.72rem;
-            margin-bottom: 0.35rem;
+            font-size: 0.68rem;
         }
 
         .clientes-title {
-            font-size: 1.55rem;
-            line-height: 1.3;
-
-            /*
-             * Importante:
-             * deja espacio suficiente arriba para que Streamlit
-             * no tape/corte visualmente el título.
-             */
-            margin-top: 0.2rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.65rem;
+            line-height: 1.25;
 
             white-space: normal !important;
             overflow: visible !important;
+            overflow-wrap: anywhere !important;
             word-break: normal !important;
-            overflow-wrap: break-word !important;
         }
 
         .clientes-description {
-            font-size: 0.9rem;
-            line-height: 1.45;
-            margin-bottom: 1.1rem;
+            font-size: 0.86rem;
+            line-height: 1.5;
         }
 
 
-        /* -----------------------------------------------
-           MÉTRICAS SUPERIORES
-           ----------------------------------------------- */
+        /* -------------------------------------------------
+           TÍTULOS
+           ------------------------------------------------- */
 
-        div[data-testid="stMetric"] {
-            padding: 0.45rem 0.1rem !important;
-            min-width: 0 !important;
-            overflow: visible !important;
-        }
+        .section-title {
+            font-size: 1.15rem;
 
-        div[data-testid="stMetricLabel"] {
             white-space: normal !important;
             overflow: visible !important;
-            text-overflow: clip !important;
-            min-height: auto !important;
+            overflow-wrap: anywhere !important;
         }
 
-        div[data-testid="stMetricLabel"] p {
-            font-size: 0.72rem !important;
-            line-height: 1.2 !important;
-            white-space: normal !important;
-            overflow: visible !important;
-            text-overflow: clip !important;
+        .section-description {
+            font-size: 0.82rem;
         }
 
-        div[data-testid="stMetricValue"] {
-            font-size: 1rem !important;
-            line-height: 1.2 !important;
+
+        /* -------------------------------------------------
+           KPI
+           ------------------------------------------------- */
+
+        .cliente-kpi {
+            margin-bottom: 0.65rem;
+            padding: 0.9rem;
+        }
+
+        .cliente-kpi-icon {
+            font-size: 1.15rem;
+        }
+
+        .cliente-kpi-label {
+            font-size: 0.68rem;
+
             white-space: normal !important;
             overflow: visible !important;
-            text-overflow: clip !important;
+            overflow-wrap: anywhere !important;
+        }
+
+        .cliente-kpi-value {
+            font-size: 1.15rem;
+
+            white-space: normal !important;
+            overflow: visible !important;
+            overflow-wrap: anywhere !important;
             word-break: break-word !important;
         }
 
 
-        /* -----------------------------------------------
-           TÍTULOS STREAMLIT
-           ----------------------------------------------- */
+        /* -------------------------------------------------
+           TARJETAS
+           ------------------------------------------------- */
 
-        h1,
-        h2,
-        h3 {
-            overflow: visible !important;
+        .cliente-card {
+            padding: 0.9rem;
+            border-radius: 16px;
+        }
+
+        .cliente-card-title {
+            font-size: 1rem;
+            line-height: 1.35;
+
             white-space: normal !important;
-            word-break: normal !important;
-            overflow-wrap: break-word !important;
+            overflow: visible !important;
+            overflow-wrap: anywhere !important;
         }
 
 
-        /* -----------------------------------------------
+        /* -------------------------------------------------
            COLUMNAS
-           ----------------------------------------------- */
+           ------------------------------------------------- */
 
         div[data-testid="stHorizontalBlock"] {
             min-width: 0 !important;
@@ -290,54 +430,33 @@ st.markdown(
 
         div[data-testid="column"] {
             min-width: 0 !important;
-        }
-
-
-        /* -----------------------------------------------
-           TARJETAS DE CLIENTES
-           ----------------------------------------------- */
-
-        div[data-testid="stVerticalBlockBorderWrapper"] {
-            width: 100% !important;
-            min-width: 0 !important;
             overflow: visible !important;
         }
 
 
-        /* -----------------------------------------------
-           NOMBRE DEL CLIENTE
-           ----------------------------------------------- */
-
-        .cliente-card-title {
-            font-size: 1rem;
-            line-height: 1.35;
-            white-space: normal !important;
-            overflow-wrap: anywhere !important;
-            word-break: normal !important;
-        }
-
-
-        /* -----------------------------------------------
+        /* -------------------------------------------------
            BOTONES
-           ----------------------------------------------- */
+           ------------------------------------------------- */
 
-        div[data-testid="stButton"] {
-            width: 100%;
-        }
+        .stButton > button,
+        .stDownloadButton > button {
+            width: 100% !important;
+            min-height: 2.8rem !important;
 
-        div[data-testid="stButton"] button {
-            min-height: 42px;
-            width: 100%;
             white-space: normal !important;
-            line-height: 1.2 !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+
             padding-left: 0.35rem !important;
             padding-right: 0.35rem !important;
+
+            line-height: 1.2 !important;
         }
 
 
-        /* -----------------------------------------------
+        /* -------------------------------------------------
            INPUTS
-           ----------------------------------------------- */
+           ------------------------------------------------- */
 
         input,
         textarea {
@@ -345,9 +464,9 @@ st.markdown(
         }
 
 
-        /* -----------------------------------------------
+        /* -------------------------------------------------
            DATAFRAME
-           ----------------------------------------------- */
+           ------------------------------------------------- */
 
         div[data-testid="stDataFrame"] {
             width: 100% !important;
@@ -355,24 +474,24 @@ st.markdown(
         }
 
 
-        /* -----------------------------------------------
-           CAPTIONS
-           ----------------------------------------------- */
-
-        .stCaption,
-        [data-testid="stCaptionContainer"] {
-            white-space: normal !important;
-            overflow-wrap: anywhere !important;
-        }
-
-
-        /* -----------------------------------------------
+        /* -------------------------------------------------
            ALERTAS
-           ----------------------------------------------- */
+           ------------------------------------------------- */
 
         div[data-testid="stAlert"] {
             width: 100% !important;
             min-width: 0 !important;
+            overflow-wrap: anywhere !important;
+        }
+
+
+        /* -------------------------------------------------
+           CAPTIONS
+           ------------------------------------------------- */
+
+        .stCaption,
+        [data-testid="stCaptionContainer"] {
+            white-space: normal !important;
             overflow-wrap: anywhere !important;
         }
 
@@ -569,6 +688,37 @@ def fecha_actual():
 
     return datetime.now().strftime(
         "%d/%m/%Y %H:%M:%S"
+    )
+
+
+# ============================================================
+# TARJETA KPI
+# ============================================================
+
+def mostrar_tarjeta_kpi(
+    icono,
+    etiqueta,
+    valor,
+):
+
+    st.html(
+        f"""
+        <div class="cliente-kpi">
+
+            <div class="cliente-kpi-icon">
+                {html.escape(str(icono))}
+            </div>
+
+            <div class="cliente-kpi-label">
+                {html.escape(str(etiqueta))}
+            </div>
+
+            <div class="cliente-kpi-value">
+                {html.escape(str(valor))}
+            </div>
+
+        </div>
+        """
     )
 
 
@@ -1176,22 +1326,25 @@ def eliminar_cliente(
 # CABECERA
 # ============================================================
 
-st.markdown(
+st.html(
     """
-    <div class="clientes-kicker">
-        GESTIÓN
-    </div>
+    <div class="clientes-hero">
 
-    <div class="clientes-title">
-        👥 Clientes
-    </div>
+        <div class="clientes-kicker">
+            GESTIÓN
+        </div>
 
-    <div class="clientes-description">
-        Administrá clientes y consultá cuánto facturaron,
-        cuánto pagaron y cuánto deben.
+        <div class="clientes-title">
+            👥 Clientes
+        </div>
+
+        <div class="clientes-description">
+            Administrá clientes y consultá cuánto facturaron,
+            cuánto pagaron y cuánto deben.
+        </div>
+
     </div>
-    """,
-    unsafe_allow_html=True,
+    """
 )
 
 
@@ -1261,29 +1414,33 @@ col1, col2, col3, col4 = st.columns(4)
 
 with col1:
 
-    st.metric(
-        "👥 Total clientes",
+    mostrar_tarjeta_kpi(
+        "👥",
+        "Total clientes",
         f"{total_clientes:,}",
     )
 
 with col2:
 
-    st.metric(
-        "🟢 Activos",
+    mostrar_tarjeta_kpi(
+        "🟢",
+        "Activos",
         f"{clientes_activos:,}",
     )
 
 with col3:
 
-    st.metric(
-        "⚪ Inactivos",
+    mostrar_tarjeta_kpi(
+        "⚪",
+        "Inactivos",
         f"{clientes_inactivos:,}",
     )
 
 with col4:
 
-    st.metric(
-        "💰 Total por cobrar",
+    mostrar_tarjeta_kpi(
+        "💰",
+        "Total por cobrar",
         f"${total_deuda:,.2f}",
     )
 
@@ -1309,12 +1466,16 @@ tab_nuevo, tab_lista = st.tabs(
 
 with tab_nuevo:
 
-    st.subheader(
-        "➕ Registrar nuevo cliente"
-    )
+    st.html(
+        """
+        <div class="section-title">
+            ➕ Registrar nuevo cliente
+        </div>
 
-    st.caption(
-        "Completá la información del cliente."
+        <div class="section-description">
+            Completá la información del cliente.
+        </div>
+        """
     )
 
     with st.form(
@@ -1495,8 +1656,12 @@ if cliente_ver is not None:
 
     st.divider()
 
-    st.subheader(
-        "👁️ Información del cliente"
+    st.html(
+        """
+        <div class="section-title">
+            👁️ Información del cliente
+        </div>
+        """
     )
 
     col1, col2, col3 = st.columns(3)
@@ -1551,8 +1716,12 @@ if cliente_ver is not None:
     # ESTADO DE CUENTA
     # ========================================================
 
-    st.subheader(
-        "💰 Estado de cuenta"
+    st.html(
+        """
+        <div class="section-title">
+            💰 Estado de cuenta
+        </div>
+        """
     )
 
     datos_estado = buscar_datos_cliente(
@@ -1571,29 +1740,33 @@ if cliente_ver is not None:
 
     with col1:
 
-        st.metric(
-            "📄 Facturado",
+        mostrar_tarjeta_kpi(
+            "📄",
+            "Facturado",
             f"${facturado:,.2f}",
         )
 
     with col2:
 
-        st.metric(
-            "🏦 Pagado",
+        mostrar_tarjeta_kpi(
+            "🏦",
+            "Pagado",
             f"${pagado:,.2f}",
         )
 
     with col3:
 
-        st.metric(
-            "💰 Debe",
+        mostrar_tarjeta_kpi(
+            "💰",
+            "Debe",
             f"${deuda:,.2f}",
         )
 
     with col4:
 
-        st.metric(
-            "📋 Pendientes",
+        mostrar_tarjeta_kpi(
+            "📋",
+            "Pendientes",
             f"{cantidad_pendientes:,}",
         )
 
@@ -1617,8 +1790,12 @@ if cliente_ver is not None:
     # DATOS PRINCIPALES
     # ========================================================
 
-    st.subheader(
-        "👤 Datos del cliente"
+    st.html(
+        """
+        <div class="section-title">
+            👤 Datos del cliente
+        </div>
+        """
     )
 
     col1, col2 = st.columns(2)
@@ -1700,8 +1877,12 @@ if cliente_ver is not None:
     # FACTURAS
     # ========================================================
 
-    st.subheader(
-        f"📄 Facturas del cliente ({cantidad_facturas:,})"
+    st.html(
+        f"""
+        <div class="section-title">
+            📄 Facturas del cliente ({cantidad_facturas:,})
+        </div>
+        """
     )
 
     facturas_cliente = obtener_facturas_cliente(
@@ -1788,8 +1969,12 @@ if cliente_ver is not None:
     # OBSERVACIONES
     # ========================================================
 
-    st.subheader(
-        "📝 Observaciones"
+    st.html(
+        """
+        <div class="section-title">
+            📝 Observaciones
+        </div>
+        """
     )
 
     observaciones = cliente_ver.get(
@@ -1988,8 +2173,12 @@ if cliente_editar is not None:
 
     st.divider()
 
-    st.subheader(
-        "✏️ Editar cliente"
+    st.html(
+        """
+        <div class="section-title">
+            ✏️ Editar cliente
+        </div>
+        """
     )
 
     if cliente_editar.get(
@@ -2241,8 +2430,12 @@ if cliente_editar is not None:
 
 with tab_lista:
 
-    st.subheader(
-        "👥 Gestión de clientes"
+    st.html(
+        """
+        <div class="section-title">
+            👥 Gestión de clientes
+        </div>
+        """
     )
 
     col1, col2 = st.columns(
@@ -2345,7 +2538,7 @@ with tab_lista:
 
 
     # ========================================================
-    # LISTADO NATIVO STREAMLIT
+    # LISTADO
     # ========================================================
 
     for cliente in clientes_filtrados:
@@ -2384,9 +2577,9 @@ with tab_lista:
         )
 
 
-        # ----------------------------------------------------
+        # ====================================================
         # ESTADO DE CUENTA
-        # ----------------------------------------------------
+        # ====================================================
 
         datos_estado = buscar_datos_cliente(
             cliente,
@@ -2416,213 +2609,212 @@ with tab_lista:
         # TARJETA
         # ====================================================
 
-        with st.container(
-            border=True
-        ):
+        st.html(
+            f"""
+            <div class="cliente-card">
 
-            # ------------------------------------------------
-            # CABECERA
-            # ------------------------------------------------
+                <div class="cliente-card-title">
+                    {html.escape(razon_social)}
+                </div>
 
-            col_nombre, col_estado = st.columns(
-                [3, 1]
+                <div class="cliente-card-cuit">
+                    CUIT: {html.escape(formatear_cuit(cuit) or "—")}
+                </div>
+
+            </div>
+            """
+        )
+
+
+        # ----------------------------------------------------
+        # ESTADO
+        # ----------------------------------------------------
+
+        if activo:
+
+            st.success(
+                "🟢 Activo"
             )
 
-            with col_nombre:
+        else:
 
-                st.markdown(
-                    f"### {razon_social}"
-                )
-
-                st.caption(
-                    f"CUIT: {formatear_cuit(cuit) or '—'}"
-                )
-
-            with col_estado:
-
-                if activo:
-
-                    st.success(
-                        "🟢 Activo",
-                        icon="🟢",
-                    )
-
-                else:
-
-                    st.warning(
-                        "⚪ Inactivo",
-                        icon="⚪",
-                    )
+            st.warning(
+                "⚪ Inactivo"
+            )
 
 
-            # ------------------------------------------------
-            # INFORMACIÓN
-            # ------------------------------------------------
+        # ----------------------------------------------------
+        # INFORMACIÓN
+        # ----------------------------------------------------
 
-            m1, m2, m3, m4 = st.columns(4)
+        col1, col2, col3, col4 = st.columns(4)
 
-            with m1:
+        with col1:
 
-                st.metric(
-                    "Facturado",
-                    f"${facturado:,.2f}",
-                )
+            mostrar_tarjeta_kpi(
+                "💰",
+                "Facturado",
+                f"${facturado:,.2f}",
+            )
 
-            with m2:
+        with col2:
 
-                st.metric(
-                    "Pagado",
-                    f"${pagado:,.2f}",
-                )
+            mostrar_tarjeta_kpi(
+                "🏦",
+                "Pagado",
+                f"${pagado:,.2f}",
+            )
 
-            with m3:
+        with col3:
 
-                st.metric(
-                    "Debe",
-                    f"${deuda:,.2f}",
-                )
+            mostrar_tarjeta_kpi(
+                "💰",
+                "Debe",
+                f"${deuda:,.2f}",
+            )
 
-            with m4:
+        with col4:
 
-                st.metric(
-                    "Pendientes",
-                    f"{cantidad_pendientes:,}",
-                )
+            mostrar_tarjeta_kpi(
+                "📋",
+                "Pendientes",
+                f"{cantidad_pendientes:,}",
+            )
 
 
-            # ------------------------------------------------
-            # SEGUNDA FILA
-            # ------------------------------------------------
+        # ----------------------------------------------------
+        # INFORMACIÓN ADICIONAL
+        # ----------------------------------------------------
+
+        st.caption(
+            f"📄 Total de facturas: "
+            f"{cantidad_facturas:,}"
+        )
+
+        if origen_archivo:
 
             st.caption(
-                f"📄 Total de facturas: "
-                f"{cantidad_facturas:,}"
+                "📁 Cliente detectado automáticamente desde conciliación"
             )
+
+        else:
+
+            st.caption(
+                "✏️ Cliente registrado manualmente"
+            )
+
+
+        # ----------------------------------------------------
+        # BOTONES
+        # ----------------------------------------------------
+
+        b1, b2, b3 = st.columns(3)
+
+        with b1:
+
+            ver = st.button(
+                "👁️ Ver",
+                key=f"ver_{cliente_id}",
+                use_container_width=True,
+            )
+
+        with b2:
+
+            editar = st.button(
+                "✏️ Editar",
+                key=f"editar_{cliente_id}",
+                use_container_width=True,
+            )
+
+        with b3:
 
             if origen_archivo:
 
-                st.caption(
-                    "📁 Cliente detectado automáticamente desde conciliación"
+                eliminar = False
+
+                st.button(
+                    "📁 Archivo",
+                    key=f"archivo_{cliente_id}",
+                    disabled=True,
+                    use_container_width=True,
                 )
 
             else:
 
-                st.caption(
-                    "✏️ Cliente registrado manualmente"
-                )
-
-
-            # ------------------------------------------------
-            # BOTONES
-            # ------------------------------------------------
-
-            b1, b2, b3 = st.columns(3)
-
-            with b1:
-
-                ver = st.button(
-                    "👁️ Ver",
-                    key=f"ver_{cliente_id}",
+                eliminar = st.button(
+                    "🗑️ Eliminar",
+                    key=f"eliminar_{cliente_id}",
                     use_container_width=True,
                 )
 
-            with b2:
 
-                editar = st.button(
-                    "✏️ Editar",
-                    key=f"editar_{cliente_id}",
-                    use_container_width=True,
-                )
+        # ----------------------------------------------------
+        # VER
+        # ----------------------------------------------------
 
-            with b3:
+        if ver:
 
-                if origen_archivo:
+            st.session_state[
+                "cliente_ver"
+            ] = cliente_id
 
-                    eliminar = False
+            st.session_state.pop(
+                "cliente_editar",
+                None,
+            )
 
-                    st.button(
-                        "📁 Archivo",
-                        key=f"archivo_{cliente_id}",
-                        disabled=True,
-                        use_container_width=True,
-                    )
+            st.session_state.pop(
+                "confirmar_eliminacion",
+                None,
+            )
 
-                else:
-
-                    eliminar = st.button(
-                        "🗑️ Eliminar",
-                        key=f"eliminar_{cliente_id}",
-                        use_container_width=True,
-                    )
+            st.rerun()
 
 
-            # ------------------------------------------------
-            # VER
-            # ------------------------------------------------
+        # ----------------------------------------------------
+        # EDITAR
+        # ----------------------------------------------------
 
-            if ver:
+        if editar:
 
-                st.session_state[
-                    "cliente_ver"
-                ] = cliente_id
+            st.session_state[
+                "cliente_editar"
+            ] = cliente_id
 
-                st.session_state.pop(
-                    "cliente_editar",
-                    None,
-                )
+            st.session_state.pop(
+                "cliente_ver",
+                None,
+            )
 
-                st.session_state.pop(
-                    "confirmar_eliminacion",
-                    None,
-                )
+            st.session_state.pop(
+                "confirmar_eliminacion",
+                None,
+            )
 
-                st.rerun()
-
-
-            # ------------------------------------------------
-            # EDITAR
-            # ------------------------------------------------
-
-            if editar:
-
-                st.session_state[
-                    "cliente_editar"
-                ] = cliente_id
-
-                st.session_state.pop(
-                    "cliente_ver",
-                    None,
-                )
-
-                st.session_state.pop(
-                    "confirmar_eliminacion",
-                    None,
-                )
-
-                st.rerun()
+            st.rerun()
 
 
-            # ------------------------------------------------
-            # ELIMINAR
-            # ------------------------------------------------
+        # ----------------------------------------------------
+        # ELIMINAR
+        # ----------------------------------------------------
 
-            if eliminar:
+        if eliminar:
 
-                st.session_state[
-                    "confirmar_eliminacion"
-                ] = cliente_id
+            st.session_state[
+                "confirmar_eliminacion"
+            ] = cliente_id
 
-                st.session_state.pop(
-                    "cliente_ver",
-                    None,
-                )
+            st.session_state.pop(
+                "cliente_ver",
+                None,
+            )
 
-                st.session_state.pop(
-                    "cliente_editar",
-                    None,
-                )
+            st.session_state.pop(
+                "cliente_editar",
+                None,
+            )
 
-                st.rerun()
+            st.rerun()
 
 
 # ============================================================
@@ -2634,3 +2826,4 @@ st.divider()
 st.caption(
     "Gestión de clientes · Sistema de conciliación"
 )
+
