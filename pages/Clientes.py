@@ -56,20 +56,11 @@ st.markdown(
     """
     <style>
 
-    /* =====================================================
-       CONTENEDOR GENERAL
-       ===================================================== */
-
     .block-container {
         padding-top: 1.5rem;
         padding-bottom: 3rem;
         max-width: 1400px;
     }
-
-
-    /* =====================================================
-       CABECERA
-       ===================================================== */
 
     .clientes-kicker {
         color: #64748b;
@@ -94,11 +85,6 @@ st.markdown(
         margin-bottom: 1.4rem;
     }
 
-
-    /* =====================================================
-       TARJETAS DE INFORMACIÓN
-       ===================================================== */
-
     .cliente-card-header {
         padding: 0.15rem 0 0.7rem 0;
     }
@@ -116,11 +102,6 @@ st.markdown(
         margin-top: 0.2rem;
     }
 
-
-    /* =====================================================
-       CAJAS DE MÉTRICAS
-       ===================================================== */
-
     .dato-label {
         color: #64748b;
         font-size: 0.72rem;
@@ -135,22 +116,12 @@ st.markdown(
         font-weight: 700;
     }
 
-
-    /* =====================================================
-       DETALLE
-       ===================================================== */
-
     .detalle-titulo {
         color: #0f172a;
         font-size: 1.15rem;
         font-weight: 800;
         margin-bottom: 0.3rem;
     }
-
-
-    /* =====================================================
-       CELULAR
-       ===================================================== */
 
     @media (max-width: 768px) {
 
@@ -465,10 +436,6 @@ def calcular_estado_cliente(
     if facturas.empty:
         return resultado
 
-    # --------------------------------------------------------
-    # CUIT
-    # --------------------------------------------------------
-
     columna_cuit = None
 
     for columna in facturas.columns:
@@ -485,10 +452,6 @@ def calcular_estado_cliente(
     if columna_cuit is None:
         return resultado
 
-    # --------------------------------------------------------
-    # FILTRAR CLIENTE
-    # --------------------------------------------------------
-
     datos = facturas[
         facturas[columna_cuit]
         .apply(normalizar_cuit)
@@ -497,10 +460,6 @@ def calcular_estado_cliente(
 
     if datos.empty:
         return resultado
-
-    # --------------------------------------------------------
-    # TOTAL
-    # --------------------------------------------------------
 
     columna_total = None
 
@@ -535,10 +494,6 @@ def calcular_estado_cliente(
         datos[columna_total].sum()
     )
 
-    # --------------------------------------------------------
-    # ESTADO
-    # --------------------------------------------------------
-
     columna_estado = None
 
     for columna in datos.columns:
@@ -571,10 +526,6 @@ def calcular_estado_cliente(
         .str.upper()
     )
 
-    # --------------------------------------------------------
-    # PAGADAS
-    # --------------------------------------------------------
-
     estados_pagados = [
         "PAGADO BANCO",
         "PAGADO MANUAL",
@@ -589,10 +540,6 @@ def calcular_estado_cliente(
             estados_pagados
         )
     ]
-
-    # --------------------------------------------------------
-    # PENDIENTES
-    # --------------------------------------------------------
 
     estados_pendientes = [
         "IMPAGA",
@@ -619,10 +566,6 @@ def calcular_estado_cliente(
     resultado["cantidad_pendientes"] = len(
         pendientes
     )
-
-    # --------------------------------------------------------
-    # SEGURIDAD
-    # --------------------------------------------------------
 
     if (
         resultado["deuda"] == 0
@@ -2247,10 +2190,6 @@ with tab_lista:
 
         # ====================================================
         # TARJETA
-        #
-        # IMPORTANTE:
-        # Se usa st.container en lugar de st.html.
-        # Esto evita que desaparezcan los textos.
         # ====================================================
 
         with st.container(

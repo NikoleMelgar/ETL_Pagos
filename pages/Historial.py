@@ -40,10 +40,6 @@ st.markdown(
     """
     <style>
 
-    /* ========================================================
-       BASE
-       ======================================================== */
-
     .block-container {
         max-width: 1400px;
         padding-top: 1.4rem;
@@ -52,11 +48,6 @@ st.markdown(
         padding-right: 1rem;
     }
 
-
-    /* ========================================================
-       OCULTAR ELEMENTOS INNECESARIOS
-       ======================================================== */
-
     #MainMenu {
         visibility: hidden;
     }
@@ -64,11 +55,6 @@ st.markdown(
     footer {
         visibility: hidden;
     }
-
-
-    /* ========================================================
-       ENCABEZADO
-       ======================================================== */
 
     .historial-kicker {
         font-size: 0.75rem;
@@ -92,104 +78,6 @@ st.markdown(
         margin-bottom: 1.5rem;
     }
 
-
-    /* ========================================================
-       RESUMEN
-       ======================================================== */
-
-    .resumen-card {
-        border: 1px solid #e2e8f0;
-        background: #ffffff;
-        border-radius: 16px;
-        padding: 1rem;
-        min-height: 125px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .resumen-icono {
-        font-size: 1.35rem;
-        margin-bottom: 0.45rem;
-    }
-
-    .resumen-label {
-        color: #64748b;
-        font-size: 0.72rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-    }
-
-    .resumen-valor {
-        color: #0f172a;
-        font-size: 1.35rem;
-        font-weight: 800;
-        margin-top: 0.25rem;
-        word-break: break-word;
-    }
-
-
-    /* ========================================================
-       TARJETA HISTORIAL
-       ======================================================== */
-
-    .historial-card {
-        border: 1px solid #e2e8f0;
-        background: #ffffff;
-        border-radius: 18px;
-        padding: 1.15rem;
-        margin-bottom: 1rem;
-        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
-    }
-
-
-    /* ========================================================
-       TEXTOS
-       ======================================================== */
-
-    .card-titulo {
-        color: #0f172a;
-        font-size: 1.1rem;
-        font-weight: 800;
-        margin-bottom: 0.2rem;
-    }
-
-    .card-fecha {
-        color: #64748b;
-        font-size: 0.82rem;
-    }
-
-
-    /* ========================================================
-       ESTADOS
-       ======================================================== */
-
-    .estado-ok {
-        display: inline-block;
-        background: #dcfce7;
-        color: #166534;
-        border-radius: 999px;
-        padding: 0.35rem 0.7rem;
-        font-size: 0.72rem;
-        font-weight: 800;
-        white-space: nowrap;
-    }
-
-    .estado-warning {
-        display: inline-block;
-        background: #fef3c7;
-        color: #92400e;
-        border-radius: 999px;
-        padding: 0.35rem 0.7rem;
-        font-size: 0.72rem;
-        font-weight: 800;
-        white-space: nowrap;
-    }
-
-
-    /* ========================================================
-       BOTONES
-       ======================================================== */
-
     .stButton > button {
         min-height: 44px;
         border-radius: 10px;
@@ -202,11 +90,6 @@ st.markdown(
         font-weight: 700;
         width: 100%;
     }
-
-
-    /* ========================================================
-       CELULAR
-       ======================================================== */
 
     @media (max-width: 768px) {
 
@@ -225,24 +108,6 @@ st.markdown(
             font-size: 0.88rem;
         }
 
-        .resumen-card {
-            min-height: 100px;
-            padding: 0.75rem;
-        }
-
-        .resumen-valor {
-            font-size: 1.05rem;
-        }
-
-        .historial-card {
-            padding: 0.85rem;
-            border-radius: 14px;
-        }
-
-        .card-titulo {
-            font-size: 1rem;
-        }
-
         [data-testid="stHorizontalBlock"] {
             gap: 0.5rem;
         }
@@ -252,7 +117,6 @@ st.markdown(
             width: 100%;
         }
     }
-
 
     @media (max-width: 480px) {
 
@@ -264,15 +128,6 @@ st.markdown(
         .historial-titulo {
             font-size: 1.45rem;
         }
-
-        .resumen-label {
-            font-size: 0.62rem;
-        }
-
-        .resumen-valor {
-            font-size: 0.95rem;
-        }
-
     }
 
     </style>
@@ -345,24 +200,28 @@ def guardar_historial(historial):
 def obtener_entero(valor):
 
     try:
+
         return int(valor or 0)
 
     except (
         TypeError,
         ValueError,
     ):
+
         return 0
 
 
 def obtener_decimal(valor):
 
     try:
+
         return float(valor or 0)
 
     except (
         TypeError,
         ValueError,
     ):
+
         return 0.0
 
 
@@ -398,12 +257,10 @@ def obtener_ruta_excel(nombre_archivo):
     if not nombre_archivo:
         return None
 
-    ruta = (
+    return (
         HISTORIAL_DIR
         / Path(str(nombre_archivo)).name
     )
-
-    return ruta
 
 
 def cargar_excel_historial(nombre_archivo):
@@ -413,12 +270,18 @@ def cargar_excel_historial(nombre_archivo):
     )
 
     if ruta_excel is None:
-        return None, "No hay archivo asociado."
 
-    if not ruta_excel.exists():
         return (
             None,
-            "El Excel asociado ya no existe en la carpeta historial.",
+            "No hay archivo asociado.",
+        )
+
+    if not ruta_excel.exists():
+
+        return (
+            None,
+            "El Excel asociado ya no existe "
+            "en la carpeta historial.",
         )
 
     try:
@@ -499,6 +362,10 @@ def sincronizar_sesion_al_eliminar(
         )
 
 
+# ============================================================
+# DETALLE EXCEL
+# ============================================================
+
 def mostrar_detalle_excel(
     nombre_excel,
     numero_conciliacion,
@@ -564,7 +431,7 @@ def mostrar_detalle_excel(
 
 
     # ========================================================
-    # TABS DEL DETALLE
+    # TABS
     # ========================================================
 
     nombres_preferidos = [
@@ -604,10 +471,7 @@ def mostrar_detalle_excel(
 
 
     tabs = st.tabs(
-        [
-            nombre
-            for nombre in nombres_tabs
-        ]
+        nombres_tabs
     )
 
 
@@ -646,24 +510,20 @@ def mostrar_detalle_excel(
 # ============================================================
 
 st.markdown(
-    '<div class="historial-kicker">'
-    'CONTROL FINANCIERO'
-    '</div>',
-    unsafe_allow_html=True,
-)
+    """
+    <div class="historial-kicker">
+        CONTROL FINANCIERO
+    </div>
 
-st.markdown(
-    '<div class="historial-titulo">'
-    '📚 Historial'
-    '</div>',
-    unsafe_allow_html=True,
-)
+    <div class="historial-titulo">
+        📚 Historial
+    </div>
 
-st.markdown(
-    '<div class="historial-descripcion">'
-    'Consultá, descargá y administrá todas las '
-    'conciliaciones realizadas.'
-    '</div>',
+    <div class="historial-descripcion">
+        Consultá, descargá y administrá todas las
+        conciliaciones realizadas.
+    </div>
+    """,
     unsafe_allow_html=True,
 )
 
@@ -851,6 +711,10 @@ resumen = [
 ]
 
 
+# ============================================================
+# RESUMEN NATIVO STREAMLIT
+# ============================================================
+
 for inicio in range(
     0,
     len(resumen),
@@ -876,22 +740,23 @@ for inicio in range(
 
         with columna:
 
-            st.markdown(
-                f"""
-                <div class="resumen-card">
-                    <div class="resumen-icono">
-                        {icono}
-                    </div>
-                    <div class="resumen-label">
-                        {etiqueta}
-                    </div>
-                    <div class="resumen-valor">
-                        {valor}
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+            with st.container(
+                border=True
+            ):
+
+                st.markdown(
+                    f"### {icono}"
+                )
+
+                st.caption(
+                    etiqueta
+                )
+
+                st.metric(
+                    etiqueta,
+                    valor,
+                    label_visibility="collapsed",
+                )
 
 
 # ============================================================
@@ -977,6 +842,7 @@ for indice, registro in enumerate(
         filtro_estado == "Correctas"
         and not correcta
     ):
+
         continue
 
 
@@ -984,6 +850,7 @@ for indice, registro in enumerate(
         filtro_estado == "Con diferencias"
         and correcta
     ):
+
         continue
 
 
@@ -995,13 +862,7 @@ for indice, registro in enumerate(
     )
 
 
-if filtro_orden == "Más antiguas":
-
-    historial_filtrado = list(
-        historial_filtrado
-    )
-
-else:
+if filtro_orden != "Más antiguas":
 
     historial_filtrado = list(
         reversed(
@@ -1070,15 +931,17 @@ for indice_real, registro in historial_filtrado:
     numero = indice_real + 1
 
 
-    # --------------------------------------------------------
-    # TARJETA
-    # --------------------------------------------------------
+    # ========================================================
+    # TARJETA PRINCIPAL
+    # ========================================================
 
-    with st.container(border=True):
+    with st.container(
+        border=True
+    ):
 
-        # ====================================================
+        # ----------------------------------------------------
         # CABECERA
-        # ====================================================
+        # ----------------------------------------------------
 
         col_titulo, col_estado = st.columns(
             [4, 1]
@@ -1111,9 +974,9 @@ for indice_real, registro in historial_filtrado:
                 )
 
 
-        # ====================================================
+        # ----------------------------------------------------
         # ESTADÍSTICAS
-        # ====================================================
+        # ----------------------------------------------------
 
         col1, col2, col3, col4 = st.columns(4)
 
@@ -1170,9 +1033,9 @@ for indice_real, registro in historial_filtrado:
             )
 
 
-        # ====================================================
+        # ----------------------------------------------------
         # IMPORTES
-        # ====================================================
+        # ----------------------------------------------------
 
         st.markdown(
             "**💰 Importes**"
@@ -1218,9 +1081,9 @@ for indice_real, registro in historial_filtrado:
             )
 
 
-        # ====================================================
+        # ----------------------------------------------------
         # ESTADO
-        # ====================================================
+        # ----------------------------------------------------
 
         if correcta:
 
@@ -1237,16 +1100,20 @@ for indice_real, registro in historial_filtrado:
             )
 
 
-        # ====================================================
+        # ----------------------------------------------------
         # ARCHIVO
-        # ====================================================
+        # ----------------------------------------------------
 
         ruta_excel = obtener_ruta_excel(
             nombre_excel
         )
 
 
-        if nombre_excel and ruta_excel and ruta_excel.exists():
+        if (
+            nombre_excel
+            and ruta_excel
+            and ruta_excel.exists()
+        ):
 
             try:
 
@@ -1297,9 +1164,9 @@ for indice_real, registro in historial_filtrado:
             )
 
 
-        # ====================================================
+        # ----------------------------------------------------
         # ACCIONES
-        # ====================================================
+        # ----------------------------------------------------
 
         st.markdown(
             "**⚙️ Acciones**"
@@ -1312,28 +1179,42 @@ for indice_real, registro in historial_filtrado:
 
 
         # ====================================================
-        # BOTÓN LUPITA
+        # DETALLE
         # ====================================================
 
-        detalle_key = (
-            f"ver_detalle_{indice_real}"
+        detalle_estado_key = (
+            f"detalle_abierto_{indice_real}"
+        )
+
+        detalle_boton_key = (
+            f"btn_detalle_{indice_real}"
         )
 
 
         with col_detalle:
 
             if st.button(
-                "🔍 Ver detalle",
-                key=detalle_key,
+                (
+                    "🔽 Ocultar detalle"
+                    if st.session_state.get(
+                        detalle_estado_key,
+                        False,
+                    )
+                    else
+                    "🔍 Ver detalle"
+                ),
+                key=detalle_boton_key,
                 width="stretch",
             ):
 
                 st.session_state[
-                    detalle_key
+                    detalle_estado_key
                 ] = not st.session_state.get(
-                    detalle_key,
+                    detalle_estado_key,
                     False,
                 )
+
+                st.rerun()
 
 
         # ====================================================
@@ -1341,7 +1222,7 @@ for indice_real, registro in historial_filtrado:
         # ====================================================
 
         if st.session_state.get(
-            detalle_key,
+            detalle_estado_key,
             False,
         ):
 
@@ -1499,10 +1380,6 @@ for indice_real, registro in historial_filtrado:
                     historial
                 ):
 
-                    # ----------------------------------------
-                    # SINCRONIZAR SESIÓN
-                    # ----------------------------------------
-
                     sincronizar_sesion_al_eliminar(
                         nombre_excel_eliminar
                     )
@@ -1565,4 +1442,3 @@ with st.expander(
 st.caption(
     "Historial de conciliaciones · Sistema de conciliación"
 )
-

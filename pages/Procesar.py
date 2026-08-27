@@ -120,6 +120,11 @@ st.markdown(
         margin-bottom: 0.9rem;
     }
 
+    /* Títulos móviles propios */
+    .titulo-mobile {
+        display: none;
+    }
+
 
     /* ======================================================
        TARJETAS
@@ -274,10 +279,12 @@ st.markdown(
 
         .seccion-titulo {
             font-size: 1.15rem;
+            line-height: 1.35;
         }
 
         .seccion-descripcion {
             font-size: 0.82rem;
+            line-height: 1.45;
         }
 
 
@@ -302,13 +309,19 @@ st.markdown(
         }
 
         [data-testid="stMetricLabel"] {
-            font-size: 0.7rem;
-            line-height: 1.2;
+            font-size: 0.72rem !important;
+            line-height: 1.25 !important;
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            word-break: normal !important;
         }
 
         [data-testid="stMetricValue"] {
-            font-size: 1.05rem;
-            line-height: 1.2;
+            font-size: 1.05rem !important;
+            line-height: 1.2 !important;
+            white-space: normal !important;
+            overflow: visible !important;
         }
 
 
@@ -318,6 +331,10 @@ st.markdown(
 
         [data-testid="stFileUploaderDropzone"] {
             padding: 0.7rem;
+        }
+
+        [data-testid="stFileUploaderDropzone"] section {
+            width: 100%;
         }
 
 
@@ -342,6 +359,7 @@ st.markdown(
             white-space: nowrap !important;
             scrollbar-width: none;
             display: flex !important;
+            width: 100%;
         }
 
         [data-baseweb="tab-list"]::-webkit-scrollbar {
@@ -350,9 +368,11 @@ st.markdown(
 
         button[data-baseweb="tab"] {
             min-width: max-content !important;
+            flex-shrink: 0 !important;
             padding-left: 0.7rem !important;
             padding-right: 0.7rem !important;
             font-size: 0.8rem !important;
+            white-space: nowrap !important;
         }
 
 
@@ -362,6 +382,8 @@ st.markdown(
 
         [data-testid="stDataFrame"] {
             font-size: 0.74rem;
+            width: 100%;
+            overflow-x: auto;
         }
 
 
@@ -371,6 +393,39 @@ st.markdown(
 
         .stCaption {
             font-size: 0.76rem;
+        }
+
+
+        /* --------------------------------------------------
+           SUBHEADER NATIVO
+           Evita que el título quede recortado.
+           -------------------------------------------------- */
+
+        [data-testid="stSubheader"] {
+            width: 100% !important;
+            overflow: visible !important;
+        }
+
+        [data-testid="stSubheader"] h3 {
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            word-break: normal !important;
+            overflow-wrap: anywhere !important;
+            line-height: 1.3 !important;
+        }
+
+
+        /* --------------------------------------------------
+           MARKDOWN
+           -------------------------------------------------- */
+
+        .stMarkdown {
+            max-width: 100%;
+        }
+
+        .stMarkdown p {
+            overflow-wrap: anywhere;
         }
     }
 
@@ -398,23 +453,32 @@ st.markdown(
             font-size: 1.05rem;
         }
 
+        .seccion-descripcion {
+            font-size: 0.79rem;
+        }
+
         [data-testid="stMetric"] {
             padding: 0.55rem;
             min-height: 72px;
         }
 
         [data-testid="stMetricLabel"] {
-            font-size: 0.64rem;
+            font-size: 0.68rem !important;
         }
 
         [data-testid="stMetricValue"] {
-            font-size: 0.92rem;
+            font-size: 0.92rem !important;
         }
 
         button[data-baseweb="tab"] {
             font-size: 0.74rem !important;
             padding-left: 0.55rem !important;
             padding-right: 0.55rem !important;
+        }
+
+        [data-testid="stSubheader"] h3 {
+            font-size: 1rem !important;
+            line-height: 1.3 !important;
         }
     }
 
@@ -427,6 +491,46 @@ st.markdown(
 # ============================================================
 # FUNCIONES AUXILIARES
 # ============================================================
+
+def titulo_seccion(
+    titulo,
+    descripcion=None,
+):
+
+    st.markdown(
+        f"""
+        <div class="seccion-titulo">
+            {titulo}
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    if descripcion:
+
+        st.markdown(
+            f"""
+            <div class="seccion-descripcion">
+                {descripcion}
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+
+def subtitulo(
+    texto,
+):
+
+    st.markdown(
+        f"""
+        <div class="seccion-titulo">
+            {texto}
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
 
 def obtener_estado_normalizado(df):
 
@@ -1244,19 +1348,10 @@ st.markdown(
 # ARCHIVOS DE ENTRADA
 # ============================================================
 
-st.markdown(
-    "<div class='seccion-titulo'>"
-    "📂 Archivos de entrada"
-    "</div>",
-    unsafe_allow_html=True,
-)
-
-st.markdown(
-    "<div class='seccion-descripcion'>"
+titulo_seccion(
+    "📂 Archivos de entrada",
     "Seleccioná los archivos que querés utilizar "
-    "en esta conciliación."
-    "</div>",
-    unsafe_allow_html=True,
+    "en esta conciliación.",
 )
 
 
@@ -1328,25 +1423,16 @@ if archivo_facturacion or archivo_pagos:
 
     st.divider()
 
-    st.markdown(
-        "<div class='seccion-titulo'>"
-        "👁️ Vista previa"
-        "</div>",
-        unsafe_allow_html=True,
-    )
-
-    st.markdown(
-        "<div class='seccion-descripcion'>"
+    titulo_seccion(
+        "👁️ Vista previa",
         "Revisá rápidamente los primeros registros "
-        "antes de ejecutar la conciliación."
-        "</div>",
-        unsafe_allow_html=True,
+        "antes de ejecutar la conciliación.",
     )
 
 
     if archivo_facturacion:
 
-        st.subheader(
+        subtitulo(
             "📄 Facturación"
         )
 
@@ -1379,7 +1465,7 @@ if archivo_facturacion or archivo_pagos:
 
     if archivo_pagos:
 
-        st.subheader(
+        subtitulo(
             "🏦 Pagos bancarios"
         )
 
@@ -1418,20 +1504,11 @@ if archivo_facturacion and archivo_pagos:
 
     st.divider()
 
-    st.markdown(
-        "<div class='seccion-titulo'>"
-        "🚀 Ejecutar conciliación"
-        "</div>",
-        unsafe_allow_html=True,
-    )
-
-    st.markdown(
-        "<div class='seccion-descripcion'>"
+    titulo_seccion(
+        "🚀 Ejecutar conciliación",
         "Los dos archivos están listos. "
         "Ejecutá el proceso para comparar facturación "
-        "contra pagos bancarios."
-        "</div>",
-        unsafe_allow_html=True,
+        "contra pagos bancarios.",
     )
 
     ejecutar = st.button(
@@ -1687,19 +1764,10 @@ if archivo_facturacion and archivo_pagos:
 
             st.divider()
 
-            st.markdown(
-                "<div class='seccion-titulo'>"
-                "📊 Resultado de la conciliación"
-                "</div>",
-                unsafe_allow_html=True,
-            )
-
-            st.markdown(
-                "<div class='seccion-descripcion'>"
+            titulo_seccion(
+                "📊 Resultado de la conciliación",
                 "Resumen de los registros procesados "
-                "en esta ejecución."
-                "</div>",
-                unsafe_allow_html=True,
+                "en esta ejecución.",
             )
 
 
@@ -1707,7 +1775,7 @@ if archivo_facturacion and archivo_pagos:
             # RESUMEN DE REGISTROS
             # =================================================
 
-            st.subheader(
+            subtitulo(
                 "📦 Resumen de registros"
             )
 
@@ -1750,7 +1818,7 @@ if archivo_facturacion and archivo_pagos:
             # IMPORTES
             # =================================================
 
-            st.subheader(
+            subtitulo(
                 "💰 Resumen financiero"
             )
 
@@ -1801,7 +1869,7 @@ if archivo_facturacion and archivo_pagos:
             )
 
 
-            st.subheader(
+            subtitulo(
                 "🔎 Estado de conciliación"
             )
 
@@ -1950,19 +2018,10 @@ if st.session_state.get(
 # DASHBOARD
 # ============================================================
 
-st.markdown(
-    "<div class='seccion-titulo'>"
-    "📊 Resultado del procesamiento"
-    "</div>",
-    unsafe_allow_html=True,
-)
-
-st.markdown(
-    "<div class='seccion-descripcion'>"
+titulo_seccion(
+    "📊 Resultado del procesamiento",
     "Consultá los resultados de la última conciliación "
-    "y revisá cada grupo de operaciones."
-    "</div>",
-    unsafe_allow_html=True,
+    "y revisá cada grupo de operaciones.",
 )
 
 
@@ -1970,7 +2029,7 @@ st.markdown(
 # RESUMEN DE REGISTROS
 # ============================================================
 
-st.subheader(
+subtitulo(
     "📦 Resumen de registros"
 )
 
@@ -2013,7 +2072,7 @@ with col2:
 # RESUMEN FINANCIERO
 # ============================================================
 
-st.subheader(
+subtitulo(
     "💰 Resumen financiero"
 )
 
@@ -2064,7 +2123,7 @@ diferencia = float(
 )
 
 
-st.subheader(
+subtitulo(
     "🔎 Estado de conciliación"
 )
 
@@ -2119,7 +2178,7 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs(
 
 with tab1:
 
-    st.subheader(
+    subtitulo(
         "📊 Estados"
     )
 
@@ -2141,7 +2200,7 @@ with tab1:
     )
 
 
-    st.subheader(
+    subtitulo(
         "🏦 Pagos bancarios actuales"
     )
 
@@ -2159,7 +2218,7 @@ with tab1:
 
 with tab2:
 
-    st.subheader(
+    subtitulo(
         f"✅ Facturas conciliadas ({len(conciliados):,})"
     )
 
@@ -2202,7 +2261,7 @@ with tab2:
 
 with tab3:
 
-    st.subheader(
+    subtitulo(
         f"⚠️ Pendientes ({len(pendientes):,})"
     )
 
@@ -2243,7 +2302,7 @@ with tab3:
 
 with tab4:
 
-    st.subheader(
+    subtitulo(
         f"🏦 Pagos sin factura ({len(pagos_sin_factura):,})"
     )
 
@@ -2285,7 +2344,7 @@ with tab4:
 
 with tab5:
 
-    st.subheader(
+    subtitulo(
         f"📋 Resultado completo ({len(resultado_final):,})"
     )
 
@@ -2303,19 +2362,10 @@ with tab5:
 
 st.divider()
 
-st.markdown(
-    "<div class='seccion-titulo'>"
-    "📥 Descargar resultados"
-    "</div>",
-    unsafe_allow_html=True,
-)
-
-st.markdown(
-    "<div class='seccion-descripcion'>"
+titulo_seccion(
+    "📥 Descargar resultados",
     "Descargá el resultado completo de la conciliación "
-    "en formato Excel."
-    "</div>",
-    unsafe_allow_html=True,
+    "en formato Excel.",
 )
 
 
