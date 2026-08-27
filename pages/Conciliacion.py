@@ -3,6 +3,7 @@
 # ============================================================
 
 from io import BytesIO
+import html
 
 import streamlit as st
 import pandas as pd
@@ -23,7 +24,7 @@ st.set_page_config(
 
 
 # ============================================================
-# ESTILOS
+# ESTILOS GENERALES
 # ============================================================
 
 st.markdown(
@@ -31,60 +32,427 @@ st.markdown(
     <style>
 
     .block-container {
-        padding-top: 2rem;
+        max-width: 1450px;
+        padding-top: 1.5rem;
         padding-bottom: 3rem;
     }
 
-    .titulo-principal {
-        font-size: 2.4rem;
+    /* -------------------------------------------------------
+       TÍTULOS
+       ------------------------------------------------------- */
+
+    .section-title {
+        font-size: 1.35rem;
         font-weight: 750;
-        margin-bottom: 0.2rem;
+        color: #111827;
+        margin-top: 1.7rem;
+        margin-bottom: 0.15rem;
     }
 
-    .subtitulo {
-        color: #6b7280;
-        font-size: 1rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .tarjeta {
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        padding: 1rem;
-        background: #ffffff;
+    .section-description {
+        color: #64748b;
+        font-size: 0.88rem;
         margin-bottom: 1rem;
     }
 
-    .estado-ok {
-        background-color: #f0fdf4;
+    /* -------------------------------------------------------
+       HERO
+       ------------------------------------------------------- */
+
+    .hero {
+        background: linear-gradient(
+            135deg,
+            #f8fafc 0%,
+            #eef4ff 100%
+        );
+
+        border: 1px solid #e2e8f0;
+        border-radius: 22px;
+
+        padding: 1.8rem 2rem;
+        margin-bottom: 1.5rem;
+
+        box-shadow:
+            0 8px 25px rgba(15, 23, 42, 0.05);
+    }
+
+    .hero-kicker {
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        color: #64748b;
+        margin-bottom: 0.35rem;
+    }
+
+    .hero-title {
+        font-size: 2.25rem;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1.15;
+        margin-bottom: 0.45rem;
+    }
+
+    .hero-description {
+        color: #64748b;
+        font-size: 0.98rem;
+        line-height: 1.55;
+        max-width: 800px;
+    }
+
+    /* -------------------------------------------------------
+       ESTADO GENERAL
+       ------------------------------------------------------- */
+
+    .status-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+
+        padding: 1.25rem 1.4rem;
+        margin-bottom: 1rem;
+
+        border-radius: 18px;
         border: 1px solid #bbf7d0;
-        border-radius: 12px;
-        padding: 1rem;
+
+        background: linear-gradient(
+            135deg,
+            #f0fdf4,
+            #ffffff
+        );
+
+        box-shadow:
+            0 5px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .status-main {
         color: #166534;
-        margin: 1rem 0;
+        font-size: 1.05rem;
+        font-weight: 800;
+        margin-bottom: 0.2rem;
     }
 
-    .estado-alerta {
-        background-color: #fffbeb;
-        border: 1px solid #fde68a;
-        border-radius: 12px;
-        padding: 1rem;
+    .status-detail {
+        color: #64748b;
+        font-size: 0.85rem;
+    }
+
+    .status-amount {
+        color: #166534;
+        font-size: 1.5rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .status-warning {
+        border-color: #fde68a;
+        background: linear-gradient(
+            135deg,
+            #fffbeb,
+            #ffffff
+        );
+    }
+
+    .status-warning .status-main,
+    .status-warning .status-amount {
         color: #92400e;
-        margin: 1rem 0;
     }
 
-    .estado-error {
-        background-color: #fef2f2;
-        border: 1px solid #fecaca;
-        border-radius: 12px;
+    /* -------------------------------------------------------
+       KPI
+       ------------------------------------------------------- */
+
+    .kpi-card {
+        height: 100%;
+
+        background: #ffffff;
+
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+
+        padding: 1.05rem 1.1rem;
+
+        box-shadow:
+            0 5px 18px rgba(15, 23, 42, 0.045);
+
+        transition:
+            transform 0.15s ease,
+            box-shadow 0.15s ease;
+    }
+
+    .kpi-icon {
+        font-size: 1.35rem;
+        margin-bottom: 0.45rem;
+    }
+
+    .kpi-label {
+        color: #64748b;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.035em;
+        margin-bottom: 0.25rem;
+    }
+
+    .kpi-value {
+        color: #0f172a;
+        font-size: 1.45rem;
+        font-weight: 800;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .kpi-money {
+        font-size: 1.15rem;
+    }
+
+    /* -------------------------------------------------------
+       PROGRESO
+       ------------------------------------------------------- */
+
+    .progress-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        padding: 1.1rem 1.2rem;
+        box-shadow:
+            0 5px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .progress-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .progress-title {
+        font-size: 0.85rem;
+        font-weight: 750;
+        color: #334155;
+    }
+
+    .progress-value {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .progress-track {
+        height: 10px;
+        width: 100%;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: #2563eb;
+    }
+
+    .progress-description {
+        color: #64748b;
+        font-size: 0.78rem;
+        margin-top: 0.55rem;
+    }
+
+    /* -------------------------------------------------------
+       DISTRIBUCIÓN
+       ------------------------------------------------------- */
+
+    .distribution-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 1rem 1.1rem;
+        margin-bottom: 0.7rem;
+        box-shadow:
+            0 4px 14px rgba(15, 23, 42, 0.035);
+    }
+
+    .distribution-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.55rem;
+    }
+
+    .distribution-name {
+        color: #334155;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+    }
+
+    .distribution-number {
+        color: #0f172a;
+        font-size: 1rem;
+        font-weight: 800;
+    }
+
+    .distribution-bar {
+        width: 100%;
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .distribution-fill {
+        height: 100%;
+        background: #2563eb;
+        border-radius: 999px;
+    }
+
+    .distribution-percent {
+        color: #64748b;
+        font-size: 0.72rem;
+        margin-top: 0.4rem;
+    }
+
+    /* -------------------------------------------------------
+       REGISTROS
+       ------------------------------------------------------- */
+
+    .registro-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 17px;
         padding: 1rem;
-        color: #991b1b;
-        margin: 1rem 0;
+        margin-bottom: 0.75rem;
+
+        box-shadow:
+            0 4px 14px rgba(15, 23, 42, 0.035);
     }
 
-    .seccion {
-        margin-top: 1.5rem;
-        margin-bottom: 0.75rem;
+    .registro-title {
+        font-size: 1rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 0.7rem;
+    }
+
+    .dato-responsive {
+        padding: 0.52rem 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .dato-responsive:last-child {
+        border-bottom: 0;
+    }
+
+    .dato-label {
+        color: #64748b;
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.035em;
+        margin-bottom: 0.12rem;
+    }
+
+    .dato-value {
+        color: #0f172a;
+        font-size: 0.91rem;
+        font-weight: 600;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    /* -------------------------------------------------------
+       FILTROS
+       ------------------------------------------------------- */
+
+    .filter-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    /* -------------------------------------------------------
+       RESPONSIVE
+       ------------------------------------------------------- */
+
+    @media (max-width: 768px) {
+
+        .block-container {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+            padding-top: 0.75rem;
+        }
+
+        .hero {
+            padding: 1.25rem;
+            border-radius: 18px;
+        }
+
+        .hero-title {
+            font-size: 1.65rem;
+        }
+
+        .hero-description {
+            font-size: 0.86rem;
+        }
+
+        .status-card {
+            display: block;
+            padding: 1rem;
+        }
+
+        .status-amount {
+            margin-top: 0.7rem;
+            font-size: 1.3rem;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+        }
+
+        .kpi-card {
+            margin-bottom: 0.65rem;
+        }
+
+        .kpi-value {
+            font-size: 1.3rem;
+        }
+
+        .kpi-money {
+            font-size: 1.05rem;
+        }
+
+        .progress-header {
+            align-items: flex-start;
+        }
+
+        .distribution-card {
+            padding: 0.9rem;
+        }
+
+        .registro-card {
+            padding: 0.85rem;
+        }
+
+        .stButton > button,
+        .stDownloadButton > button {
+            width: 100%;
+            min-height: 2.8rem;
+        }
+
+        [data-baseweb="tab-list"] {
+            overflow-x: auto;
+            flex-wrap: nowrap;
+        }
+
+        [data-baseweb="tab"] {
+            white-space: nowrap;
+            font-size: 0.82rem;
+        }
     }
 
     </style>
@@ -98,18 +466,12 @@ st.markdown(
 # ============================================================
 
 def obtener_estado_normalizado(df):
-    """
-    Devuelve la columna Estado normalizada.
-    """
 
     if df is None or not isinstance(df, pd.DataFrame):
         return pd.Series(dtype="object")
 
     if "Estado" not in df.columns:
-        return pd.Series(
-            [""] * len(df),
-            index=df.index,
-        )
+        return pd.Series([""] * len(df), index=df.index)
 
     return (
         df["Estado"]
@@ -120,11 +482,6 @@ def obtener_estado_normalizado(df):
 
 
 def convertir_importe_serie(df):
-    """
-    Busca una columna de importe utilizable.
-    Prioridad:
-    Total -> Importe -> columnas que contengan importe.
-    """
 
     if df is None or df.empty:
         return pd.Series(
@@ -150,13 +507,10 @@ def convertir_importe_serie(df):
     for columna in candidatos:
 
         try:
-
-            serie = pd.to_numeric(
+            return pd.to_numeric(
                 df[columna],
                 errors="coerce",
             ).fillna(0)
-
-            return serie
 
         except Exception:
             continue
@@ -174,39 +528,25 @@ def filtrar_dataframe(
     importe_minimo=None,
     importe_maximo=None,
 ):
-    """
-    Aplica filtros sobre el resultado.
-    """
 
     if dataframe is None or not isinstance(
         dataframe,
         pd.DataFrame,
     ):
-
         return pd.DataFrame()
 
     resultado = dataframe.copy()
-
-    # --------------------------------------------------------
-    # FILTRO ESTADO
-    # --------------------------------------------------------
 
     if (
         estado != "Todos"
         and "Estado" in resultado.columns
     ):
 
-        estados = obtener_estado_normalizado(
-            resultado
-        )
+        estados = obtener_estado_normalizado(resultado)
 
         resultado = resultado[
             estados == estado.upper()
         ].copy()
-
-    # --------------------------------------------------------
-    # FILTRO TEXTO
-    # --------------------------------------------------------
 
     texto = str(texto).strip().lower()
 
@@ -223,29 +563,23 @@ def filtrar_dataframe(
 
                 mascara = (
                     mascara
-                    | resultado[columna]
+                    |
+                    resultado[columna]
                     .astype(str)
                     .str.lower()
                     .str.contains(
                         texto,
                         na=False,
+                        regex=False,
                     )
                 )
 
             except Exception:
                 pass
 
-        resultado = resultado[
-            mascara
-        ].copy()
+        resultado = resultado[mascara].copy()
 
-    # --------------------------------------------------------
-    # FILTRO IMPORTE
-    # --------------------------------------------------------
-
-    importes = convertir_importe_serie(
-        resultado
-    )
+    importes = convertir_importe_serie(resultado)
 
     if importe_minimo is not None:
 
@@ -253,9 +587,7 @@ def filtrar_dataframe(
             importes >= importe_minimo
         ].copy()
 
-        importes = convertir_importe_serie(
-            resultado
-        )
+        importes = convertir_importe_serie(resultado)
 
     if importe_maximo is not None:
 
@@ -266,12 +598,7 @@ def filtrar_dataframe(
     return resultado
 
 
-def generar_excel(
-    dataframe,
-):
-    """
-    Genera Excel para descarga.
-    """
+def generar_excel(dataframe):
 
     output = BytesIO()
 
@@ -289,13 +616,7 @@ def generar_excel(
             sheet_name="Conciliación",
         )
 
-        worksheet = writer.book[
-            "Conciliación"
-        ]
-
-        # ----------------------------------------------------
-        # ENCABEZADO
-        # ----------------------------------------------------
+        worksheet = writer.book["Conciliación"]
 
         header_fill = PatternFill(
             fill_type="solid",
@@ -328,10 +649,6 @@ def generar_excel(
 
         worksheet.freeze_panes = "A2"
 
-        # ----------------------------------------------------
-        # FILTRO
-        # ----------------------------------------------------
-
         if worksheet.max_row > 1:
 
             worksheet.auto_filter.ref = (
@@ -340,22 +657,14 @@ def generar_excel(
                 f"{worksheet.max_row}"
             )
 
-        # ----------------------------------------------------
-        # ANCHO DE COLUMNAS
-        # ----------------------------------------------------
-
         for numero_columna, nombre_columna in enumerate(
             dataframe.columns,
             start=1,
         ):
 
-            letra = get_column_letter(
-                numero_columna
-            )
+            letra = get_column_letter(numero_columna)
 
-            max_length = len(
-                str(nombre_columna)
-            )
+            max_length = len(str(nombre_columna))
 
             try:
 
@@ -373,27 +682,19 @@ def generar_excel(
             except Exception:
                 pass
 
-            worksheet.column_dimensions[
-                letra
-            ].width = min(
+            worksheet.column_dimensions[letra].width = min(
                 max(max_length + 2, 12),
                 35,
             )
-
-        # ----------------------------------------------------
-        # FORMATOS
-        # ----------------------------------------------------
 
         for numero_columna, nombre_columna in enumerate(
             dataframe.columns,
             start=1,
         ):
 
-            nombre = (
-                str(nombre_columna)
-                .lower()
-                .strip()
-            )
+            nombre = str(
+                nombre_columna
+            ).lower().strip()
 
             if "fecha" in nombre:
 
@@ -405,9 +706,7 @@ def generar_excel(
                     worksheet.cell(
                         fila,
                         numero_columna,
-                    ).number_format = (
-                        "dd/mm/yyyy"
-                    )
+                    ).number_format = "dd/mm/yyyy"
 
             if (
                 nombre == "total"
@@ -423,9 +722,7 @@ def generar_excel(
                     worksheet.cell(
                         fila,
                         numero_columna,
-                    ).number_format = (
-                        "$ #,##0.00"
-                    )
+                    ).number_format = "$ #,##0.00"
 
     output.seek(0)
 
@@ -433,7 +730,120 @@ def generar_excel(
 
 
 # ============================================================
-# RECUPERAR RESULTADO
+# TARJETA HTML SEGURA
+# ============================================================
+
+def mostrar_tarjeta_kpi(
+    icono,
+    etiqueta,
+    valor,
+    clase="",
+):
+
+    st.html(
+        f"""
+        <div class="kpi-card">
+
+            <div class="kpi-icon">
+                {html.escape(str(icono))}
+            </div>
+
+            <div class="kpi-label">
+                {html.escape(str(etiqueta))}
+            </div>
+
+            <div class="kpi-value {html.escape(str(clase))}">
+                {html.escape(str(valor))}
+            </div>
+
+        </div>
+        """
+    )
+
+
+# ============================================================
+# REGISTROS RESPONSIVE
+# ============================================================
+
+def mostrar_dataframe_responsive(
+    dataframe,
+    titulo_fila="Registro",
+    max_filas=None,
+):
+
+    if dataframe is None or not isinstance(
+        dataframe,
+        pd.DataFrame,
+    ):
+        return
+
+    datos = dataframe.copy()
+
+    if max_filas is not None:
+        datos = datos.head(max_filas)
+
+    if datos.empty:
+
+        st.info(
+            "No hay registros para mostrar."
+        )
+
+        return
+
+    st.caption(
+        f"Mostrando {len(datos):,} registro(s)."
+    )
+
+    for numero, (_, fila) in enumerate(
+        datos.iterrows(),
+        start=1,
+    ):
+
+        contenido = f"""
+        <div class="registro-card">
+
+            <div class="registro-title">
+                {html.escape(str(titulo_fila))} #{numero}
+            </div>
+        """
+
+        for columna in datos.columns:
+
+            valor = fila[columna]
+
+            if pd.isna(valor):
+
+                texto = "—"
+
+            elif isinstance(valor, float):
+
+                texto = f"{valor:,.2f}"
+
+            else:
+
+                texto = str(valor)
+
+            contenido += f"""
+                <div class="dato-responsive">
+
+                    <div class="dato-label">
+                        {html.escape(str(columna))}
+                    </div>
+
+                    <div class="dato-value">
+                        {html.escape(texto)}
+                    </div>
+
+                </div>
+            """
+
+        contenido += "</div>"
+
+        st.html(contenido)
+
+
+# ============================================================
+# RESULTADO
 # ============================================================
 
 resultado_guardado = st.session_state.get(
@@ -443,29 +853,34 @@ resultado_guardado = st.session_state.get(
 
 
 # ============================================================
-# TÍTULO
+# HERO
 # ============================================================
 
-st.markdown(
-    '<div class="titulo-principal">'
-    '🔎 Centro de conciliación'
-    '</div>',
-    unsafe_allow_html=True,
-)
-
-st.markdown(
+st.html(
     """
-    <div class="subtitulo">
-        Analizá, filtrá y revisá en detalle el resultado
-        de la conciliación de pagos.
+    <div class="hero">
+
+        <div class="hero-kicker">
+            CONTROL FINANCIERO
+        </div>
+
+        <div class="hero-title">
+            🔎 Centro de conciliación
+        </div>
+
+        <div class="hero-description">
+            Analizá, filtrá y revisá en detalle
+            los pagos bancarios y su correspondencia
+            con la facturación.
+        </div>
+
     </div>
-    """,
-    unsafe_allow_html=True,
+    """
 )
 
 
 # ============================================================
-# VALIDAR EXISTENCIA
+# VALIDAR RESULTADO
 # ============================================================
 
 if resultado_guardado is None:
@@ -498,26 +913,17 @@ if resultado_guardado is None:
     st.stop()
 
 
-# ============================================================
-# VALIDAR DICCIONARIO
-# ============================================================
-
 if not isinstance(
     resultado_guardado,
     dict,
 ):
 
     st.error(
-        "❌ El resultado almacenado no tiene "
-        "un formato válido."
+        "❌ El resultado almacenado no tiene un formato válido."
     )
 
     st.stop()
 
-
-# ============================================================
-# VALIDAR CLAVES
-# ============================================================
 
 claves_requeridas = [
     "facturas",
@@ -536,8 +942,7 @@ faltantes = [
 if faltantes:
 
     st.error(
-        "❌ Faltan datos necesarios para mostrar "
-        "la conciliación."
+        "❌ Faltan datos necesarios para mostrar la conciliación."
     )
 
     st.write(
@@ -549,33 +954,15 @@ if faltantes:
 
 
 # ============================================================
-# EXTRAER DATOS
+# DATOS
 # ============================================================
 
-facturas = resultado_guardado[
-    "facturas"
-]
+facturas = resultado_guardado["facturas"]
+pagos = resultado_guardado["pagos"]
+resultado_final = resultado_guardado["resultado"]
+pagos_banco = resultado_guardado["pagos_banco"]
+metricas = resultado_guardado["metricas"]
 
-pagos = resultado_guardado[
-    "pagos"
-]
-
-resultado_final = resultado_guardado[
-    "resultado"
-]
-
-pagos_banco = resultado_guardado[
-    "pagos_banco"
-]
-
-metricas = resultado_guardado[
-    "metricas"
-]
-
-
-# ============================================================
-# VALIDAR DATAFRAME
-# ============================================================
 
 if not isinstance(
     resultado_final,
@@ -602,35 +989,24 @@ if not isinstance(
 
 
 # ============================================================
-# ESTADOS
+# MÉTRICAS
 # ============================================================
 
 estados = obtener_estado_normalizado(
     resultado_final
 )
 
-
-# ============================================================
-# MÉTRICAS
-# ============================================================
-
 cantidad_facturas = metricas.get(
     "cantidad_facturas",
     len(facturas)
-    if isinstance(
-        facturas,
-        pd.DataFrame,
-    )
+    if isinstance(facturas, pd.DataFrame)
     else 0,
 )
 
 cantidad_pagos = metricas.get(
     "cantidad_pagos",
     len(pagos_banco)
-    if isinstance(
-        pagos_banco,
-        pd.DataFrame,
-    )
+    if isinstance(pagos_banco, pd.DataFrame)
     else 0,
 )
 
@@ -674,130 +1050,184 @@ diferencia = metricas.get(
 # ESTADO GENERAL
 # ============================================================
 
-st.subheader(
-    "📊 Estado general"
+st.html(
+    """
+    <div class="section-title">
+        Estado de la conciliación
+    </div>
+
+    <div class="section-description">
+        Resultado general del proceso de control.
+    </div>
+    """
 )
+
 
 if abs(float(diferencia)) < 0.01:
 
-    st.markdown(
+    st.html(
         f"""
-        <div class="estado-ok">
-            <strong>🟢 Conciliación correcta</strong><br>
-            Los pagos bancarios están controlados.
-            Diferencia:
-            <strong>${float(diferencia):,.2f}</strong>
+        <div class="status-card">
+
+            <div>
+
+                <div class="status-main">
+                    🟢 Conciliación correcta
+                </div>
+
+                <div class="status-detail">
+                    No se detectaron diferencias
+                    significativas en el proceso.
+                </div>
+
+            </div>
+
+            <div class="status-amount">
+                ${float(diferencia):,.2f}
+            </div>
+
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 else:
 
-    st.markdown(
+    st.html(
         f"""
-        <div class="estado-alerta">
-            <strong>🟠 Existen diferencias</strong><br>
-            Revisá las operaciones pendientes.
-            Diferencia:
-            <strong>${float(diferencia):,.2f}</strong>
+        <div class="status-card status-warning">
+
+            <div>
+
+                <div class="status-main">
+                    🟠 Existen diferencias
+                </div>
+
+                <div class="status-detail">
+                    Revisá las operaciones pendientes
+                    antes de cerrar la conciliación.
+                </div>
+
+            </div>
+
+            <div class="status-amount">
+                ${float(diferencia):,.2f}
+            </div>
+
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
 # ============================================================
-# KPIs - CANTIDADES
+# RESUMEN DE REGISTROS
 # ============================================================
 
-st.subheader(
-    "📦 Indicadores de registros"
+st.html(
+    """
+    <div class="section-title">
+        📦 Resumen de registros
+    </div>
+
+    <div class="section-description">
+        Cantidad de operaciones involucradas
+        en la conciliación.
+    </div>
+    """
 )
+
 
 col1, col2, col3, col4 = st.columns(4)
 
 with col1:
-
-    st.metric(
-        "📄 Facturas",
+    mostrar_tarjeta_kpi(
+        "📄",
+        "Facturas",
         f"{int(cantidad_facturas):,}",
     )
 
 with col2:
-
-    st.metric(
-        "🏦 Pagos bancarios",
+    mostrar_tarjeta_kpi(
+        "🏦",
+        "Pagos bancarios",
         f"{int(cantidad_pagos):,}",
     )
 
 with col3:
-
-    st.metric(
-        "✅ Conciliados",
+    mostrar_tarjeta_kpi(
+        "✅",
+        "Conciliados",
         f"{int(cantidad_conciliados):,}",
     )
 
 with col4:
-
-    st.metric(
-        "⚠️ Sin factura",
+    mostrar_tarjeta_kpi(
+        "⚠️",
+        "Sin factura",
         f"{int(cantidad_sin_factura):,}",
     )
 
 
 # ============================================================
-# KPIs - IMPORTES
+# RESUMEN FINANCIERO
 # ============================================================
 
-st.subheader(
-    "💰 Indicadores financieros"
+st.html(
+    """
+    <div class="section-title">
+        💰 Resumen financiero
+    </div>
+
+    <div class="section-description">
+        Importes acumulados del proceso de conciliación.
+    </div>
+    """
 )
+
 
 col1, col2, col3, col4 = st.columns(4)
 
 with col1:
-
-    st.metric(
+    mostrar_tarjeta_kpi(
+        "💰",
         "Total facturado",
         f"${float(total_facturado):,.2f}",
+        "kpi-money",
     )
 
 with col2:
-
-    st.metric(
-        "Total pagos banco",
+    mostrar_tarjeta_kpi(
+        "🏦",
+        "Pagos bancarios",
         f"${float(total_pagos_banco):,.2f}",
+        "kpi-money",
     )
 
 with col3:
-
-    st.metric(
+    mostrar_tarjeta_kpi(
+        "✅",
         "Total conciliado",
         f"${float(total_conciliado):,.2f}",
+        "kpi-money",
     )
 
 with col4:
-
-    st.metric(
-        "Total sin factura",
+    mostrar_tarjeta_kpi(
+        "⚠️",
+        "Sin factura",
         f"${float(total_sin_factura):,.2f}",
+        "kpi-money",
     )
 
 
 # ============================================================
-# PORCENTAJE CONCILIADO
+# NIVEL DE CONCILIACIÓN
 # ============================================================
-
-st.subheader(
-    "📈 Nivel de conciliación"
-)
 
 if cantidad_pagos:
 
     porcentaje = (
-        cantidad_conciliados
-        / cantidad_pagos
+        float(cantidad_conciliados)
+        / float(cantidad_pagos)
         * 100
     )
 
@@ -806,29 +1236,73 @@ else:
     porcentaje = 0
 
 
-st.progress(
-    min(
-        max(
-            float(porcentaje) / 100,
-            0,
-        ),
-        1,
-    )
+porcentaje_visual = min(
+    max(porcentaje, 0),
+    100,
 )
 
-st.caption(
-    f"{float(porcentaje):.2f}% "
-    "de los pagos bancarios fueron conciliados."
+
+st.html(
+    f"""
+    <div class="section-title">
+        📈 Nivel de conciliación
+    </div>
+
+    <div class="section-description">
+        Porcentaje de pagos bancarios
+        correctamente conciliados.
+    </div>
+
+    <div class="progress-card">
+
+        <div class="progress-header">
+
+            <div class="progress-title">
+                Pagos conciliados
+            </div>
+
+            <div class="progress-value">
+                {porcentaje:.2f}%
+            </div>
+
+        </div>
+
+        <div class="progress-track">
+
+            <div
+                class="progress-fill"
+                style="width:{porcentaje_visual:.2f}%"
+            ></div>
+
+        </div>
+
+        <div class="progress-description">
+            {porcentaje:.2f}% de los pagos bancarios
+            fueron conciliados correctamente.
+        </div>
+
+    </div>
+    """
 )
 
 
 # ============================================================
-# DISTRIBUCIÓN DE ESTADOS
+# DISTRIBUCIÓN POR ESTADO
 # ============================================================
 
-st.subheader(
-    "📊 Distribución por estado"
+st.html(
+    """
+    <div class="section-title">
+        📊 Distribución por estado
+    </div>
+
+    <div class="section-description">
+        Visualizá cómo se distribuyen los registros
+        según su estado.
+    </div>
+    """
 )
+
 
 if not estados.empty:
 
@@ -845,17 +1319,52 @@ if not estados.empty:
         * 100
     )
 
-    st.dataframe(
-        conteo_estados,
-        width="stretch",
-        hide_index=True,
-        column_config={
-            "Porcentaje": st.column_config.NumberColumn(
-                "Porcentaje",
-                format="%.2f%%",
-            ),
-        },
-    )
+    for _, fila in conteo_estados.iterrows():
+
+        nombre_estado = str(
+            fila["Estado"]
+        )
+
+        cantidad_estado = int(
+            fila["Cantidad"]
+        )
+
+        porcentaje_estado = float(
+            fila["Porcentaje"]
+        )
+
+        st.html(
+            f"""
+            <div class="distribution-card">
+
+                <div class="distribution-top">
+
+                    <div class="distribution-name">
+                        {html.escape(nombre_estado)}
+                    </div>
+
+                    <div class="distribution-number">
+                        {cantidad_estado:,}
+                    </div>
+
+                </div>
+
+                <div class="distribution-bar">
+
+                    <div
+                        class="distribution-fill"
+                        style="width:{min(max(porcentaje_estado, 0), 100):.2f}%"
+                    ></div>
+
+                </div>
+
+                <div class="distribution-percent">
+                    {porcentaje_estado:.2f}% del total
+                </div>
+
+            </div>
+            """
+        )
 
 else:
 
@@ -865,35 +1374,45 @@ else:
 
 
 # ============================================================
-# CENTRO DE FILTROS
+# FILTROS
 # ============================================================
 
 st.divider()
 
-st.header(
-    "🔍 Buscar y filtrar"
+st.html(
+    """
+    <div class="section-title">
+        🔍 Buscar y filtrar
+    </div>
+
+    <div class="section-description">
+        Encontrá rápidamente una operación
+        dentro de la conciliación.
+    </div>
+    """
 )
 
-col1, col2 = st.columns(
-    [2, 1]
+
+st.markdown(
+    '<div class="filter-box">',
+    unsafe_allow_html=True,
 )
+
+col1, col2 = st.columns([2, 1])
 
 with col1:
 
     texto_busqueda = st.text_input(
         "Buscar",
         placeholder=(
-            "CUIT, razón social, comprobante, "
-            "transacción..."
+            "CUIT, razón social, comprobante, transacción..."
         ),
         key="conciliacion_busqueda",
     )
 
 with col2:
 
-    estados_disponibles = [
-        "Todos"
-    ]
+    estados_disponibles = ["Todos"]
 
     if not estados.empty:
 
@@ -911,10 +1430,6 @@ with col2:
         key="conciliacion_estado",
     )
 
-
-# ============================================================
-# RANGO DE IMPORTES
-# ============================================================
 
 importes = convertir_importe_serie(
     resultado_final
@@ -964,6 +1479,11 @@ with col2:
         format="%.2f",
     )
 
+st.markdown(
+    "</div>",
+    unsafe_allow_html=True,
+)
+
 
 # ============================================================
 # APLICAR FILTROS
@@ -979,13 +1499,22 @@ resultado_filtrado = filtrar_dataframe(
 
 
 # ============================================================
-# RESULTADO DEL FILTRO
+# RESULTADOS
 # ============================================================
 
-st.subheader(
-    f"📋 Resultados encontrados: "
-    f"{len(resultado_filtrado):,}"
+st.html(
+    f"""
+    <div class="section-title">
+        📋 Resultados encontrados: {len(resultado_filtrado):,}
+    </div>
+
+    <div class="section-description">
+        Mostrando las operaciones que coinciden
+        con los filtros seleccionados.
+    </div>
+    """
 )
+
 
 if resultado_filtrado.empty:
 
@@ -995,10 +1524,9 @@ if resultado_filtrado.empty:
 
 else:
 
-    st.dataframe(
+    mostrar_dataframe_responsive(
         resultado_filtrado,
-        width="stretch",
-        hide_index=True,
+        titulo_fila="Conciliación",
     )
 
 
@@ -1008,9 +1536,18 @@ else:
 
 st.divider()
 
-st.header(
-    "🚨 Centro de excepciones"
+st.html(
+    """
+    <div class="section-title">
+        🚨 Centro de excepciones
+    </div>
+
+    <div class="section-description">
+        Operaciones que requieren atención o revisión.
+    </div>
+    """
 )
+
 
 pendientes = resultado_final[
     estados == "PENDIENTE REVISION"
@@ -1029,22 +1566,25 @@ col1, col2, col3 = st.columns(3)
 
 with col1:
 
-    st.metric(
-        "⚠️ Pendientes revisión",
+    mostrar_tarjeta_kpi(
+        "⚠️",
+        "Pendientes revisión",
         f"{len(pendientes):,}",
     )
 
 with col2:
 
-    st.metric(
-        "🏦 Pagos sin factura",
+    mostrar_tarjeta_kpi(
+        "🏦",
+        "Pagos sin factura",
         f"{len(sin_factura):,}",
     )
 
 with col3:
 
-    st.metric(
-        "🔴 Impagas",
+    mostrar_tarjeta_kpi(
+        "🔴",
+        "Impagas",
         f"{len(impagas):,}",
     )
 
@@ -1072,10 +1612,9 @@ with tab1:
 
     else:
 
-        st.dataframe(
+        mostrar_dataframe_responsive(
             pendientes,
-            width="stretch",
-            hide_index=True,
+            titulo_fila="Pendiente",
         )
 
 
@@ -1089,10 +1628,9 @@ with tab2:
 
     else:
 
-        st.dataframe(
+        mostrar_dataframe_responsive(
             sin_factura,
-            width="stretch",
-            hide_index=True,
+            titulo_fila="Pago sin factura",
         )
 
 
@@ -1106,22 +1644,31 @@ with tab3:
 
     else:
 
-        st.dataframe(
+        mostrar_dataframe_responsive(
             impagas,
-            width="stretch",
-            hide_index=True,
+            titulo_fila="Factura impaga",
         )
 
 
 # ============================================================
-# DESCARGA
+# EXPORTAR
 # ============================================================
 
 st.divider()
 
-st.header(
-    "📥 Exportar información"
+st.html(
+    """
+    <div class="section-title">
+        📥 Exportar información
+    </div>
+
+    <div class="section-description">
+        Descargá los resultados para continuar
+        trabajando con ellos en Excel.
+    </div>
+    """
 )
+
 
 col1, col2 = st.columns(2)
 
@@ -1168,9 +1715,18 @@ with col2:
 
 st.divider()
 
-st.header(
-    "🧭 Navegación"
+st.html(
+    """
+    <div class="section-title">
+        🧭 Navegación
+    </div>
+
+    <div class="section-description">
+        Continuá trabajando con tus conciliaciones.
+    </div>
+    """
 )
+
 
 col1, col2 = st.columns(2)
 
@@ -1184,6 +1740,7 @@ with col1:
         st.switch_page(
             "pages/Procesar.py"
         )
+
 
 with col2:
 

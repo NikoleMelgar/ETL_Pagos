@@ -5,6 +5,7 @@
 import sys
 import json
 import re
+import html
 from pathlib import Path
 from datetime import datetime
 
@@ -116,6 +117,144 @@ st.markdown(
         font-weight: 600;
         margin-top: 0.15rem;
         word-break: break-word;
+    }
+
+    /* =====================================================
+       TARJETAS DE CLIENTES
+       ===================================================== */
+
+    .cliente-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 1rem;
+        margin-bottom: 0.35rem;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    .cliente-card-nombre {
+        color: #0f172a;
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.3;
+        word-break: break-word;
+        margin-bottom: 0.3rem;
+    }
+
+    .cliente-card-cuit {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .cliente-dato {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 0.7rem 0.8rem;
+        margin-top: 0.5rem;
+    }
+
+    .cliente-dato-titulo {
+        color: #64748b;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.15rem;
+    }
+
+    .cliente-dato-valor {
+        color: #0f172a;
+        font-size: 0.98rem;
+        font-weight: 650;
+        word-break: break-word;
+    }
+
+    .cliente-origen {
+        color: #64748b;
+        font-size: 0.8rem;
+        margin-top: 0.7rem;
+    }
+
+    /* =====================================================
+       INFORMACIÓN DEL CLIENTE
+       ===================================================== */
+
+    .detalle-cliente {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 1rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .detalle-label {
+        color: #64748b;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.2rem;
+    }
+
+    .detalle-value {
+        color: #0f172a;
+        font-size: 1rem;
+        font-weight: 600;
+        word-break: break-word;
+    }
+
+    /* =====================================================
+       CELULAR
+       ===================================================== */
+
+    @media (max-width: 768px) {
+
+        .block-container {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+            padding-top: 1rem;
+            padding-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+        }
+
+        .page-description {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .cliente-card {
+            padding: 0.85rem;
+        }
+
+        .cliente-card-nombre {
+            font-size: 1rem;
+        }
+
+        .cliente-card-cuit {
+            font-size: 0.85rem;
+        }
+
+        .cliente-dato {
+            padding: 0.65rem 0.7rem;
+        }
+
+        .cliente-dato-titulo {
+            font-size: 0.68rem;
+        }
+
+        .cliente-dato-valor {
+            font-size: 0.9rem;
+        }
+
+        .detalle-cliente {
+            padding: 0.85rem;
+        }
+
     }
 
     </style>
@@ -383,11 +522,8 @@ def obtener_facturas_desde_session():
 def obtener_facturas_procesadas():
     """
     Devuelve únicamente la conciliación actual de esta sesión.
-
-    No se recupera automáticamente el último Excel del historial.
-    De esta manera, Historial funciona como auditoría y no como una
-    fuente que pueda revivir una conciliación vieja.
     """
+
     return obtener_facturas_desde_session()
 
 
@@ -401,17 +537,6 @@ def calcular_estado_cliente(
 ):
     """
     Calcula el estado de cuenta de un cliente.
-
-    PAGADO BANCO
-    PAGADO MANUAL
-        -> pagado
-
-    IMPAGA
-    PENDIENTE REVISION
-        -> deuda
-
-    También contempla algunos nombres alternativos
-    de estado por compatibilidad.
     """
 
     cuit = normalizar_cuit(cuit)
@@ -437,29 +562,29 @@ def calcular_estado_cliente(
     if facturas.empty:
         return resultado
 
-    if "CUIT" not in facturas.columns:
+    # --------------------------------------------------------
+    # CUIT
+    # --------------------------------------------------------
 
-        # Intento adicional por si la columna
-        # vino con otro formato.
-        columna_cuit = None
+    columna_cuit = None
 
-        for columna in facturas.columns:
+    for columna in facturas.columns:
 
-            texto = str(
-                columna
-            ).strip().lower()
+        texto = str(
+            columna
+        ).strip().lower()
 
-            if texto == "cuit":
+        if texto == "cuit":
 
-                columna_cuit = columna
-                break
+            columna_cuit = columna
+            break
 
-        if columna_cuit is None:
-            return resultado
+    if columna_cuit is None:
+        return resultado
 
-    else:
-
-        columna_cuit = "CUIT"
+    # --------------------------------------------------------
+    # FILTRAR CLIENTE
+    # --------------------------------------------------------
 
     datos = facturas[
         facturas[columna_cuit]
@@ -492,7 +617,6 @@ def calcular_estado_cliente(
             break
 
     if columna_total is None:
-
         return resultado
 
     datos[columna_total] = pd.to_numeric(
@@ -526,7 +650,7 @@ def calcular_estado_cliente(
             break
 
     # --------------------------------------------------------
-    # SI NO EXISTE ESTADO
+    # SIN ESTADO
     # --------------------------------------------------------
 
     if columna_estado is None:
@@ -601,8 +725,6 @@ def calcular_estado_cliente(
     # SEGURIDAD
     # --------------------------------------------------------
 
-    # Si por algún motivo hay estados desconocidos,
-    # calculamos la deuda como facturado - pagado.
     if (
         resultado["deuda"] == 0
         and resultado["pagado"] < resultado["facturado"]
@@ -634,9 +756,6 @@ def calcular_estado_cliente(
 def obtener_clientes_desde_archivos(
     facturas,
 ):
-    """
-    Detecta clientes directamente desde las facturas.
-    """
 
     clientes_archivo = {}
 
@@ -651,7 +770,7 @@ def obtener_clientes_desde_archivos(
         return clientes_archivo
 
     # --------------------------------------------------------
-    # Buscar columna CUIT
+    # CUIT
     # --------------------------------------------------------
 
     columna_cuit = None
@@ -671,7 +790,7 @@ def obtener_clientes_desde_archivos(
         return clientes_archivo
 
     # --------------------------------------------------------
-    # Buscar razón social
+    # RAZÓN SOCIAL
     # --------------------------------------------------------
 
     columna_razon = None
@@ -692,7 +811,7 @@ def obtener_clientes_desde_archivos(
             break
 
     # --------------------------------------------------------
-    # Recorrer facturas
+    # RECORRER FACTURAS
     # --------------------------------------------------------
 
     for _, fila in facturas.iterrows():
@@ -721,7 +840,9 @@ def obtener_clientes_desde_archivos(
 
         if not razon_social:
 
-            razon_social = "Cliente sin razón social"
+            razon_social = (
+                "Cliente sin razón social"
+            )
 
         if cuit not in clientes_archivo:
 
@@ -827,7 +948,7 @@ def construir_clientes_efectivos(
     cuits_existentes = set()
 
     # --------------------------------------------------------
-    # Clientes manuales
+    # CLIENTES MANUALES
     # --------------------------------------------------------
 
     for cliente in clientes:
@@ -854,7 +975,7 @@ def construir_clientes_efectivos(
         )
 
     # --------------------------------------------------------
-    # Clientes de archivos
+    # CLIENTES DE ARCHIVO
     # --------------------------------------------------------
 
     for cuit, datos in clientes_archivo.items():
@@ -922,17 +1043,13 @@ def actualizar_cliente(
     direccion,
     observaciones,
 ):
-    """
-    Actualiza clientes manuales o detectados.
 
-    Si el cliente viene de archivo y todavía no existe
-    en clientes.json, se convierte en cliente manual.
-    """
-
-    cuit = normalizar_cuit(cuit)
+    cuit = normalizar_cuit(
+        cuit
+    )
 
     # --------------------------------------------------------
-    # Buscar cliente existente
+    # CLIENTE EXISTENTE
     # --------------------------------------------------------
 
     for item in clientes:
@@ -957,7 +1074,7 @@ def actualizar_cliente(
             )
 
     # --------------------------------------------------------
-    # Cliente detectado desde archivo
+    # CLIENTE DETECTADO DESDE ARCHIVO
     # --------------------------------------------------------
 
     nuevo_cliente = {
@@ -1353,7 +1470,7 @@ with tab_nuevo:
 
 
 # ============================================================
-# VER INFORMACIÓN DIRECTAMENTE
+# VER INFORMACIÓN
 # ============================================================
 
 cliente_ver_id = st.session_state.get(
@@ -1643,6 +1760,8 @@ if cliente_ver is not None:
 
             "Razon Social",
 
+            "Razón Social",
+
             "CUIT",
 
             "Total",
@@ -1654,7 +1773,6 @@ if cliente_ver is not None:
             "Fecha Pago",
 
             "Nro. Transacción",
-
         ]
 
         columnas_validas = []
@@ -2074,7 +2192,7 @@ if cliente_editar is not None:
             )
 
         # ----------------------------------------------------
-        # Validar CUIT
+        # VALIDAR CUIT
         # ----------------------------------------------------
 
         if existe_cuit(
@@ -2094,8 +2212,7 @@ if cliente_editar is not None:
             )
 
         # ----------------------------------------------------
-        # Si es cliente de archivo, verificar que el CUIT
-        # nuevo no choque con otro cliente
+        # CLIENTE DE ARCHIVO
         # ----------------------------------------------------
 
         if (
@@ -2120,7 +2237,7 @@ if cliente_editar is not None:
                     break
 
         # ----------------------------------------------------
-        # Mostrar errores
+        # ERRORES
         # ----------------------------------------------------
 
         if errores:
@@ -2151,15 +2268,28 @@ if cliente_editar is not None:
                     None,
                 )
 
-                st.session_state[
-                    "cliente_ver"
-                ] = (
-                    generar_id(clientes) - 1
-                    if cliente_editar.get(
-                        "origen"
-                    ) == "archivo"
-                    else cliente_editar_id
-                )
+                # Buscar el cliente recién creado/actualizado
+                cliente_actualizado = None
+
+                for item in clientes:
+
+                    if normalizar_cuit(
+                        item.get(
+                            "cuit",
+                            "",
+                        )
+                    ) == cuit_editar:
+
+                        cliente_actualizado = item
+                        break
+
+                if cliente_actualizado:
+
+                    st.session_state[
+                        "cliente_ver"
+                    ] = cliente_actualizado.get(
+                        "id"
+                    )
 
                 st.success(
                     "✅ Cliente actualizado correctamente."
@@ -2290,7 +2420,7 @@ with tab_lista:
         )
 
     # --------------------------------------------------------
-    # TARJETAS
+    # TARJETAS RESPONSIVE
     # --------------------------------------------------------
 
     for cliente in clientes_filtrados:
@@ -2304,7 +2434,7 @@ with tab_lista:
                 "razon_social",
                 "",
             )
-        )
+        ).strip()
 
         cuit = cliente.get(
             "cuit",
@@ -2339,179 +2469,256 @@ with tab_lista:
             "facturado"
         ]
 
+        cantidad_facturas = datos_estado[
+            "cantidad_facturas"
+        ]
+
+        cantidad_pendientes = datos_estado[
+            "cantidad_pendientes"
+        ]
+
+        # ----------------------------------------------------
+        # PREPARAR HTML
+        # ----------------------------------------------------
+
+        razon_social_html = html.escape(
+            razon_social or "Cliente sin razón social"
+        )
+
+        cuit_html = html.escape(
+            formatear_cuit(cuit) or "—"
+        )
+
+        estado_html = (
+            "🟢 ACTIVO"
+            if activo
+            else "⚪ INACTIVO"
+        )
+
+        origen_html = (
+            "📁 Detectado desde conciliación"
+            if origen_archivo
+            else "✏️ Cliente registrado"
+        )
+
         # ----------------------------------------------------
         # TARJETA
         # ----------------------------------------------------
 
-        with st.container(
-            border=True
-        ):
+        tarjeta_html = f"""
+        <div class="cliente-card">
 
-            col_info, col_estado, col_deuda, col_acciones = (
-                st.columns(
-                    [3.5, 1.3, 1.8, 2.6],
-                    vertical_alignment="center",
-                )
+            <div class="cliente-card-nombre">
+                {razon_social_html}
+            </div>
+
+            <div class="cliente-card-cuit">
+                CUIT: {cuit_html}
+            </div>
+
+            <div class="cliente-dato">
+
+                <div class="cliente-dato-titulo">
+                    Estado
+                </div>
+
+                <div class="cliente-dato-valor">
+                    {estado_html}
+                </div>
+
+            </div>
+
+            <div class="cliente-dato">
+
+                <div class="cliente-dato-titulo">
+                    Facturado
+                </div>
+
+                <div class="cliente-dato-valor">
+                    ${facturado:,.2f}
+                </div>
+
+            </div>
+
+            <div class="cliente-dato">
+
+                <div class="cliente-dato-titulo">
+                    Pagado
+                </div>
+
+                <div class="cliente-dato-valor">
+                    ${pagado:,.2f}
+                </div>
+
+            </div>
+
+            <div class="cliente-dato">
+
+                <div class="cliente-dato-titulo">
+                    Debe
+                </div>
+
+                <div class="cliente-dato-valor">
+                    ${deuda:,.2f}
+                </div>
+
+            </div>
+
+            <div class="cliente-dato">
+
+                <div class="cliente-dato-titulo">
+                    Facturas pendientes
+                </div>
+
+                <div class="cliente-dato-valor">
+                    {cantidad_pendientes:,}
+                </div>
+
+            </div>
+
+            <div class="cliente-dato">
+
+                <div class="cliente-dato-titulo">
+                    Total facturas
+                </div>
+
+                <div class="cliente-dato-valor">
+                    {cantidad_facturas:,}
+                </div>
+
+            </div>
+
+            <div class="cliente-origen">
+                {origen_html}
+            </div>
+
+        </div>
+        """
+
+        # ====================================================
+        # IMPORTANTE:
+        # st.html() evita que el HTML aparezca como texto
+        # ====================================================
+
+        st.html(
+            tarjeta_html
+        )
+
+        # ----------------------------------------------------
+        # BOTONES
+        # ----------------------------------------------------
+
+        b1, b2, b3 = st.columns(3)
+
+        with b1:
+
+            ver = st.button(
+                "👁️ Ver",
+                key=f"ver_{cliente_id}",
+                help="Ver información",
+                use_container_width=True,
             )
 
-            with col_info:
+        with b2:
 
-                st.markdown(
-                    f"""
-                    <div class="client-name">
-                        {razon_social}
-                    </div>
+            editar = st.button(
+                "✏️ Editar",
+                key=f"editar_{cliente_id}",
+                help="Editar cliente",
+                use_container_width=True,
+            )
 
-                    <div class="client-cuit">
-                        CUIT: {formatear_cuit(cuit)}
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
+        with b3:
+
+            if origen_archivo:
+
+                eliminar = False
+
+                st.button(
+                    "📁 Archivo",
+                    key=f"archivo_{cliente_id}",
+                    help=(
+                        "Cliente proveniente "
+                        "de conciliación"
+                    ),
+                    disabled=True,
+                    use_container_width=True,
                 )
 
-                if origen_archivo:
+            else:
 
-                    st.caption(
-                        "📁 Detectado desde conciliación"
-                    )
-
-                else:
-
-                    st.caption(
-                        "✏️ Cliente registrado"
-                    )
-
-            with col_estado:
-
-                if activo:
-
-                    st.success(
-                        "🟢 ACTIVO"
-                    )
-
-                else:
-
-                    st.caption(
-                        "⚪ INACTIVO"
-                    )
-
-            with col_deuda:
-
-                st.metric(
-                    "💰 Debe",
-                    f"${deuda:,.2f}",
+                eliminar = st.button(
+                    "🗑️ Eliminar",
+                    key=f"eliminar_{cliente_id}",
+                    help="Eliminar cliente",
+                    use_container_width=True,
                 )
 
-            with col_acciones:
+        # ----------------------------------------------------
+        # VER
+        # ----------------------------------------------------
 
-                b1, b2, b3 = st.columns(3)
+        if ver:
 
-                with b1:
+            st.session_state[
+                "cliente_ver"
+            ] = cliente_id
 
-                    ver = st.button(
-                        "👁️",
-                        key=f"ver_{cliente_id}",
-                        help="Ver información",
-                        use_container_width=True,
-                    )
+            st.session_state.pop(
+                "cliente_editar",
+                None,
+            )
 
-                with b2:
+            st.session_state.pop(
+                "confirmar_eliminacion",
+                None,
+            )
 
-                    editar = st.button(
-                        "✏️",
-                        key=f"editar_{cliente_id}",
-                        help="Editar cliente",
-                        use_container_width=True,
-                    )
+            st.rerun()
 
-                with b3:
+        # ----------------------------------------------------
+        # EDITAR
+        # ----------------------------------------------------
 
-                    if origen_archivo:
+        if editar:
 
-                        eliminar = False
+            st.session_state[
+                "cliente_editar"
+            ] = cliente_id
 
-                        st.button(
-                            "📁",
-                            key=f"archivo_{cliente_id}",
-                            help="Cliente proveniente de conciliación",
-                            disabled=True,
-                            use_container_width=True,
-                        )
+            st.session_state.pop(
+                "cliente_ver",
+                None,
+            )
 
-                    else:
+            st.session_state.pop(
+                "confirmar_eliminacion",
+                None,
+            )
 
-                        eliminar = st.button(
-                            "🗑️",
-                            key=f"eliminar_{cliente_id}",
-                            help="Eliminar cliente",
-                            use_container_width=True,
-                        )
+            st.rerun()
 
-            # ------------------------------------------------
-            # VER
-            # ------------------------------------------------
+        # ----------------------------------------------------
+        # ELIMINAR
+        # ----------------------------------------------------
 
-            if ver:
+        if eliminar:
 
-                st.session_state[
-                    "cliente_ver"
-                ] = cliente_id
+            st.session_state[
+                "confirmar_eliminacion"
+            ] = cliente_id
 
-                st.session_state.pop(
-                    "cliente_editar",
-                    None,
-                )
+            st.session_state.pop(
+                "cliente_ver",
+                None,
+            )
 
-                st.session_state.pop(
-                    "confirmar_eliminacion",
-                    None,
-                )
+            st.session_state.pop(
+                "cliente_editar",
+                None,
+            )
 
-                st.rerun()
-
-            # ------------------------------------------------
-            # EDITAR
-            # ------------------------------------------------
-
-            if editar:
-
-                st.session_state[
-                    "cliente_editar"
-                ] = cliente_id
-
-                st.session_state.pop(
-                    "cliente_ver",
-                    None,
-                )
-
-                st.session_state.pop(
-                    "confirmar_eliminacion",
-                    None,
-                )
-
-                st.rerun()
-
-            # ------------------------------------------------
-            # ELIMINAR
-            # ------------------------------------------------
-
-            if eliminar:
-
-                st.session_state[
-                    "confirmar_eliminacion"
-                ] = cliente_id
-
-                st.session_state.pop(
-                    "cliente_ver",
-                    None,
-                )
-
-                st.session_state.pop(
-                    "cliente_editar",
-                    None,
-                )
-
-                st.rerun()
+            st.rerun()
 
 
 # ============================================================

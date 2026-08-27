@@ -74,51 +74,43 @@ st.markdown(
     <style>
 
     /* ======================================================
-       GENERAL
+       CONTENEDOR PRINCIPAL
        ====================================================== */
 
     .block-container {
-        padding-top: 1.5rem;
+        padding-top: 1.2rem;
         padding-bottom: 3rem;
         padding-left: 1rem;
         padding-right: 1rem;
         max-width: 1400px;
     }
 
+
     /* ======================================================
-       TITULOS
+       TÍTULOS NATIVOS DE STREAMLIT
        ====================================================== */
 
-    .titulo-principal {
-        font-size: 2.2rem;
-        font-weight: 700;
-        line-height: 1.15;
-        margin-bottom: 0.3rem;
+    h1 {
+        font-size: 2.1rem !important;
+        line-height: 1.2 !important;
+        font-weight: 700 !important;
+        margin-top: 0 !important;
+        margin-bottom: 0.5rem !important;
     }
 
-    .subtitulo {
-        color: #6b7280;
-        font-size: 1rem;
-        line-height: 1.5;
-        margin-bottom: 1.5rem;
+    h2 {
+        font-size: 1.6rem !important;
+        line-height: 1.25 !important;
     }
+
+    h3 {
+        font-size: 1.25rem !important;
+        line-height: 1.3 !important;
+    }
+
 
     /* ======================================================
-       ARCHIVOS
-       ====================================================== */
-
-    .archivo-ok {
-        background-color: #f0fdf4;
-        border: 1px solid #bbf7d0;
-        border-radius: 10px;
-        padding: 0.7rem 1rem;
-        color: #166534;
-        margin-top: 0.5rem;
-        overflow-wrap: anywhere;
-    }
-
-    /* ======================================================
-       METRICAS
+       MÉTRICAS
        ====================================================== */
 
     [data-testid="stMetric"] {
@@ -126,6 +118,7 @@ st.markdown(
         border-radius: 12px;
         border: 1px solid rgba(128, 128, 128, 0.20);
         background-color: rgba(128, 128, 128, 0.04);
+        min-height: 90px;
     }
 
     [data-testid="stMetricLabel"] {
@@ -133,8 +126,9 @@ st.markdown(
     }
 
     [data-testid="stMetricValue"] {
-        font-size: 1.5rem;
+        font-size: 1.45rem;
     }
+
 
     /* ======================================================
        BOTONES
@@ -153,8 +147,9 @@ st.markdown(
         width: 100%;
     }
 
+
     /* ======================================================
-       FILE UPLOADER
+       UPLOADER
        ====================================================== */
 
     [data-testid="stFileUploader"] {
@@ -165,6 +160,7 @@ st.markdown(
         border-radius: 12px;
     }
 
+
     /* ======================================================
        TABLAS
        ====================================================== */
@@ -173,13 +169,19 @@ st.markdown(
         width: 100%;
     }
 
+
     /* ======================================================
        TABS
        ====================================================== */
 
+    [data-baseweb="tab-list"] {
+        gap: 0.2rem;
+    }
+
     button[data-baseweb="tab"] {
         font-weight: 600;
     }
+
 
     /* ======================================================
        CELULAR
@@ -188,60 +190,63 @@ st.markdown(
     @media (max-width: 768px) {
 
         .block-container {
-            padding-top: 1rem;
-            padding-left: 0.75rem;
-            padding-right: 0.75rem;
+            padding-top: 0.8rem;
+            padding-left: 0.7rem;
+            padding-right: 0.7rem;
             padding-bottom: 2rem;
         }
 
-        .titulo-principal {
-            font-size: 1.65rem;
-        }
-
-        .subtitulo {
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-
         h1 {
-            font-size: 1.55rem !important;
+            font-size: 1.65rem !important;
         }
 
         h2 {
-            font-size: 1.3rem !important;
+            font-size: 1.35rem !important;
         }
 
         h3 {
             font-size: 1.1rem !important;
         }
 
-        /* Métricas más compactas */
+
+        /* ----------------------------------------------
+           COLUMNAS
+           ---------------------------------------------- */
+
+        [data-testid="stHorizontalBlock"] {
+            flex-wrap: wrap !important;
+        }
+
+
+        /* ----------------------------------------------
+           MÉTRICAS
+           ---------------------------------------------- */
 
         [data-testid="stMetric"] {
-            padding: 0.65rem;
-            min-height: 85px;
+            padding: 0.6rem;
+            min-height: 82px;
         }
 
         [data-testid="stMetricLabel"] {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
+            line-height: 1.2;
         }
 
         [data-testid="stMetricValue"] {
-            font-size: 1.15rem;
+            font-size: 1.05rem;
         }
 
-        /* File uploader */
 
-        [data-testid="stFileUploaderDropzone"] {
-            padding: 0.8rem;
-        }
-
-        /* Tabs con scroll horizontal */
+        /* ----------------------------------------------
+           TABS
+           ---------------------------------------------- */
 
         [data-baseweb="tab-list"] {
-            overflow-x: auto;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            white-space: nowrap !important;
             scrollbar-width: none;
-            white-space: nowrap;
+            display: flex !important;
         }
 
         [data-baseweb="tab-list"]::-webkit-scrollbar {
@@ -249,48 +254,82 @@ st.markdown(
         }
 
         button[data-baseweb="tab"] {
-            min-width: max-content;
-            padding-left: 0.7rem;
-            padding-right: 0.7rem;
+            min-width: max-content !important;
+            padding-left: 0.75rem !important;
+            padding-right: 0.75rem !important;
+            font-size: 0.82rem !important;
         }
 
-        /* Dataframes */
+
+        /* ----------------------------------------------
+           TABLAS
+           ---------------------------------------------- */
 
         [data-testid="stDataFrame"] {
+            font-size: 0.75rem;
+        }
+
+
+        /* ----------------------------------------------
+           FILE UPLOADER
+           ---------------------------------------------- */
+
+        [data-testid="stFileUploaderDropzone"] {
+            padding: 0.7rem;
+        }
+
+
+        /* ----------------------------------------------
+           CAPTIONS
+           ---------------------------------------------- */
+
+        .stCaption {
             font-size: 0.78rem;
         }
 
     }
 
+
     /* ======================================================
-       CELULARES MUY PEQUEÑOS
+       CELULARES PEQUEÑOS
        ====================================================== */
 
     @media (max-width: 480px) {
 
         .block-container {
-            padding-left: 0.55rem;
-            padding-right: 0.55rem;
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
         }
 
-        .titulo-principal {
-            font-size: 1.45rem;
+        h1 {
+            font-size: 1.45rem !important;
         }
 
-        .subtitulo {
-            font-size: 0.85rem;
+        h2 {
+            font-size: 1.2rem !important;
+        }
+
+        h3 {
+            font-size: 1rem !important;
         }
 
         [data-testid="stMetric"] {
             padding: 0.5rem;
+            min-height: 75px;
         }
 
         [data-testid="stMetricLabel"] {
-            font-size: 0.68rem;
+            font-size: 0.65rem;
         }
 
         [data-testid="stMetricValue"] {
-            font-size: 1rem;
+            font-size: 0.95rem;
+        }
+
+        button[data-baseweb="tab"] {
+            font-size: 0.75rem !important;
+            padding-left: 0.55rem !important;
+            padding-right: 0.55rem !important;
         }
 
     }
@@ -311,12 +350,9 @@ def obtener_estado_normalizado(df):
         df,
         pd.DataFrame,
     ):
-        return pd.Series(
-            dtype="object"
-        )
+        return pd.Series(dtype="object")
 
     if "Estado" not in df.columns:
-
         return pd.Series(
             [""] * len(df),
             index=df.index,
@@ -348,19 +384,12 @@ def filtrar_columnas(
     ]
 
     if not columnas_validas:
+        return pd.DataFrame(index=df.index)
 
-        return pd.DataFrame(
-            index=df.index
-        )
-
-    return df[
-        columnas_validas
-    ].copy()
+    return df[columnas_validas].copy()
 
 
-def obtener_firma_archivo(
-    archivo
-):
+def obtener_firma_archivo(archivo):
 
     if archivo is None:
         return None
@@ -394,7 +423,7 @@ def limpiar_resultado_actual():
 
         st.session_state.pop(
             clave,
-            None
+            None,
         )
 
 
@@ -404,7 +433,7 @@ def limpiar_resultado_actual():
 
 def controlar_cambio_archivos(
     archivo_facturacion,
-    archivo_pagos
+    archivo_pagos,
 ):
 
     firma_facturacion = obtener_firma_archivo(
@@ -448,14 +477,25 @@ def sincronizar_resultado_con_historial():
     historial = cargar_historial()
 
     existe_registro = any(
-        Path(str(registro.get("archivo_excel", ""))).name
-        == Path(str(nombre_actual)).name
+        Path(
+            str(
+                registro.get(
+                    "archivo_excel",
+                    "",
+                )
+            )
+        ).name
+        == Path(
+            str(nombre_actual)
+        ).name
         for registro in historial
     )
 
     archivo_existe = (
         HISTORIAL_DIR
-        / Path(str(nombre_actual)).name
+        / Path(
+            str(nombre_actual)
+        ).name
     ).exists()
 
     if not existe_registro or not archivo_existe:
@@ -474,7 +514,7 @@ def sincronizar_resultado_con_historial():
 
 
 # ============================================================
-# HISTORIAL JSON
+# HISTORIAL
 # ============================================================
 
 def cargar_historial():
@@ -490,15 +530,9 @@ def cargar_historial():
             encoding="utf-8",
         ) as archivo:
 
-            datos = json.load(
-                archivo
-            )
+            datos = json.load(archivo)
 
-        if isinstance(
-            datos,
-            list
-        ):
-
+        if isinstance(datos, list):
             return datos
 
         return []
@@ -508,9 +542,7 @@ def cargar_historial():
         return []
 
 
-def guardar_historial(
-    historial
-):
+def guardar_historial(historial):
 
     try:
 
@@ -532,8 +564,7 @@ def guardar_historial(
     except OSError as error:
 
         st.error(
-            "❌ No se pudo guardar "
-            f"historial.json: {error}"
+            f"❌ No se pudo guardar historial.json: {error}"
         )
 
         return False
@@ -557,73 +588,78 @@ def registrar_conciliacion_historial(
             metricas.get(
                 "cantidad_facturas",
                 0,
-            ) or 0
+            )
+            or 0
         ),
 
         "cantidad_pagos": int(
             metricas.get(
                 "cantidad_pagos",
                 0,
-            ) or 0
+            )
+            or 0
         ),
 
         "cantidad_conciliados": int(
             metricas.get(
                 "cantidad_conciliados",
                 0,
-            ) or 0
+            )
+            or 0
         ),
 
         "cantidad_sin_factura": int(
             metricas.get(
                 "cantidad_sin_factura",
                 0,
-            ) or 0
+            )
+            or 0
         ),
 
         "total_facturado": float(
             metricas.get(
                 "total_facturado",
                 0,
-            ) or 0
+            )
+            or 0
         ),
 
         "total_pagos_banco": float(
             metricas.get(
                 "total_pagos_banco",
                 0,
-            ) or 0
+            )
+            or 0
         ),
 
         "total_conciliado": float(
             metricas.get(
                 "total_conciliado",
                 0,
-            ) or 0
+            )
+            or 0
         ),
 
         "total_sin_factura": float(
             metricas.get(
                 "total_sin_factura",
                 0,
-            ) or 0
+            )
+            or 0
         ),
 
         "diferencia": float(
             metricas.get(
                 "diferencia",
                 0,
-            ) or 0
+            )
+            or 0
         ),
     }
 
-    historial.append(
-        registro
-    )
+    historial.append(registro)
 
-    return guardar_historial(
-        historial
-    )
+    return guardar_historial(historial)
 
 
 # ============================================================
@@ -660,42 +696,34 @@ def generar_excel_completo(
                     "cantidad_facturas",
                     0,
                 ),
-
                 metricas.get(
                     "cantidad_pagos",
                     0,
                 ),
-
                 metricas.get(
                     "cantidad_conciliados",
                     0,
                 ),
-
                 metricas.get(
                     "cantidad_sin_factura",
                     0,
                 ),
-
                 metricas.get(
                     "total_facturado",
                     0,
                 ),
-
                 metricas.get(
                     "total_pagos_banco",
                     0,
                 ),
-
                 metricas.get(
                     "total_conciliado",
                     0,
                 ),
-
                 metricas.get(
                     "total_sin_factura",
                     0,
                 ),
-
                 metricas.get(
                     "diferencia",
                     0,
@@ -733,7 +761,6 @@ def generar_excel_completo(
         for nombre, dataframe in hojas.items():
 
             if dataframe is None:
-
                 dataframe = pd.DataFrame()
 
             dataframe.to_excel(
@@ -746,9 +773,7 @@ def generar_excel_completo(
 
         for nombre, dataframe in hojas.items():
 
-            worksheet = workbook[
-                nombre
-            ]
+            worksheet = workbook[nombre]
 
             aplicar_formato_hoja(
                 worksheet,
@@ -765,13 +790,7 @@ def generar_excel_completo(
                     dataframe,
                 )
 
-        # ----------------------------------------------------
-        # RESUMEN
-        # ----------------------------------------------------
-
-        worksheet = workbook[
-            "Resumen"
-        ]
+        worksheet = workbook["Resumen"]
 
         worksheet.insert_rows(
             1,
@@ -797,18 +816,10 @@ def generar_excel_completo(
             color="666666",
         )
 
-        worksheet.column_dimensions[
-            "A"
-        ].width = 35
+        worksheet.column_dimensions["A"].width = 35
+        worksheet.column_dimensions["B"].width = 22
 
-        worksheet.column_dimensions[
-            "B"
-        ].width = 22
-
-        for fila in range(
-            5,
-            14,
-        ):
+        for fila in range(5, 14):
 
             indicador = str(
                 worksheet.cell(
@@ -829,9 +840,7 @@ def generar_excel_completo(
                 worksheet.cell(
                     fila,
                     2,
-                ).number_format = (
-                    "$ #,##0.00"
-                )
+                ).number_format = "$ #,##0.00"
 
         worksheet.freeze_panes = "A5"
 
@@ -876,9 +885,7 @@ def aplicar_formato_hoja(
 
         cell.fill = header_fill
         cell.font = header_font
-        cell.alignment = (
-            header_alignment
-        )
+        cell.alignment = header_alignment
         cell.border = thin_border
 
     worksheet.freeze_panes = "A2"
@@ -891,9 +898,7 @@ def aplicar_formato_hoja(
             f"{worksheet.max_row}"
         )
 
-    worksheet.row_dimensions[
-        1
-    ].height = 25
+    worksheet.row_dimensions[1].height = 25
 
     for numero_columna, nombre_columna in enumerate(
         dataframe.columns,
@@ -945,9 +950,7 @@ def aplicar_formato_hoja(
                 worksheet.cell(
                     fila,
                     numero_columna,
-                ).number_format = (
-                    "dd/mm/yyyy"
-                )
+                ).number_format = "dd/mm/yyyy"
 
         if (
             formato_moneda
@@ -966,9 +969,7 @@ def aplicar_formato_hoja(
                 worksheet.cell(
                     fila,
                     numero_columna,
-                ).number_format = (
-                    "$ #,##0.00"
-                )
+                ).number_format = "$ #,##0.00"
 
     for fila in worksheet.iter_rows():
 
@@ -1115,26 +1116,16 @@ def guardar_excel_historial(
 
 
 # ============================================================
-# TÍTULO
+# TÍTULO PRINCIPAL
 # ============================================================
 
-st.markdown(
-    """
-    <div class="titulo-principal">
-        📊 Conciliación de pagos
-    </div>
-    """,
-    unsafe_allow_html=True,
+st.title(
+    "📊 Conciliación de pagos"
 )
 
-st.markdown(
-    """
-    <div class="subtitulo">
-        Cargá los archivos de facturación y pagos bancarios
-        para ejecutar la conciliación automática.
-    </div>
-    """,
-    unsafe_allow_html=True,
+st.write(
+    "Cargá los archivos de facturación y pagos "
+    "bancarios para ejecutar la conciliación automática."
 )
 
 
@@ -1142,68 +1133,34 @@ st.markdown(
 # ARCHIVOS
 # ============================================================
 
-st.subheader(
+st.header(
     "📂 Archivos de entrada"
 )
 
-col1, col2 = st.columns(
-    2,
-    gap="medium",
+archivo_facturacion = st.file_uploader(
+    "📄 Facturación",
+    type=["xlsx"],
+    key="facturacion",
 )
 
+if archivo_facturacion:
 
-with col1:
-
-    st.markdown(
-        "### 📄 Facturación"
+    st.success(
+        f"✅ {archivo_facturacion.name}"
     )
 
-    archivo_facturacion = st.file_uploader(
-        "Seleccioná el archivo de facturación",
-        type=["xlsx"],
-        key="facturacion",
-        label_visibility="collapsed",
+
+archivo_pagos = st.file_uploader(
+    "🏦 Pagos bancarios",
+    type=["xls", "xlsx"],
+    key="pagos",
+)
+
+if archivo_pagos:
+
+    st.success(
+        f"✅ {archivo_pagos.name}"
     )
-
-    if archivo_facturacion:
-
-        st.markdown(
-            f"""
-            <div class="archivo-ok">
-                ✅ <strong>
-                {archivo_facturacion.name}
-                </strong>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-
-with col2:
-
-    st.markdown(
-        "### 🏦 Pagos bancarios"
-    )
-
-    archivo_pagos = st.file_uploader(
-        "Seleccioná el archivo de pagos",
-        type=["xls", "xlsx"],
-        key="pagos",
-        label_visibility="collapsed",
-    )
-
-    if archivo_pagos:
-
-        st.markdown(
-            f"""
-            <div class="archivo-ok">
-                ✅ <strong>
-                {archivo_pagos.name}
-                </strong>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
 
 
 # ============================================================
@@ -1212,7 +1169,7 @@ with col2:
 
 controlar_cambio_archivos(
     archivo_facturacion,
-    archivo_pagos
+    archivo_pagos,
 )
 
 
@@ -1224,76 +1181,74 @@ if archivo_facturacion or archivo_pagos:
 
     st.divider()
 
-    st.subheader(
+    st.header(
         "👁️ Vista previa"
     )
 
-    col1, col2 = st.columns(
-        2,
-        gap="medium",
-    )
+    if archivo_facturacion:
 
-    with col1:
+        st.subheader(
+            "📄 Facturación"
+        )
 
-        if archivo_facturacion:
+        try:
 
-            try:
+            archivo_facturacion.seek(0)
 
-                archivo_facturacion.seek(0)
+            facturas_preview = pd.read_excel(
+                archivo_facturacion,
+                header=1,
+            )
 
-                facturas_preview = pd.read_excel(
-                    archivo_facturacion,
-                    header=1,
-                )
+            st.dataframe(
+                facturas_preview.head(10),
+                width="stretch",
+                hide_index=True,
+            )
 
-                st.dataframe(
-                    facturas_preview.head(10),
-                    width="stretch",
-                    hide_index=True,
-                )
+            st.caption(
+                f"📄 Registros: "
+                f"{len(facturas_preview):,}"
+            )
 
-                st.caption(
-                    f"📄 Registros: "
-                    f"{len(facturas_preview):,}"
-                )
+        except Exception as error:
 
-            except Exception as error:
+            st.error(
+                f"No se pudo leer facturación: {error}"
+            )
 
-                st.error(
-                    "No se pudo leer facturación: "
-                    f"{error}"
-                )
 
-    with col2:
+    if archivo_pagos:
 
-        if archivo_pagos:
+        st.subheader(
+            "🏦 Pagos bancarios"
+        )
 
-            try:
+        try:
 
-                archivo_pagos.seek(0)
+            archivo_pagos.seek(0)
 
-                pagos_preview = pd.read_excel(
-                    archivo_pagos,
-                    header=2,
-                )
+            pagos_preview = pd.read_excel(
+                archivo_pagos,
+                header=2,
+            )
 
-                st.dataframe(
-                    pagos_preview.head(10),
-                    width="stretch",
-                    hide_index=True,
-                )
+            st.dataframe(
+                pagos_preview.head(10),
+                width="stretch",
+                hide_index=True,
+            )
 
-                st.caption(
-                    f"🏦 Registros: "
-                    f"{len(pagos_preview):,}"
-                )
+            st.caption(
+                f"🏦 Registros: "
+                f"{len(pagos_preview):,}"
+            )
 
-            except Exception as error:
+        except Exception as error:
 
-                st.error(
-                    "No se pudo leer pagos: "
-                    f"{error}"
-                )
+            st.error(
+                f"No se pudo leer pagos: {error}"
+            )
 
 
 # ============================================================
@@ -1328,9 +1283,10 @@ if archivo_facturacion and archivo_pagos:
                     archivo_pagos,
                 )
 
-            # ------------------------------------------------
+
+            # =================================================
             # VALIDACIONES
-            # ------------------------------------------------
+            # =================================================
 
             if resultado_etl is None:
 
@@ -1340,14 +1296,14 @@ if archivo_facturacion and archivo_pagos:
 
                 st.stop()
 
+
             if not isinstance(
                 resultado_etl,
                 dict,
             ):
 
                 st.error(
-                    "❌ El pipeline devolvió "
-                    "un tipo incorrecto."
+                    "❌ El pipeline devolvió un tipo incorrecto."
                 )
 
                 st.write(
@@ -1356,6 +1312,7 @@ if archivo_facturacion and archivo_pagos:
                 )
 
                 st.stop()
+
 
             claves_requeridas = [
                 "facturas",
@@ -1366,11 +1323,13 @@ if archivo_facturacion and archivo_pagos:
                 "detalle_clientes",
             ]
 
+
             faltantes = [
                 clave
                 for clave in claves_requeridas
                 if clave not in resultado_etl
             ]
+
 
             if faltantes:
 
@@ -1385,6 +1344,7 @@ if archivo_facturacion and archivo_pagos:
 
                 st.stop()
 
+
             resultado_final = resultado_etl[
                 "resultado"
             ]
@@ -1392,6 +1352,7 @@ if archivo_facturacion and archivo_pagos:
             metricas = resultado_etl[
                 "metricas"
             ]
+
 
             if not isinstance(
                 resultado_final,
@@ -1404,6 +1365,7 @@ if archivo_facturacion and archivo_pagos:
 
                 st.stop()
 
+
             if not isinstance(
                 metricas,
                 dict,
@@ -1415,9 +1377,10 @@ if archivo_facturacion and archivo_pagos:
 
                 st.stop()
 
-            # ------------------------------------------------
-            # GUARDAR RESULTADO EN SESIÓN
-            # ------------------------------------------------
+
+            # =================================================
+            # GUARDAR RESULTADO
+            # =================================================
 
             st.session_state[
                 "resultado"
@@ -1429,9 +1392,10 @@ if archivo_facturacion and archivo_pagos:
                 "firma_archivos_actuales"
             )
 
-            # ------------------------------------------------
+
+            # =================================================
             # FECHA
-            # ------------------------------------------------
+            # =================================================
 
             fecha_ejecucion = (
                 datetime.now().strftime(
@@ -1443,29 +1407,34 @@ if archivo_facturacion and archivo_pagos:
                 "ultima_conciliacion_fecha"
             ] = fecha_ejecucion
 
-            # ------------------------------------------------
+
+            # =================================================
             # ESTADOS
-            # ------------------------------------------------
+            # =================================================
 
             estados = obtener_estado_normalizado(
                 resultado_final
             )
 
+
             conciliados = resultado_final[
                 estados == "PAGADO BANCO"
             ].copy()
+
 
             pendientes = resultado_final[
                 estados == "PENDIENTE REVISION"
             ].copy()
 
+
             pagos_sin_factura = resultado_final[
                 estados == "PAGO BANCO SIN FACTURA"
             ].copy()
 
-            # ------------------------------------------------
+
+            # =================================================
             # GENERAR EXCEL
-            # ------------------------------------------------
+            # =================================================
 
             archivo_excel = generar_excel_completo(
                 resultado_final=resultado_final,
@@ -1478,13 +1447,15 @@ if archivo_facturacion and archivo_pagos:
                 metricas=metricas,
             )
 
-            # ------------------------------------------------
+
+            # =================================================
             # GUARDAR HISTORIAL
-            # ------------------------------------------------
+            # =================================================
 
             ruta_guardada = guardar_excel_historial(
                 archivo_excel
             )
+
 
             st.session_state[
                 "ultimo_archivo_historial"
@@ -1492,9 +1463,11 @@ if archivo_facturacion and archivo_pagos:
                 ruta_guardada
             )
 
+
             st.session_state[
                 "ultima_conciliacion_archivo"
             ] = ruta_guardada.name
+
 
             historial_guardado = (
                 registrar_conciliacion_historial(
@@ -1504,9 +1477,10 @@ if archivo_facturacion and archivo_pagos:
                 )
             )
 
-            # ------------------------------------------------
+
+            # =================================================
             # ÉXITO
-            # ------------------------------------------------
+            # =================================================
 
             st.success(
                 "✅ Conciliación ejecutada correctamente."
@@ -1516,6 +1490,7 @@ if archivo_facturacion and archivo_pagos:
                 f"💾 Resultado guardado: "
                 f"{ruta_guardada.name}"
             )
+
 
             if historial_guardado:
 
@@ -1532,20 +1507,24 @@ if archivo_facturacion and archivo_pagos:
                     "se pudo actualizar historial.json."
                 )
 
-            # ------------------------------------------------
+
+            # =================================================
             # RESUMEN
-            # ------------------------------------------------
+            # =================================================
 
             st.divider()
 
-            st.subheader(
+            st.header(
                 "📊 Resultado de la conciliación"
             )
 
-            col1, col2, col3, col4 = st.columns(
-                4,
-                gap="small",
+
+            st.subheader(
+                "📦 Resumen de registros"
             )
+
+
+            col1, col2 = st.columns(2)
 
             with col1:
 
@@ -1561,28 +1540,34 @@ if archivo_facturacion and archivo_pagos:
                     f"{metricas.get('cantidad_pagos', 0):,}",
                 )
 
-            with col3:
+
+            col1, col2 = st.columns(2)
+
+            with col1:
 
                 st.metric(
                     "✅ Conciliados",
                     f"{metricas.get('cantidad_conciliados', 0):,}",
                 )
 
-            with col4:
+            with col2:
 
                 st.metric(
                     "⚠️ Sin factura",
                     f"{metricas.get('cantidad_sin_factura', 0):,}",
                 )
 
+
+            # =================================================
+            # IMPORTES
+            # =================================================
+
             st.subheader(
                 "💰 Importes"
             )
 
-            col1, col2, col3, col4 = st.columns(
-                4,
-                gap="small",
-            )
+
+            col1, col2 = st.columns(2)
 
             with col1:
 
@@ -1598,19 +1583,27 @@ if archivo_facturacion and archivo_pagos:
                     f"${metricas.get('total_pagos_banco', 0):,.2f}",
                 )
 
-            with col3:
+
+            col1, col2 = st.columns(2)
+
+            with col1:
 
                 st.metric(
                     "Conciliado",
                     f"${metricas.get('total_conciliado', 0):,.2f}",
                 )
 
-            with col4:
+            with col2:
 
                 st.metric(
                     "Sin factura",
                     f"${metricas.get('total_sin_factura', 0):,.2f}",
                 )
+
+
+            # =================================================
+            # DIFERENCIA
+            # =================================================
 
             diferencia = float(
                 metricas.get(
@@ -1618,6 +1611,7 @@ if archivo_facturacion and archivo_pagos:
                     0,
                 )
             )
+
 
             if abs(diferencia) < 0.01:
 
@@ -1632,6 +1626,7 @@ if archivo_facturacion and archivo_pagos:
                     f"🟠 Existen diferencias. "
                     f"Diferencia: ${diferencia:,.2f}"
                 )
+
 
         except Exception as error:
 
@@ -1656,6 +1651,7 @@ else:
 # ============================================================
 
 sincronizar_resultado_con_historial()
+
 
 resultado_guardado = st.session_state.get(
     "resultado",
@@ -1710,13 +1706,16 @@ estados = obtener_estado_normalizado(
     resultado_final
 )
 
+
 conciliados = resultado_final[
     estados == "PAGADO BANCO"
 ].copy()
 
+
 pendientes = resultado_final[
     estados == "PENDIENTE REVISION"
 ].copy()
+
 
 pagos_sin_factura = resultado_final[
     estados == "PAGO BANCO SIN FACTURA"
@@ -1724,7 +1723,7 @@ pagos_sin_factura = resultado_final[
 
 
 # ============================================================
-# IDENTIFICACIÓN ACTUAL
+# INFORMACIÓN DE ACTUALIZACIÓN
 # ============================================================
 
 st.divider()
@@ -1733,6 +1732,7 @@ st.caption(
     "🔄 Todas las vistas corresponden "
     "a la última conciliación ejecutada."
 )
+
 
 if st.session_state.get(
     "ultima_conciliacion_fecha"
@@ -1752,14 +1752,17 @@ st.header(
     "📊 Resultado del procesamiento"
 )
 
+
 st.subheader(
     "📦 Resumen de registros"
 )
 
-col1, col2, col3, col4 = st.columns(
-    4,
-    gap="small",
-)
+
+# ------------------------------------------------------------
+# FILA 1
+# ------------------------------------------------------------
+
+col1, col2 = st.columns(2)
 
 with col1:
 
@@ -1775,14 +1778,21 @@ with col2:
         f"{metricas.get('cantidad_pagos', 0):,}",
     )
 
-with col3:
+
+# ------------------------------------------------------------
+# FILA 2
+# ------------------------------------------------------------
+
+col1, col2 = st.columns(2)
+
+with col1:
 
     st.metric(
         "✅ Conciliados",
         f"{metricas.get('cantidad_conciliados', 0):,}",
     )
 
-with col4:
+with col2:
 
     st.metric(
         "⚠️ Sin factura",
@@ -1798,10 +1808,8 @@ st.subheader(
     "💰 Resumen de importes"
 )
 
-col1, col2, col3, col4 = st.columns(
-    4,
-    gap="small",
-)
+
+col1, col2 = st.columns(2)
 
 with col1:
 
@@ -1817,14 +1825,17 @@ with col2:
         f"${metricas.get('total_pagos_banco', 0):,.2f}",
     )
 
-with col3:
+
+col1, col2 = st.columns(2)
+
+with col1:
 
     st.metric(
         "Importe conciliado",
         f"${metricas.get('total_conciliado', 0):,.2f}",
     )
 
-with col4:
+with col2:
 
     st.metric(
         "Sin factura",
@@ -1833,7 +1844,7 @@ with col4:
 
 
 # ============================================================
-# DIFERENCIA
+# ESTADO
 # ============================================================
 
 diferencia = float(
@@ -1843,9 +1854,11 @@ diferencia = float(
     )
 )
 
+
 st.subheader(
     "🔎 Estado de conciliación"
 )
+
 
 if abs(diferencia) < 0.01:
 
@@ -1883,6 +1896,11 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs(
 
 with tab1:
 
+    st.subheader(
+        "📊 Estados"
+    )
+
+
     conteo = (
         estados
         .value_counts()
@@ -1892,15 +1910,18 @@ with tab1:
         )
     )
 
+
     st.dataframe(
         conteo,
         width="stretch",
         hide_index=True,
     )
 
+
     st.subheader(
         "🏦 Pagos bancarios actuales"
     )
+
 
     st.dataframe(
         pagos_banco,
@@ -1919,6 +1940,7 @@ with tab2:
         f"✅ Facturas conciliadas ({len(conciliados):,})"
     )
 
+
     columnas = [
         "Nro. deComprobante",
         "Razon Social",
@@ -1929,10 +1951,12 @@ with tab2:
         "Estado",
     ]
 
+
     mostrar = filtrar_columnas(
         conciliados,
         columnas,
     )
+
 
     if conciliados.empty:
 
@@ -1959,6 +1983,7 @@ with tab3:
         f"⚠️ Pendientes ({len(pendientes):,})"
     )
 
+
     columnas = [
         "Nro. deComprobante",
         "Razon Social",
@@ -1967,10 +1992,12 @@ with tab3:
         "Estado",
     ]
 
+
     mostrar = filtrar_columnas(
         pendientes,
         columnas,
     )
+
 
     if pendientes.empty:
 
@@ -1997,6 +2024,7 @@ with tab4:
         f"🏦 Pagos sin factura ({len(pagos_sin_factura):,})"
     )
 
+
     columnas = [
         "Fecha Pago",
         "CUIT",
@@ -2006,10 +2034,12 @@ with tab4:
         "Estado",
     ]
 
+
     mostrar = filtrar_columnas(
         pagos_sin_factura,
         columnas,
     )
+
 
     if pagos_sin_factura.empty:
 
@@ -2036,6 +2066,7 @@ with tab5:
         f"📋 Resultado completo ({len(resultado_final):,})"
     )
 
+
     st.dataframe(
         resultado_final,
         width="stretch",
@@ -2049,9 +2080,11 @@ with tab5:
 
 st.divider()
 
+
 st.header(
     "📥 Descargar resultados"
 )
+
 
 archivo_excel_descarga = generar_excel_completo(
     resultado_final=resultado_final,
@@ -2061,6 +2094,7 @@ archivo_excel_descarga = generar_excel_completo(
     pagos_banco=pagos_banco,
     metricas=metricas,
 )
+
 
 st.download_button(
     label="📊 Descargar Excel completo",
@@ -2080,6 +2114,7 @@ st.download_button(
 # ============================================================
 
 st.divider()
+
 
 if st.button(
     "📚 Ver Historial",
