@@ -54,40 +54,58 @@ from etl.pipeline import ejecutar_etl
 
 
 # ============================================================
-# CONFIGURACIÓN
+# CONFIGURACIÓN STREAMLIT
 # ============================================================
 
 st.set_page_config(
-    page_title="Procesar archivos",
-    page_icon="📁",
+    page_title="Conciliación de pagos",
+    page_icon="📊",
     layout="wide",
+    initial_sidebar_state="collapsed",
 )
 
 
 # ============================================================
-# ESTILOS
+# ESTILOS RESPONSIVE
 # ============================================================
 
 st.markdown(
     """
     <style>
 
+    /* ======================================================
+       GENERAL
+       ====================================================== */
+
     .block-container {
-        padding-top: 2rem;
+        padding-top: 1.5rem;
         padding-bottom: 3rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        max-width: 1400px;
     }
+
+    /* ======================================================
+       TITULOS
+       ====================================================== */
 
     .titulo-principal {
         font-size: 2.2rem;
         font-weight: 700;
-        margin-bottom: 0.2rem;
+        line-height: 1.15;
+        margin-bottom: 0.3rem;
     }
 
     .subtitulo {
         color: #6b7280;
         font-size: 1rem;
+        line-height: 1.5;
         margin-bottom: 1.5rem;
     }
+
+    /* ======================================================
+       ARCHIVOS
+       ====================================================== */
 
     .archivo-ok {
         background-color: #f0fdf4;
@@ -96,6 +114,185 @@ st.markdown(
         padding: 0.7rem 1rem;
         color: #166534;
         margin-top: 0.5rem;
+        overflow-wrap: anywhere;
+    }
+
+    /* ======================================================
+       METRICAS
+       ====================================================== */
+
+    [data-testid="stMetric"] {
+        padding: 0.8rem;
+        border-radius: 12px;
+        border: 1px solid rgba(128, 128, 128, 0.20);
+        background-color: rgba(128, 128, 128, 0.04);
+    }
+
+    [data-testid="stMetricLabel"] {
+        font-size: 0.85rem;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 1.5rem;
+    }
+
+    /* ======================================================
+       BOTONES
+       ====================================================== */
+
+    .stButton > button {
+        min-height: 46px;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+    .stDownloadButton > button {
+        min-height: 48px;
+        border-radius: 10px;
+        font-weight: 600;
+        width: 100%;
+    }
+
+    /* ======================================================
+       FILE UPLOADER
+       ====================================================== */
+
+    [data-testid="stFileUploader"] {
+        width: 100%;
+    }
+
+    [data-testid="stFileUploaderDropzone"] {
+        border-radius: 12px;
+    }
+
+    /* ======================================================
+       TABLAS
+       ====================================================== */
+
+    [data-testid="stDataFrame"] {
+        width: 100%;
+    }
+
+    /* ======================================================
+       TABS
+       ====================================================== */
+
+    button[data-baseweb="tab"] {
+        font-weight: 600;
+    }
+
+    /* ======================================================
+       CELULAR
+       ====================================================== */
+
+    @media (max-width: 768px) {
+
+        .block-container {
+            padding-top: 1rem;
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+            padding-bottom: 2rem;
+        }
+
+        .titulo-principal {
+            font-size: 1.65rem;
+        }
+
+        .subtitulo {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 1.55rem !important;
+        }
+
+        h2 {
+            font-size: 1.3rem !important;
+        }
+
+        h3 {
+            font-size: 1.1rem !important;
+        }
+
+        /* Métricas más compactas */
+
+        [data-testid="stMetric"] {
+            padding: 0.65rem;
+            min-height: 85px;
+        }
+
+        [data-testid="stMetricLabel"] {
+            font-size: 0.75rem;
+        }
+
+        [data-testid="stMetricValue"] {
+            font-size: 1.15rem;
+        }
+
+        /* File uploader */
+
+        [data-testid="stFileUploaderDropzone"] {
+            padding: 0.8rem;
+        }
+
+        /* Tabs con scroll horizontal */
+
+        [data-baseweb="tab-list"] {
+            overflow-x: auto;
+            scrollbar-width: none;
+            white-space: nowrap;
+        }
+
+        [data-baseweb="tab-list"]::-webkit-scrollbar {
+            display: none;
+        }
+
+        button[data-baseweb="tab"] {
+            min-width: max-content;
+            padding-left: 0.7rem;
+            padding-right: 0.7rem;
+        }
+
+        /* Dataframes */
+
+        [data-testid="stDataFrame"] {
+            font-size: 0.78rem;
+        }
+
+    }
+
+    /* ======================================================
+       CELULARES MUY PEQUEÑOS
+       ====================================================== */
+
+    @media (max-width: 480px) {
+
+        .block-container {
+            padding-left: 0.55rem;
+            padding-right: 0.55rem;
+        }
+
+        .titulo-principal {
+            font-size: 1.45rem;
+        }
+
+        .subtitulo {
+            font-size: 0.85rem;
+        }
+
+        [data-testid="stMetric"] {
+            padding: 0.5rem;
+        }
+
+        [data-testid="stMetricLabel"] {
+            font-size: 0.68rem;
+        }
+
+        [data-testid="stMetricValue"] {
+            font-size: 1rem;
+        }
+
     }
 
     </style>
@@ -164,12 +361,6 @@ def filtrar_columnas(
 def obtener_firma_archivo(
     archivo
 ):
-    """
-    Genera una firma única del archivo cargado.
-
-    Sirve para detectar cuando el usuario reemplaza
-    facturación o pagos por archivos nuevos.
-    """
 
     if archivo is None:
         return None
@@ -215,13 +406,6 @@ def controlar_cambio_archivos(
     archivo_facturacion,
     archivo_pagos
 ):
-    """
-    Si el usuario cambia cualquiera de los archivos,
-    elimina el resultado anterior de la sesión.
-
-    Esto evita mostrar una conciliación vieja cuando
-    todavía no se procesaron los archivos nuevos.
-    """
 
     firma_facturacion = obtener_firma_archivo(
         archivo_facturacion
@@ -253,14 +437,6 @@ def controlar_cambio_archivos(
 
 
 def sincronizar_resultado_con_historial():
-    """
-    Evita que una conciliación borrada del historial siga apareciendo
-    como resultado actual o como fuente de clientes.
-
-    El historial es el registro de ejecuciones; el resultado actual vive
-    en session_state. Si el registro que originó ese resultado ya no existe,
-    se limpia la sesión para evitar datos viejos.
-    """
 
     nombre_actual = st.session_state.get(
         "ultima_conciliacion_archivo"
@@ -278,20 +454,23 @@ def sincronizar_resultado_con_historial():
     )
 
     archivo_existe = (
-        HISTORIAL_DIR / Path(str(nombre_actual)).name
+        HISTORIAL_DIR
+        / Path(str(nombre_actual)).name
     ).exists()
 
     if not existe_registro or not archivo_existe:
+
         limpiar_resultado_actual()
+
         st.session_state.pop(
             "firma_archivos_procesados",
             None,
         )
+
         st.session_state.pop(
             "firma_archivos_actuales",
             None,
         )
-
 
 
 # ============================================================
@@ -587,7 +766,7 @@ def generar_excel_completo(
                 )
 
         # ----------------------------------------------------
-        # Resumen
+        # RESUMEN
         # ----------------------------------------------------
 
         worksheet = workbook[
@@ -626,7 +805,6 @@ def generar_excel_completo(
             "B"
         ].width = 22
 
-        # Datos: fila 5 a 13
         for fila in range(
             5,
             14,
@@ -639,9 +817,7 @@ def generar_excel_completo(
                 ).value
             ).lower()
 
-            if (
-                "cantidad" in indicador
-            ):
+            if "cantidad" in indicador:
 
                 worksheet.cell(
                     fila,
@@ -657,9 +833,7 @@ def generar_excel_completo(
                     "$ #,##0.00"
                 )
 
-        worksheet.freeze_panes = (
-            "A5"
-        )
+        worksheet.freeze_panes = "A5"
 
     output.seek(0)
 
@@ -972,7 +1146,10 @@ st.subheader(
     "📂 Archivos de entrada"
 )
 
-col1, col2 = st.columns(2)
+col1, col2 = st.columns(
+    2,
+    gap="medium",
+)
 
 
 with col1:
@@ -1030,7 +1207,7 @@ with col2:
 
 
 # ============================================================
-# DETECTAR CAMBIOS DE ARCHIVOS
+# DETECTAR CAMBIOS
 # ============================================================
 
 controlar_cambio_archivos(
@@ -1051,7 +1228,10 @@ if archivo_facturacion or archivo_pagos:
         "👁️ Vista previa"
     )
 
-    col1, col2 = st.columns(2)
+    col1, col2 = st.columns(
+        2,
+        gap="medium",
+    )
 
     with col1:
 
@@ -1073,7 +1253,7 @@ if archivo_facturacion or archivo_pagos:
                 )
 
                 st.caption(
-                    f"Registros: "
+                    f"📄 Registros: "
                     f"{len(facturas_preview):,}"
                 )
 
@@ -1104,7 +1284,7 @@ if archivo_facturacion or archivo_pagos:
                 )
 
                 st.caption(
-                    f"Registros: "
+                    f"🏦 Registros: "
                     f"{len(pagos_preview):,}"
                 )
 
@@ -1149,7 +1329,7 @@ if archivo_facturacion and archivo_pagos:
                 )
 
             # ------------------------------------------------
-            # Validaciones
+            # VALIDACIONES
             # ------------------------------------------------
 
             if resultado_etl is None:
@@ -1236,15 +1416,12 @@ if archivo_facturacion and archivo_pagos:
                 st.stop()
 
             # ------------------------------------------------
-            # REEMPLAZAR RESULTADO ACTUAL
+            # GUARDAR RESULTADO EN SESIÓN
             # ------------------------------------------------
 
             st.session_state[
                 "resultado"
             ] = resultado_etl
-
-            # Guardamos qué archivos corresponden
-            # al resultado actualmente procesado.
 
             st.session_state[
                 "firma_archivos_procesados"
@@ -1253,7 +1430,7 @@ if archivo_facturacion and archivo_pagos:
             )
 
             # ------------------------------------------------
-            # Fecha de la conciliación actual
+            # FECHA
             # ------------------------------------------------
 
             fecha_ejecucion = (
@@ -1267,7 +1444,7 @@ if archivo_facturacion and archivo_pagos:
             ] = fecha_ejecucion
 
             # ------------------------------------------------
-            # Estados
+            # ESTADOS
             # ------------------------------------------------
 
             estados = obtener_estado_normalizado(
@@ -1287,7 +1464,7 @@ if archivo_facturacion and archivo_pagos:
             ].copy()
 
             # ------------------------------------------------
-            # Generar Excel
+            # GENERAR EXCEL
             # ------------------------------------------------
 
             archivo_excel = generar_excel_completo(
@@ -1302,7 +1479,7 @@ if archivo_facturacion and archivo_pagos:
             )
 
             # ------------------------------------------------
-            # Guardar copia histórica
+            # GUARDAR HISTORIAL
             # ------------------------------------------------
 
             ruta_guardada = guardar_excel_historial(
@@ -1318,10 +1495,6 @@ if archivo_facturacion and archivo_pagos:
             st.session_state[
                 "ultima_conciliacion_archivo"
             ] = ruta_guardada.name
-
-            # ------------------------------------------------
-            # Registrar historial
-            # ------------------------------------------------
 
             historial_guardado = (
                 registrar_conciliacion_historial(
@@ -1340,7 +1513,7 @@ if archivo_facturacion and archivo_pagos:
             )
 
             st.success(
-                f"💾 Resultado actual guardado como: "
+                f"💾 Resultado guardado: "
                 f"{ruta_guardada.name}"
             )
 
@@ -1360,16 +1533,19 @@ if archivo_facturacion and archivo_pagos:
                 )
 
             # ------------------------------------------------
-            # Resumen
+            # RESUMEN
             # ------------------------------------------------
 
             st.divider()
 
             st.subheader(
-                "📊 Resultado de la conciliación actual"
+                "📊 Resultado de la conciliación"
             )
 
-            col1, col2, col3, col4 = st.columns(4)
+            col1, col2, col3, col4 = st.columns(
+                4,
+                gap="small",
+            )
 
             with col1:
 
@@ -1403,7 +1579,10 @@ if archivo_facturacion and archivo_pagos:
                 "💰 Importes"
             )
 
-            col1, col2, col3, col4 = st.columns(4)
+            col1, col2, col3, col4 = st.columns(
+                4,
+                gap="small",
+            )
 
             with col1:
 
@@ -1476,8 +1655,6 @@ else:
 # RECUPERAR RESULTADO ACTUAL
 # ============================================================
 
-# Si el usuario eliminó desde Historial la conciliación que originó
-# este resultado, no permitimos que quede una conciliación vieja visible.
 sincronizar_resultado_con_historial()
 
 resultado_guardado = st.session_state.get(
@@ -1497,7 +1674,7 @@ if resultado_guardado is None:
 
 
 # ============================================================
-# EXTRAER DATOS ACTUALES
+# EXTRAER DATOS
 # ============================================================
 
 facturas = resultado_guardado[
@@ -1526,7 +1703,7 @@ detalle_clientes = resultado_guardado[
 
 
 # ============================================================
-# ESTADOS ACTUALES
+# ESTADOS
 # ============================================================
 
 estados = obtener_estado_normalizado(
@@ -1547,14 +1724,14 @@ pagos_sin_factura = resultado_final[
 
 
 # ============================================================
-# IDENTIFICACIÓN DE LA CONCILIACIÓN ACTUAL
+# IDENTIFICACIÓN ACTUAL
 # ============================================================
 
 st.divider()
 
 st.caption(
-    "🔄 Todas las vistas de esta página "
-    "corresponden a la última conciliación ejecutada."
+    "🔄 Todas las vistas corresponden "
+    "a la última conciliación ejecutada."
 )
 
 if st.session_state.get(
@@ -1562,7 +1739,7 @@ if st.session_state.get(
 ):
 
     st.caption(
-        "Última actualización: "
+        "🕐 Última actualización: "
         f"{st.session_state['ultima_conciliacion_fecha']}"
     )
 
@@ -1579,7 +1756,10 @@ st.subheader(
     "📦 Resumen de registros"
 )
 
-col1, col2, col3, col4 = st.columns(4)
+col1, col2, col3, col4 = st.columns(
+    4,
+    gap="small",
+)
 
 with col1:
 
@@ -1618,7 +1798,10 @@ st.subheader(
     "💰 Resumen de importes"
 )
 
-col1, col2, col3, col4 = st.columns(4)
+col1, col2, col3, col4 = st.columns(
+    4,
+    gap="small",
+)
 
 with col1:
 
@@ -1867,7 +2050,7 @@ with tab5:
 st.divider()
 
 st.header(
-    "📥 Descargar resultados actuales"
+    "📥 Descargar resultados"
 )
 
 archivo_excel_descarga = generar_excel_completo(
