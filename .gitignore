@@ -9,3 +9,5 @@ salidas/
 historial/
 resultado.py
 entradas/
+historial.json
+clientes.json
