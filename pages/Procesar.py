@@ -58,7 +58,7 @@ from etl.pipeline import ejecutar_etl
 # ============================================================
 
 st.set_page_config(
-    page_title="Conciliación de pagos",
+    page_title="Procesar conciliación",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -66,7 +66,7 @@ st.set_page_config(
 
 
 # ============================================================
-# ESTILOS RESPONSIVE
+# ESTILOS
 # ============================================================
 
 st.markdown(
@@ -74,82 +74,92 @@ st.markdown(
     <style>
 
     /* ======================================================
-       CONTENEDOR PRINCIPAL
+       CONTENEDOR GENERAL
        ====================================================== */
 
     .block-container {
+        max-width: 1400px;
         padding-top: 1.2rem;
         padding-bottom: 3rem;
         padding-left: 1rem;
         padding-right: 1rem;
-        max-width: 1400px;
     }
 
 
     /* ======================================================
-       TÍTULOS NATIVOS DE STREAMLIT
+       TITULOS
        ====================================================== */
 
-    h1 {
-        font-size: 2.1rem !important;
-        line-height: 1.2 !important;
-        font-weight: 700 !important;
-        margin-top: 0 !important;
-        margin-bottom: 0.5rem !important;
+    .titulo-principal {
+        font-size: 2.35rem;
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.35rem 0;
     }
 
-    h2 {
-        font-size: 1.6rem !important;
-        line-height: 1.25 !important;
+    .subtitulo-principal {
+        color: #64748b;
+        font-size: 1rem;
+        line-height: 1.55;
+        margin-bottom: 1.5rem;
     }
 
-    h3 {
-        font-size: 1.25rem !important;
-        line-height: 1.3 !important;
+    .seccion-titulo {
+        font-size: 1.35rem;
+        font-weight: 750;
+        margin-top: 0.5rem;
+        margin-bottom: 0.15rem;
+        line-height: 1.3;
+    }
+
+    .seccion-descripcion {
+        color: #64748b;
+        font-size: 0.88rem;
+        line-height: 1.45;
+        margin-bottom: 0.9rem;
     }
 
 
     /* ======================================================
-       MÉTRICAS
+       TARJETAS
+       ====================================================== */
+
+    .tarjeta {
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 1rem;
+        background: #ffffff;
+        margin-bottom: 1rem;
+    }
+
+
+    /* ======================================================
+       KPI
        ====================================================== */
 
     [data-testid="stMetric"] {
-        padding: 0.8rem;
-        border-radius: 12px;
-        border: 1px solid rgba(128, 128, 128, 0.20);
-        background-color: rgba(128, 128, 128, 0.04);
-        min-height: 90px;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 0.85rem 0.9rem;
+        background: #ffffff;
+        min-height: 95px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
     [data-testid="stMetricLabel"] {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
+        font-weight: 600;
     }
 
     [data-testid="stMetricValue"] {
         font-size: 1.45rem;
+        font-weight: 750;
     }
 
 
     /* ======================================================
-       BOTONES
-       ====================================================== */
-
-    .stButton > button {
-        min-height: 46px;
-        border-radius: 10px;
-        font-weight: 600;
-    }
-
-    .stDownloadButton > button {
-        min-height: 48px;
-        border-radius: 10px;
-        font-weight: 600;
-        width: 100%;
-    }
-
-
-    /* ======================================================
-       UPLOADER
+       FILE UPLOADER
        ====================================================== */
 
     [data-testid="stFileUploader"] {
@@ -157,7 +167,21 @@ st.markdown(
     }
 
     [data-testid="stFileUploaderDropzone"] {
-        border-radius: 12px;
+        border-radius: 14px;
+        padding: 1rem;
+        border: 1px dashed #cbd5e1;
+    }
+
+
+    /* ======================================================
+       BOTONES
+       ====================================================== */
+
+    .stButton > button,
+    .stDownloadButton > button {
+        min-height: 2.8rem;
+        border-radius: 10px;
+        font-weight: 650;
     }
 
 
@@ -175,11 +199,53 @@ st.markdown(
        ====================================================== */
 
     [data-baseweb="tab-list"] {
-        gap: 0.2rem;
+        gap: 0.25rem;
     }
 
     button[data-baseweb="tab"] {
-        font-weight: 600;
+        font-weight: 650;
+    }
+
+
+    /* ======================================================
+       ESTADOS
+       ====================================================== */
+
+    .estado-ok {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-radius: 14px;
+        padding: 1rem 1.1rem;
+        margin: 1rem 0;
+        color: #166534;
+        line-height: 1.5;
+    }
+
+    .estado-alerta {
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        border-radius: 14px;
+        padding: 1rem 1.1rem;
+        margin: 1rem 0;
+        color: #92400e;
+        line-height: 1.5;
+    }
+
+
+    /* ======================================================
+       ARCHIVO CARGADO
+       ====================================================== */
+
+    .archivo-ok {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 0.65rem 0.8rem;
+        margin-top: -0.4rem;
+        margin-bottom: 0.8rem;
+        color: #334155;
+        font-size: 0.88rem;
+        overflow-wrap: anywhere;
     }
 
 
@@ -196,50 +262,79 @@ st.markdown(
             padding-bottom: 2rem;
         }
 
-        h1 {
-            font-size: 1.65rem !important;
+        .titulo-principal {
+            font-size: 1.65rem;
+            line-height: 1.2;
         }
 
-        h2 {
-            font-size: 1.35rem !important;
+        .subtitulo-principal {
+            font-size: 0.88rem;
+            margin-bottom: 1rem;
         }
 
-        h3 {
-            font-size: 1.1rem !important;
+        .seccion-titulo {
+            font-size: 1.15rem;
+        }
+
+        .seccion-descripcion {
+            font-size: 0.82rem;
         }
 
 
-        /* ----------------------------------------------
+        /* --------------------------------------------------
            COLUMNAS
-           ---------------------------------------------- */
+           -------------------------------------------------- */
 
         [data-testid="stHorizontalBlock"] {
             flex-wrap: wrap !important;
+            gap: 0.55rem !important;
         }
 
 
-        /* ----------------------------------------------
-           MÉTRICAS
-           ---------------------------------------------- */
+        /* --------------------------------------------------
+           KPI
+           -------------------------------------------------- */
 
         [data-testid="stMetric"] {
-            padding: 0.6rem;
-            min-height: 82px;
+            min-height: 78px;
+            padding: 0.65rem 0.7rem;
+            margin-bottom: 0.35rem;
         }
 
         [data-testid="stMetricLabel"] {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             line-height: 1.2;
         }
 
         [data-testid="stMetricValue"] {
             font-size: 1.05rem;
+            line-height: 1.2;
         }
 
 
-        /* ----------------------------------------------
+        /* --------------------------------------------------
+           FILE UPLOADER
+           -------------------------------------------------- */
+
+        [data-testid="stFileUploaderDropzone"] {
+            padding: 0.7rem;
+        }
+
+
+        /* --------------------------------------------------
+           BOTONES
+           -------------------------------------------------- */
+
+        .stButton > button,
+        .stDownloadButton > button {
+            width: 100%;
+            min-height: 2.9rem;
+        }
+
+
+        /* --------------------------------------------------
            TABS
-           ---------------------------------------------- */
+           -------------------------------------------------- */
 
         [data-baseweb="tab-list"] {
             overflow-x: auto !important;
@@ -255,38 +350,28 @@ st.markdown(
 
         button[data-baseweb="tab"] {
             min-width: max-content !important;
-            padding-left: 0.75rem !important;
-            padding-right: 0.75rem !important;
-            font-size: 0.82rem !important;
+            padding-left: 0.7rem !important;
+            padding-right: 0.7rem !important;
+            font-size: 0.8rem !important;
         }
 
 
-        /* ----------------------------------------------
-           TABLAS
-           ---------------------------------------------- */
+        /* --------------------------------------------------
+           DATAFRAME
+           -------------------------------------------------- */
 
         [data-testid="stDataFrame"] {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
         }
 
 
-        /* ----------------------------------------------
-           FILE UPLOADER
-           ---------------------------------------------- */
-
-        [data-testid="stFileUploaderDropzone"] {
-            padding: 0.7rem;
-        }
-
-
-        /* ----------------------------------------------
-           CAPTIONS
-           ---------------------------------------------- */
+        /* --------------------------------------------------
+           TEXTO
+           -------------------------------------------------- */
 
         .stCaption {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
         }
-
     }
 
 
@@ -301,37 +386,36 @@ st.markdown(
             padding-right: 0.5rem;
         }
 
-        h1 {
-            font-size: 1.45rem !important;
+        .titulo-principal {
+            font-size: 1.45rem;
         }
 
-        h2 {
-            font-size: 1.2rem !important;
+        .subtitulo-principal {
+            font-size: 0.82rem;
         }
 
-        h3 {
-            font-size: 1rem !important;
+        .seccion-titulo {
+            font-size: 1.05rem;
         }
 
         [data-testid="stMetric"] {
-            padding: 0.5rem;
-            min-height: 75px;
+            padding: 0.55rem;
+            min-height: 72px;
         }
 
         [data-testid="stMetricLabel"] {
-            font-size: 0.65rem;
+            font-size: 0.64rem;
         }
 
         [data-testid="stMetricValue"] {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
         }
 
         button[data-baseweb="tab"] {
-            font-size: 0.75rem !important;
+            font-size: 0.74rem !important;
             padding-left: 0.55rem !important;
             padding-right: 0.55rem !important;
         }
-
     }
 
     </style>
@@ -465,54 +549,6 @@ def controlar_cambio_archivos(
     ] = firma_actual
 
 
-def sincronizar_resultado_con_historial():
-
-    nombre_actual = st.session_state.get(
-        "ultima_conciliacion_archivo"
-    )
-
-    if not nombre_actual:
-        return
-
-    historial = cargar_historial()
-
-    existe_registro = any(
-        Path(
-            str(
-                registro.get(
-                    "archivo_excel",
-                    "",
-                )
-            )
-        ).name
-        == Path(
-            str(nombre_actual)
-        ).name
-        for registro in historial
-    )
-
-    archivo_existe = (
-        HISTORIAL_DIR
-        / Path(
-            str(nombre_actual)
-        ).name
-    ).exists()
-
-    if not existe_registro or not archivo_existe:
-
-        limpiar_resultado_actual()
-
-        st.session_state.pop(
-            "firma_archivos_procesados",
-            None,
-        )
-
-        st.session_state.pop(
-            "firma_archivos_actuales",
-            None,
-        )
-
-
 # ============================================================
 # HISTORIAL
 # ============================================================
@@ -564,10 +600,58 @@ def guardar_historial(historial):
     except OSError as error:
 
         st.error(
-            f"❌ No se pudo guardar historial.json: {error}"
+            f"No se pudo guardar historial.json: {error}"
         )
 
         return False
+
+
+def sincronizar_resultado_con_historial():
+
+    nombre_actual = st.session_state.get(
+        "ultima_conciliacion_archivo"
+    )
+
+    if not nombre_actual:
+        return
+
+    historial = cargar_historial()
+
+    existe_registro = any(
+        Path(
+            str(
+                registro.get(
+                    "archivo_excel",
+                    "",
+                )
+            )
+        ).name
+        == Path(
+            str(nombre_actual)
+        ).name
+        for registro in historial
+    )
+
+    archivo_existe = (
+        HISTORIAL_DIR
+        / Path(
+            str(nombre_actual)
+        ).name
+    ).exists()
+
+    if not existe_registro or not archivo_existe:
+
+        limpiar_resultado_actual()
+
+        st.session_state.pop(
+            "firma_archivos_procesados",
+            None,
+        )
+
+        st.session_state.pop(
+            "firma_archivos_actuales",
+            None,
+        )
 
 
 def registrar_conciliacion_historial(
@@ -657,9 +741,13 @@ def registrar_conciliacion_historial(
         ),
     }
 
-    historial.append(registro)
+    historial.append(
+        registro
+    )
 
-    return guardar_historial(historial)
+    return guardar_historial(
+        historial
+    )
 
 
 # ============================================================
@@ -798,7 +886,7 @@ def generar_excel_completo(
         )
 
         worksheet["A1"] = (
-            "📊 RESUMEN DE CONCILIACIÓN"
+            "RESUMEN DE CONCILIACIÓN"
         )
 
         worksheet["A1"].font = Font(
@@ -816,8 +904,13 @@ def generar_excel_completo(
             color="666666",
         )
 
-        worksheet.column_dimensions["A"].width = 35
-        worksheet.column_dimensions["B"].width = 22
+        worksheet.column_dimensions[
+            "A"
+        ].width = 35
+
+        worksheet.column_dimensions[
+            "B"
+        ].width = 22
 
         for fila in range(5, 14):
 
@@ -840,7 +933,9 @@ def generar_excel_completo(
                 worksheet.cell(
                     fila,
                     2,
-                ).number_format = "$ #,##0.00"
+                ).number_format = (
+                    "$ #,##0.00"
+                )
 
         worksheet.freeze_panes = "A5"
 
@@ -913,16 +1008,22 @@ def aplicar_formato_hoja(
             str(nombre_columna)
         )
 
-        for valor in dataframe[
-            nombre_columna
-        ].head(500):
+        try:
 
-            if pd.notna(valor):
+            for valor in dataframe[
+                nombre_columna
+            ].head(500):
 
-                max_length = max(
-                    max_length,
-                    len(str(valor)),
-                )
+                if pd.notna(valor):
+
+                    max_length = max(
+                        max_length,
+                        len(str(valor)),
+                    )
+
+        except Exception:
+
+            pass
 
         worksheet.column_dimensions[
             letra
@@ -950,7 +1051,9 @@ def aplicar_formato_hoja(
                 worksheet.cell(
                     fila,
                     numero_columna,
-                ).number_format = "dd/mm/yyyy"
+                ).number_format = (
+                    "dd/mm/yyyy"
+                )
 
         if (
             formato_moneda
@@ -969,7 +1072,9 @@ def aplicar_formato_hoja(
                 worksheet.cell(
                     fila,
                     numero_columna,
-                ).number_format = "$ #,##0.00"
+                ).number_format = (
+                    "$ #,##0.00"
+                )
 
     for fila in worksheet.iter_rows():
 
@@ -1116,51 +1221,93 @@ def guardar_excel_historial(
 
 
 # ============================================================
-# TÍTULO PRINCIPAL
+# CABECERA
 # ============================================================
 
-st.title(
+st.markdown(
+    "<div class='titulo-principal'>"
     "📊 Conciliación de pagos"
+    "</div>",
+    unsafe_allow_html=True,
 )
 
-st.write(
-    "Cargá los archivos de facturación y pagos "
-    "bancarios para ejecutar la conciliación automática."
+st.markdown(
+    "<div class='subtitulo-principal'>"
+    "Cargá la facturación y los pagos bancarios "
+    "para ejecutar el proceso automático de conciliación."
+    "</div>",
+    unsafe_allow_html=True,
 )
 
 
 # ============================================================
-# ARCHIVOS
+# ARCHIVOS DE ENTRADA
 # ============================================================
 
-st.header(
+st.markdown(
+    "<div class='seccion-titulo'>"
     "📂 Archivos de entrada"
+    "</div>",
+    unsafe_allow_html=True,
 )
 
-archivo_facturacion = st.file_uploader(
-    "📄 Facturación",
-    type=["xlsx"],
-    key="facturacion",
+st.markdown(
+    "<div class='seccion-descripcion'>"
+    "Seleccioná los archivos que querés utilizar "
+    "en esta conciliación."
+    "</div>",
+    unsafe_allow_html=True,
 )
 
-if archivo_facturacion:
 
-    st.success(
-        f"✅ {archivo_facturacion.name}"
+col1, col2 = st.columns(
+    2,
+    gap="medium",
+)
+
+
+with col1:
+
+    archivo_facturacion = st.file_uploader(
+        "📄 Facturación",
+        type=["xlsx"],
+        key="facturacion",
+        help="Archivo Excel con la facturación.",
     )
 
+    if archivo_facturacion:
 
-archivo_pagos = st.file_uploader(
-    "🏦 Pagos bancarios",
-    type=["xls", "xlsx"],
-    key="pagos",
-)
+        st.markdown(
+            f"""
+            <div class="archivo-ok">
+                ✅ <strong>Archivo cargado</strong><br>
+                {archivo_facturacion.name}
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
-if archivo_pagos:
 
-    st.success(
-        f"✅ {archivo_pagos.name}"
+with col2:
+
+    archivo_pagos = st.file_uploader(
+        "🏦 Pagos bancarios",
+        type=["xls", "xlsx"],
+        key="pagos",
+        help="Archivo Excel con los movimientos bancarios.",
     )
+
+    if archivo_pagos:
+
+        st.markdown(
+            f"""
+            <div class="archivo-ok">
+                ✅ <strong>Archivo cargado</strong><br>
+                {archivo_pagos.name}
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 
 # ============================================================
@@ -1181,9 +1328,21 @@ if archivo_facturacion or archivo_pagos:
 
     st.divider()
 
-    st.header(
+    st.markdown(
+        "<div class='seccion-titulo'>"
         "👁️ Vista previa"
+        "</div>",
+        unsafe_allow_html=True,
     )
+
+    st.markdown(
+        "<div class='seccion-descripcion'>"
+        "Revisá rápidamente los primeros registros "
+        "antes de ejecutar la conciliación."
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
 
     if archivo_facturacion:
 
@@ -1207,8 +1366,8 @@ if archivo_facturacion or archivo_pagos:
             )
 
             st.caption(
-                f"📄 Registros: "
-                f"{len(facturas_preview):,}"
+                f"📄 {len(facturas_preview):,} "
+                "registro(s) encontrados."
             )
 
         except Exception as error:
@@ -1240,8 +1399,8 @@ if archivo_facturacion or archivo_pagos:
             )
 
             st.caption(
-                f"🏦 Registros: "
-                f"{len(pagos_preview):,}"
+                f"🏦 {len(pagos_preview):,} "
+                "registro(s) encontrados."
             )
 
         except Exception as error:
@@ -1257,8 +1416,22 @@ if archivo_facturacion or archivo_pagos:
 
 if archivo_facturacion and archivo_pagos:
 
-    st.success(
-        "Los dos archivos están listos para procesar."
+    st.divider()
+
+    st.markdown(
+        "<div class='seccion-titulo'>"
+        "🚀 Ejecutar conciliación"
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        "<div class='seccion-descripcion'>"
+        "Los dos archivos están listos. "
+        "Ejecutá el proceso para comparar facturación "
+        "contra pagos bancarios."
+        "</div>",
+        unsafe_allow_html=True,
     )
 
     ejecutar = st.button(
@@ -1509,15 +1682,30 @@ if archivo_facturacion and archivo_pagos:
 
 
             # =================================================
-            # RESUMEN
+            # RESUMEN DEL PROCESAMIENTO
             # =================================================
 
             st.divider()
 
-            st.header(
+            st.markdown(
+                "<div class='seccion-titulo'>"
                 "📊 Resultado de la conciliación"
+                "</div>",
+                unsafe_allow_html=True,
             )
 
+            st.markdown(
+                "<div class='seccion-descripcion'>"
+                "Resumen de los registros procesados "
+                "en esta ejecución."
+                "</div>",
+                unsafe_allow_html=True,
+            )
+
+
+            # =================================================
+            # RESUMEN DE REGISTROS
+            # =================================================
 
             st.subheader(
                 "📦 Resumen de registros"
@@ -1563,7 +1751,7 @@ if archivo_facturacion and archivo_pagos:
             # =================================================
 
             st.subheader(
-                "💰 Importes"
+                "💰 Resumen financiero"
             )
 
 
@@ -1613,18 +1801,37 @@ if archivo_facturacion and archivo_pagos:
             )
 
 
+            st.subheader(
+                "🔎 Estado de conciliación"
+            )
+
+
             if abs(diferencia) < 0.01:
 
-                st.success(
-                    f"🟢 Conciliación correcta. "
-                    f"Diferencia: ${diferencia:,.2f}"
+                st.markdown(
+                    f"""
+                    <div class="estado-ok">
+                        <strong>🟢 Conciliación correcta</strong><br>
+                        El proceso no presenta diferencias significativas.
+                        Diferencia:
+                        <strong>${diferencia:,.2f}</strong>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
                 )
 
             else:
 
-                st.warning(
-                    f"🟠 Existen diferencias. "
-                    f"Diferencia: ${diferencia:,.2f}"
+                st.markdown(
+                    f"""
+                    <div class="estado-alerta">
+                        <strong>🟠 Existen diferencias</strong><br>
+                        Revisá las operaciones pendientes.
+                        Diferencia:
+                        <strong>${diferencia:,.2f}</strong>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
                 )
 
 
@@ -1660,11 +1867,6 @@ resultado_guardado = st.session_state.get(
 
 
 if resultado_guardado is None:
-
-    st.info(
-        "ℹ️ Todavía no hay una conciliación "
-        "actual en esta sesión."
-    )
 
     st.stop()
 
@@ -1748,19 +1950,30 @@ if st.session_state.get(
 # DASHBOARD
 # ============================================================
 
-st.header(
+st.markdown(
+    "<div class='seccion-titulo'>"
     "📊 Resultado del procesamiento"
+    "</div>",
+    unsafe_allow_html=True,
 )
 
+st.markdown(
+    "<div class='seccion-descripcion'>"
+    "Consultá los resultados de la última conciliación "
+    "y revisá cada grupo de operaciones."
+    "</div>",
+    unsafe_allow_html=True,
+)
+
+
+# ============================================================
+# RESUMEN DE REGISTROS
+# ============================================================
 
 st.subheader(
     "📦 Resumen de registros"
 )
 
-
-# ------------------------------------------------------------
-# FILA 1
-# ------------------------------------------------------------
 
 col1, col2 = st.columns(2)
 
@@ -1778,10 +1991,6 @@ with col2:
         f"{metricas.get('cantidad_pagos', 0):,}",
     )
 
-
-# ------------------------------------------------------------
-# FILA 2
-# ------------------------------------------------------------
 
 col1, col2 = st.columns(2)
 
@@ -1801,11 +2010,11 @@ with col2:
 
 
 # ============================================================
-# IMPORTES
+# RESUMEN FINANCIERO
 # ============================================================
 
 st.subheader(
-    "💰 Resumen de importes"
+    "💰 Resumen financiero"
 )
 
 
@@ -1862,16 +2071,30 @@ st.subheader(
 
 if abs(diferencia) < 0.01:
 
-    st.success(
-        f"🟢 Conciliación correcta. "
-        f"Diferencia: ${diferencia:,.2f}"
+    st.markdown(
+        f"""
+        <div class="estado-ok">
+            <strong>🟢 Conciliación correcta</strong><br>
+            El proceso no presenta diferencias significativas.
+            Diferencia:
+            <strong>${diferencia:,.2f}</strong>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
 else:
 
-    st.warning(
-        f"🟠 Existen diferencias. "
-        f"Diferencia: ${diferencia:,.2f}"
+    st.markdown(
+        f"""
+        <div class="estado-alerta">
+            <strong>🟠 Existen diferencias</strong><br>
+            Revisá las operaciones pendientes.
+            Diferencia:
+            <strong>${diferencia:,.2f}</strong>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
 
@@ -2080,9 +2303,19 @@ with tab5:
 
 st.divider()
 
-
-st.header(
+st.markdown(
+    "<div class='seccion-titulo'>"
     "📥 Descargar resultados"
+    "</div>",
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    "<div class='seccion-descripcion'>"
+    "Descargá el resultado completo de la conciliación "
+    "en formato Excel."
+    "</div>",
+    unsafe_allow_html=True,
 )
 
 
@@ -2114,7 +2347,6 @@ st.download_button(
 # ============================================================
 
 st.divider()
-
 
 if st.button(
     "📚 Ver Historial",
