@@ -75,50 +75,142 @@ st.markdown(
     <style>
 
     /* ======================================================
-       CONTENEDOR GENERAL
+       CONTENEDOR PRINCIPAL
        ====================================================== */
 
     .block-container {
-        max-width: 1400px;
-        padding-top: 3.2rem;
-        padding-bottom: 3rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
+        max-width: 1400px !important;
+
+        /*
+        IMPORTANTE:
+        Dejamos espacio arriba para que el título
+        no quede tapado por ningún elemento.
+        */
+        padding-top: 4rem !important;
+        padding-bottom: 3rem !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
     }
 
 
     /* ======================================================
-       TITULOS
+       TITULO PRINCIPAL
        ====================================================== */
 
     .titulo-principal {
-        font-size: 1.85rem;
-        font-weight: 800;
-        line-height: 1.2;
-        letter-spacing: -0.015em;
-        margin: 0 0 0.45rem 0;
+        display: block !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+
+        font-size: 2rem !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+
+        letter-spacing: -0.02em !important;
+
+        margin-top: 0.8rem !important;
+        margin-bottom: 0.5rem !important;
+
+        padding: 0 !important;
+
+        color: inherit !important;
+
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+
+        position: relative !important;
+        z-index: 10 !important;
     }
+
+
+    /* ======================================================
+       SUBTITULO
+       ====================================================== */
 
     .subtitulo-principal {
-        color: #64748b;
-        font-size: 1rem;
-        line-height: 1.55;
-        margin-bottom: 1.5rem;
+        display: block !important;
+
+        width: 100% !important;
+
+        color: #64748b !important;
+
+        font-size: 0.95rem !important;
+        line-height: 1.55 !important;
+
+        margin-top: 0 !important;
+        margin-bottom: 1.5rem !important;
+
+        padding: 0 !important;
+
+        position: relative !important;
+        z-index: 10 !important;
     }
+
+
+    /* ======================================================
+       TITULOS DE SECCION
+       ====================================================== */
 
     .seccion-titulo {
-        font-size: 1.35rem;
-        font-weight: 750;
-        margin-top: 0.5rem;
-        margin-bottom: 0.15rem;
-        line-height: 1.3;
+        display: block !important;
+
+        font-size: 1.3rem !important;
+        font-weight: 750 !important;
+
+        line-height: 1.35 !important;
+
+        margin-top: 0.6rem !important;
+        margin-bottom: 0.2rem !important;
+
+        color: inherit !important;
+
+        position: relative !important;
+        z-index: 5 !important;
     }
 
+
     .seccion-descripcion {
-        color: #64748b;
-        font-size: 0.88rem;
-        line-height: 1.45;
-        margin-bottom: 0.9rem;
+        display: block !important;
+
+        color: #64748b !important;
+
+        font-size: 0.88rem !important;
+        line-height: 1.45 !important;
+
+        margin-top: 0 !important;
+        margin-bottom: 0.9rem !important;
+
+        position: relative !important;
+        z-index: 5 !important;
+    }
+
+
+    /* ======================================================
+       ELIMINAR FONDOS BLANCOS QUE TAPAN CONTENIDO
+       ====================================================== */
+
+    .stApp {
+        background: transparent !important;
+    }
+
+    .main {
+        background: transparent !important;
+    }
+
+    [data-testid="stAppViewContainer"] {
+        background: transparent !important;
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent !important;
+    }
+
+    [data-testid="stToolbar"] {
+        background: transparent !important;
     }
 
 
@@ -127,9 +219,13 @@ st.markdown(
        ====================================================== */
 
     .tarjeta {
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
-        padding: 1rem;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        border-radius: 14px;
+
+        padding: 0.9rem;
+
+        background: transparent !important;
+
         margin-bottom: 1rem;
     }
 
@@ -139,21 +235,29 @@ st.markdown(
        ====================================================== */
 
     [data-testid="stMetric"] {
-        border: 1px solid #e5e7eb;
-        border-radius: 14px;
-        padding: 0.85rem 0.9rem;
-        min-height: 95px;
-        box-shadow: none;
+        border: 1px solid rgba(148, 163, 184, 0.35) !important;
+
+        border-radius: 14px !important;
+
+        padding: 0.75rem 0.85rem !important;
+
+        background: transparent !important;
+
+        min-height: 88px !important;
+
+        box-shadow: none !important;
     }
+
 
     [data-testid="stMetricLabel"] {
-        font-size: 0.82rem;
-        font-weight: 600;
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
     }
 
+
     [data-testid="stMetricValue"] {
-        font-size: 1.45rem;
-        font-weight: 750;
+        font-size: 1.4rem !important;
+        font-weight: 750 !important;
     }
 
 
@@ -162,13 +266,18 @@ st.markdown(
        ====================================================== */
 
     [data-testid="stFileUploader"] {
-        width: 100%;
+        width: 100% !important;
     }
 
+
     [data-testid="stFileUploaderDropzone"] {
-        border-radius: 14px;
-        padding: 1rem;
-        border: 1px dashed #cbd5e1;
+        border-radius: 14px !important;
+
+        padding: 0.9rem !important;
+
+        border: 1px dashed #94a3b8 !important;
+
+        background: transparent !important;
     }
 
 
@@ -178,9 +287,12 @@ st.markdown(
 
     .stButton > button,
     .stDownloadButton > button {
-        min-height: 2.8rem;
-        border-radius: 10px;
-        font-weight: 650;
+
+        min-height: 2.8rem !important;
+
+        border-radius: 10px !important;
+
+        font-weight: 650 !important;
     }
 
 
@@ -189,7 +301,7 @@ st.markdown(
        ====================================================== */
 
     [data-testid="stDataFrame"] {
-        width: 100%;
+        width: 100% !important;
     }
 
 
@@ -198,11 +310,12 @@ st.markdown(
        ====================================================== */
 
     [data-baseweb="tab-list"] {
-        gap: 0.25rem;
+        gap: 0.25rem !important;
     }
 
+
     button[data-baseweb="tab"] {
-        font-weight: 650;
+        font-weight: 650 !important;
     }
 
 
@@ -211,21 +324,38 @@ st.markdown(
        ====================================================== */
 
     .estado-ok {
-        border: 1px solid #bbf7d0;
+
+        border: 1px solid #86efac;
+
         border-radius: 14px;
+
         padding: 1rem 1.1rem;
+
         margin: 1rem 0;
+
         color: #166534;
+
         line-height: 1.5;
+
+        background: rgba(240, 253, 244, 0.65);
     }
 
+
     .estado-alerta {
-        border: 1px solid #fde68a;
+
+        border: 1px solid #fcd34d;
+
         border-radius: 14px;
+
         padding: 1rem 1.1rem;
+
         margin: 1rem 0;
+
         color: #92400e;
+
         line-height: 1.5;
+
+        background: rgba(255, 251, 235, 0.65);
     }
 
 
@@ -234,14 +364,24 @@ st.markdown(
        ====================================================== */
 
     .archivo-ok {
-        border: 1px solid #e2e8f0;
+
+        border: 1px solid rgba(148, 163, 184, 0.35);
+
         border-radius: 10px;
+
         padding: 0.65rem 0.8rem;
+
         margin-top: -0.4rem;
+
         margin-bottom: 0.8rem;
-        color: #334155;
+
+        color: inherit;
+
         font-size: 0.88rem;
+
         overflow-wrap: anywhere;
+
+        background: transparent !important;
     }
 
 
@@ -252,43 +392,96 @@ st.markdown(
     @media (max-width: 768px) {
 
         .block-container {
-            padding-top: 3.4rem;
-            padding-left: 0.7rem;
-            padding-right: 0.7rem;
-            padding-bottom: 2rem;
+
+            padding-top: 4.8rem !important;
+
+            padding-left: 0.7rem !important;
+
+            padding-right: 0.7rem !important;
+
+            padding-bottom: 2rem !important;
         }
 
 
         /* --------------------------------------------------
-           TITULO PRINCIPAL
+           TITULO
            -------------------------------------------------- */
 
         .titulo-principal {
-            font-size: 1.35rem;
-            line-height: 1.25;
-            letter-spacing: 0;
-            margin-top: 0;
-            margin-bottom: 0.45rem;
 
-            width: 100%;
-            max-width: 100%;
-            white-space: normal;
-            overflow: visible;
-            word-break: normal;
-            overflow-wrap: normal;
+            font-size: 1.35rem !important;
+
+            line-height: 1.3 !important;
+
+            letter-spacing: -0.01em !important;
+
+            margin-top: 0.8rem !important;
+
+            margin-bottom: 0.45rem !important;
+
+            padding: 0 !important;
+
+            width: 100% !important;
+
+            max-width: 100% !important;
+
+            white-space: normal !important;
+
+            overflow: visible !important;
+
+            text-overflow: clip !important;
+
+            word-break: normal !important;
+
+            overflow-wrap: break-word !important;
+
+            position: relative !important;
+
+            z-index: 100 !important;
         }
+
+
+        /* --------------------------------------------------
+           SUBTITULO
+           -------------------------------------------------- */
 
         .subtitulo-principal {
-            font-size: 0.88rem;
-            margin-bottom: 1rem;
+
+            font-size: 0.82rem !important;
+
+            line-height: 1.5 !important;
+
+            margin-bottom: 1rem !important;
+
+            position: relative !important;
+
+            z-index: 100 !important;
         }
+
+
+        /* --------------------------------------------------
+           SECCIONES
+           -------------------------------------------------- */
 
         .seccion-titulo {
-            font-size: 1.15rem;
+
+            font-size: 1.08rem !important;
+
+            line-height: 1.35 !important;
+
+            margin-top: 0.55rem !important;
+
+            margin-bottom: 0.2rem !important;
         }
 
+
         .seccion-descripcion {
-            font-size: 0.82rem;
+
+            font-size: 0.8rem !important;
+
+            line-height: 1.45 !important;
+
+            margin-bottom: 0.8rem !important;
         }
 
 
@@ -297,7 +490,9 @@ st.markdown(
            -------------------------------------------------- */
 
         [data-testid="stHorizontalBlock"] {
+
             flex-wrap: wrap !important;
+
             gap: 0.55rem !important;
         }
 
@@ -307,20 +502,30 @@ st.markdown(
            -------------------------------------------------- */
 
         [data-testid="stMetric"] {
-            min-height: 78px;
-            padding: 0.65rem 0.7rem;
-            margin-bottom: 0.35rem;
-            box-shadow: none;
+
+            min-height: 74px !important;
+
+            padding: 0.55rem 0.65rem !important;
+
+            margin-bottom: 0.35rem !important;
+
+            background: transparent !important;
         }
+
 
         [data-testid="stMetricLabel"] {
-            font-size: 0.7rem;
-            line-height: 1.2;
+
+            font-size: 0.68rem !important;
+
+            line-height: 1.2 !important;
         }
 
+
         [data-testid="stMetricValue"] {
-            font-size: 1.05rem;
-            line-height: 1.2;
+
+            font-size: 0.98rem !important;
+
+            line-height: 1.2 !important;
         }
 
 
@@ -329,7 +534,10 @@ st.markdown(
            -------------------------------------------------- */
 
         [data-testid="stFileUploaderDropzone"] {
-            padding: 0.7rem;
+
+            padding: 0.65rem !important;
+
+            background: transparent !important;
         }
 
 
@@ -339,8 +547,10 @@ st.markdown(
 
         .stButton > button,
         .stDownloadButton > button {
-            width: 100%;
-            min-height: 2.9rem;
+
+            width: 100% !important;
+
+            min-height: 2.8rem !important;
         }
 
 
@@ -349,22 +559,34 @@ st.markdown(
            -------------------------------------------------- */
 
         [data-baseweb="tab-list"] {
+
             overflow-x: auto !important;
+
             overflow-y: hidden !important;
+
             white-space: nowrap !important;
-            scrollbar-width: none;
+
+            scrollbar-width: none !important;
+
             display: flex !important;
         }
 
+
         [data-baseweb="tab-list"]::-webkit-scrollbar {
-            display: none;
+
+            display: none !important;
         }
 
+
         button[data-baseweb="tab"] {
+
             min-width: max-content !important;
-            padding-left: 0.7rem !important;
-            padding-right: 0.7rem !important;
-            font-size: 0.8rem !important;
+
+            padding-left: 0.65rem !important;
+
+            padding-right: 0.65rem !important;
+
+            font-size: 0.78rem !important;
         }
 
 
@@ -373,7 +595,8 @@ st.markdown(
            -------------------------------------------------- */
 
         [data-testid="stDataFrame"] {
-            font-size: 0.74rem;
+
+            font-size: 0.73rem !important;
         }
 
 
@@ -382,7 +605,8 @@ st.markdown(
            -------------------------------------------------- */
 
         .stCaption {
-            font-size: 0.76rem;
+
+            font-size: 0.74rem !important;
         }
     }
 
@@ -394,68 +618,94 @@ st.markdown(
     @media (max-width: 480px) {
 
         .block-container {
-            padding-top: 3.8rem;
-            padding-left: 0.5rem;
-            padding-right: 0.5rem;
-            padding-bottom: 2rem;
+
+            padding-top: 5.2rem !important;
+
+            padding-left: 0.5rem !important;
+
+            padding-right: 0.5rem !important;
+
+            padding-bottom: 2rem !important;
         }
 
-
-        /* --------------------------------------------------
-           TITULO PRINCIPAL
-           -------------------------------------------------- */
 
         .titulo-principal {
-            font-size: 1.15rem;
-            line-height: 1.25;
-            letter-spacing: 0;
-            margin-top: 0;
-            margin-bottom: 0.45rem;
 
-            width: 100%;
-            max-width: 100%;
-            white-space: normal;
-            overflow: visible;
-            word-break: normal;
-            overflow-wrap: normal;
+            font-size: 1.18rem !important;
+
+            line-height: 1.3 !important;
+
+            margin-top: 0.9rem !important;
+
+            margin-bottom: 0.45rem !important;
+
+            width: 100% !important;
+
+            max-width: 100% !important;
+
+            white-space: normal !important;
+
+            overflow: visible !important;
+
+            word-break: normal !important;
+
+            overflow-wrap: break-word !important;
+
+            z-index: 100 !important;
         }
+
 
         .subtitulo-principal {
-            font-size: 0.82rem;
+
+            font-size: 0.78rem !important;
+
+            line-height: 1.45 !important;
+
+            margin-bottom: 0.9rem !important;
         }
+
 
         .seccion-titulo {
-            font-size: 1.05rem;
+
+            font-size: 1rem !important;
         }
 
 
-        /* --------------------------------------------------
-           KPI
-           -------------------------------------------------- */
+        .seccion-descripcion {
+
+            font-size: 0.76rem !important;
+        }
+
 
         [data-testid="stMetric"] {
-            padding: 0.55rem;
-            min-height: 72px;
-            box-shadow: none;
+
+            padding: 0.5rem !important;
+
+            min-height: 68px !important;
+
+            background: transparent !important;
         }
+
 
         [data-testid="stMetricLabel"] {
-            font-size: 0.64rem;
+
+            font-size: 0.62rem !important;
         }
+
 
         [data-testid="stMetricValue"] {
-            font-size: 0.92rem;
+
+            font-size: 0.88rem !important;
         }
 
 
-        /* --------------------------------------------------
-           TABS
-           -------------------------------------------------- */
-
         button[data-baseweb="tab"] {
-            font-size: 0.74rem !important;
-            padding-left: 0.55rem !important;
-            padding-right: 0.55rem !important;
+
+            font-size: 0.72rem !important;
+
+            padding-left: 0.5rem !important;
+
+            padding-right: 0.5rem !important;
         }
     }
 
@@ -2398,4 +2648,3 @@ if st.button(
     st.switch_page(
         "pages/Historial.py"
     )
-
