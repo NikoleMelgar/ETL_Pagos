@@ -1,6 +1,5 @@
 import pandas as pd
 import re
-from src.load import cargar_postgresql
 from io import BytesIO
 #from src.load import cargar_postgresql
 
@@ -667,60 +666,6 @@ def ejecutar_etl(
         "diferencia":
             float(diferencia)
     }
-
-    # ========================================================
-    # 7. PREPARAR PARA POSTGRESQL
-    # ========================================================
-
-    resultado_postgres = resultado_final.copy()
-
-    resultado_postgres["Total"] = pd.to_numeric(
-        resultado_postgres["Total"],
-        errors="coerce"
-    )
-
-    resultado_postgres[
-        "Nro. Transacción"
-    ] = pd.to_numeric(
-        resultado_postgres[
-            "Nro. Transacción"
-        ],
-        errors="coerce"
-    )
-
-    # ========================================================
-    # 8. GUARDAR CONTROL PAGOS
-    # ========================================================
-
-    cargar_postgresql(
-        resultado_postgres,
-        "control_pagos"
-    )
-
-    # ========================================================
-    # 9. GUARDAR PAGOS BANCO
-    # ========================================================
-
-    pagos_postgres = pagos_banco.copy()
-
-    pagos_postgres["Importe"] = pd.to_numeric(
-        pagos_postgres["Importe"],
-        errors="coerce"
-    )
-
-    pagos_postgres[
-        "Nro. Transacción"
-    ] = pd.to_numeric(
-        pagos_postgres[
-            "Nro. Transacción"
-        ],
-        errors="coerce"
-    )
-
-    cargar_postgresql(
-        pagos_postgres,
-        "pagos_banco"
-    )
 
     # ========================================================
     # 10. DEVOLVER RESULTADOS A STREAMLIT
