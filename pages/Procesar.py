@@ -1,3 +1,4 @@
+
 # ============================================================
 # pages/Procesar.py
 # ============================================================
@@ -79,7 +80,7 @@ st.markdown(
 
     .block-container {
         max-width: 1400px;
-        padding-top: 1.2rem;
+        padding-top: 3.2rem;
         padding-bottom: 3rem;
         padding-left: 1rem;
         padding-right: 1rem;
@@ -91,11 +92,11 @@ st.markdown(
        ====================================================== */
 
     .titulo-principal {
-        font-size: 2.35rem;
+        font-size: 1.85rem;
         font-weight: 800;
-        line-height: 1.15;
-        letter-spacing: -0.02em;
-        margin: 0 0 0.35rem 0;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        margin: 0 0 0.45rem 0;
     }
 
     .subtitulo-principal {
@@ -129,7 +130,6 @@ st.markdown(
         border: 1px solid #e5e7eb;
         border-radius: 16px;
         padding: 1rem;
-        background: #ffffff;
         margin-bottom: 1rem;
     }
 
@@ -142,9 +142,8 @@ st.markdown(
         border: 1px solid #e5e7eb;
         border-radius: 14px;
         padding: 0.85rem 0.9rem;
-        background: #ffffff;
         min-height: 95px;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        box-shadow: none;
     }
 
     [data-testid="stMetricLabel"] {
@@ -212,7 +211,6 @@ st.markdown(
        ====================================================== */
 
     .estado-ok {
-        background: #f0fdf4;
         border: 1px solid #bbf7d0;
         border-radius: 14px;
         padding: 1rem 1.1rem;
@@ -222,7 +220,6 @@ st.markdown(
     }
 
     .estado-alerta {
-        background: #fffbeb;
         border: 1px solid #fde68a;
         border-radius: 14px;
         padding: 1rem 1.1rem;
@@ -237,7 +234,6 @@ st.markdown(
        ====================================================== */
 
     .archivo-ok {
-        background: #f8fafc;
         border: 1px solid #e2e8f0;
         border-radius: 10px;
         padding: 0.65rem 0.8rem;
@@ -256,17 +252,22 @@ st.markdown(
     @media (max-width: 768px) {
 
         .block-container {
-            padding-top: 1.6rem;
+            padding-top: 3.4rem;
             padding-left: 0.7rem;
             padding-right: 0.7rem;
             padding-bottom: 2rem;
         }
 
+
+        /* --------------------------------------------------
+           TITULO PRINCIPAL
+           -------------------------------------------------- */
+
         .titulo-principal {
-            font-size: 1.65rem;
+            font-size: 1.35rem;
             line-height: 1.25;
-            letter-spacing: -0.01em;
-            margin-top: 0.35rem;
+            letter-spacing: 0;
+            margin-top: 0;
             margin-bottom: 0.45rem;
 
             width: 100%;
@@ -309,6 +310,7 @@ st.markdown(
             min-height: 78px;
             padding: 0.65rem 0.7rem;
             margin-bottom: 0.35rem;
+            box-shadow: none;
         }
 
         [data-testid="stMetricLabel"] {
@@ -392,16 +394,22 @@ st.markdown(
     @media (max-width: 480px) {
 
         .block-container {
-            padding-top: 1.5rem;
+            padding-top: 3.8rem;
             padding-left: 0.5rem;
             padding-right: 0.5rem;
+            padding-bottom: 2rem;
         }
 
+
+        /* --------------------------------------------------
+           TITULO PRINCIPAL
+           -------------------------------------------------- */
+
         .titulo-principal {
-            font-size: 1.4rem;
+            font-size: 1.15rem;
             line-height: 1.25;
-            letter-spacing: -0.005em;
-            margin-top: 0.35rem;
+            letter-spacing: 0;
+            margin-top: 0;
             margin-bottom: 0.45rem;
 
             width: 100%;
@@ -420,9 +428,15 @@ st.markdown(
             font-size: 1.05rem;
         }
 
+
+        /* --------------------------------------------------
+           KPI
+           -------------------------------------------------- */
+
         [data-testid="stMetric"] {
             padding: 0.55rem;
             min-height: 72px;
+            box-shadow: none;
         }
 
         [data-testid="stMetricLabel"] {
@@ -432,6 +446,11 @@ st.markdown(
         [data-testid="stMetricValue"] {
             font-size: 0.92rem;
         }
+
+
+        /* --------------------------------------------------
+           TABS
+           -------------------------------------------------- */
 
         button[data-baseweb="tab"] {
             font-size: 0.74rem !important;
@@ -2379,3 +2398,4 @@ if st.button(
     st.switch_page(
         "pages/Historial.py"
     )
+

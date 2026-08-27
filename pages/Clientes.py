@@ -56,11 +56,20 @@ st.markdown(
     """
     <style>
 
+    /* =====================================================
+       CONTENEDOR PRINCIPAL
+       ===================================================== */
+
     .block-container {
         padding-top: 1.5rem;
         padding-bottom: 3rem;
         max-width: 1400px;
     }
+
+
+    /* =====================================================
+       CABECERA
+       ===================================================== */
 
     .clientes-kicker {
         color: #64748b;
@@ -74,8 +83,14 @@ st.markdown(
         color: #0f172a;
         font-size: 2.2rem;
         font-weight: 800;
-        line-height: 1.15;
+        line-height: 1.2;
         margin-bottom: 0.35rem;
+
+        /* Evita que el título se corte horizontalmente */
+        white-space: normal;
+        overflow: visible;
+        word-break: normal;
+        overflow-wrap: break-word;
     }
 
     .clientes-description {
@@ -84,6 +99,11 @@ st.markdown(
         line-height: 1.5;
         margin-bottom: 1.4rem;
     }
+
+
+    /* =====================================================
+       TARJETAS
+       ===================================================== */
 
     .cliente-card-header {
         padding: 0.15rem 0 0.7rem 0;
@@ -101,6 +121,11 @@ st.markdown(
         font-size: 0.88rem;
         margin-top: 0.2rem;
     }
+
+
+    /* =====================================================
+       DATOS
+       ===================================================== */
 
     .dato-label {
         color: #64748b;
@@ -123,33 +148,232 @@ st.markdown(
         margin-bottom: 0.3rem;
     }
 
+
+    /* =====================================================
+       MÉTRICAS
+       ===================================================== */
+
+    div[data-testid="stMetric"] {
+        min-width: 0 !important;
+    }
+
+    div[data-testid="stMetricLabel"] {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }
+
+    div[data-testid="stMetricLabel"] p {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        line-height: 1.25 !important;
+    }
+
+    div[data-testid="stMetricValue"] {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        word-break: break-word !important;
+    }
+
+
+    /* =====================================================
+       CELULAR
+       ===================================================== */
+
     @media (max-width: 768px) {
+
+        /* -----------------------------------------------
+           CONTENEDOR
+           ----------------------------------------------- */
 
         .block-container {
             padding-left: 0.75rem;
             padding-right: 0.75rem;
-            padding-top: 0.8rem;
+            padding-top: 1.35rem;
             padding-bottom: 2rem;
+            max-width: 100%;
+        }
+
+
+        /* -----------------------------------------------
+           TÍTULO
+           ----------------------------------------------- */
+
+        .clientes-kicker {
+            font-size: 0.72rem;
+            margin-bottom: 0.35rem;
         }
 
         .clientes-title {
-            font-size: 1.7rem;
+            font-size: 1.55rem;
+            line-height: 1.3;
+
+            /*
+             * Importante:
+             * deja espacio suficiente arriba para que Streamlit
+             * no tape/corte visualmente el título.
+             */
+            margin-top: 0.2rem;
+            margin-bottom: 0.5rem;
+
+            white-space: normal !important;
+            overflow: visible !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
         }
 
         .clientes-description {
             font-size: 0.9rem;
+            line-height: 1.45;
+            margin-bottom: 1.1rem;
         }
 
+
+        /* -----------------------------------------------
+           MÉTRICAS SUPERIORES
+           ----------------------------------------------- */
+
         div[data-testid="stMetric"] {
-            padding: 0.5rem 0;
+            padding: 0.45rem 0.1rem !important;
+            min-width: 0 !important;
+            overflow: visible !important;
+        }
+
+        div[data-testid="stMetricLabel"] {
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            min-height: auto !important;
+        }
+
+        div[data-testid="stMetricLabel"] p {
+            font-size: 0.72rem !important;
+            line-height: 1.2 !important;
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
         }
 
         div[data-testid="stMetricValue"] {
-            font-size: 1.15rem;
+            font-size: 1rem !important;
+            line-height: 1.2 !important;
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            word-break: break-word !important;
+        }
+
+
+        /* -----------------------------------------------
+           TÍTULOS STREAMLIT
+           ----------------------------------------------- */
+
+        h1,
+        h2,
+        h3 {
+            overflow: visible !important;
+            white-space: normal !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
+        }
+
+
+        /* -----------------------------------------------
+           COLUMNAS
+           ----------------------------------------------- */
+
+        div[data-testid="stHorizontalBlock"] {
+            min-width: 0 !important;
+        }
+
+        div[data-testid="column"] {
+            min-width: 0 !important;
+        }
+
+
+        /* -----------------------------------------------
+           TARJETAS DE CLIENTES
+           ----------------------------------------------- */
+
+        div[data-testid="stVerticalBlockBorderWrapper"] {
+            width: 100% !important;
+            min-width: 0 !important;
+            overflow: visible !important;
+        }
+
+
+        /* -----------------------------------------------
+           NOMBRE DEL CLIENTE
+           ----------------------------------------------- */
+
+        .cliente-card-title {
+            font-size: 1rem;
+            line-height: 1.35;
+            white-space: normal !important;
+            overflow-wrap: anywhere !important;
+            word-break: normal !important;
+        }
+
+
+        /* -----------------------------------------------
+           BOTONES
+           ----------------------------------------------- */
+
+        div[data-testid="stButton"] {
+            width: 100%;
         }
 
         div[data-testid="stButton"] button {
             min-height: 42px;
+            width: 100%;
+            white-space: normal !important;
+            line-height: 1.2 !important;
+            padding-left: 0.35rem !important;
+            padding-right: 0.35rem !important;
+        }
+
+
+        /* -----------------------------------------------
+           INPUTS
+           ----------------------------------------------- */
+
+        input,
+        textarea {
+            font-size: 16px !important;
+        }
+
+
+        /* -----------------------------------------------
+           DATAFRAME
+           ----------------------------------------------- */
+
+        div[data-testid="stDataFrame"] {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+
+        /* -----------------------------------------------
+           CAPTIONS
+           ----------------------------------------------- */
+
+        .stCaption,
+        [data-testid="stCaptionContainer"] {
+            white-space: normal !important;
+            overflow-wrap: anywhere !important;
+        }
+
+
+        /* -----------------------------------------------
+           ALERTAS
+           ----------------------------------------------- */
+
+        div[data-testid="stAlert"] {
+            width: 100% !important;
+            min-width: 0 !important;
+            overflow-wrap: anywhere !important;
         }
 
     }
@@ -2410,4 +2634,3 @@ st.divider()
 st.caption(
     "Gestión de clientes · Sistema de conciliación"
 )
-
