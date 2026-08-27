@@ -1,0 +1,8 @@
+#Esto evita que .env termine publicado.
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+salidas/
