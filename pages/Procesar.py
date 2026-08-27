@@ -1,4 +1,3 @@
-
 # ============================================================
 # pages/Procesar.py
 # ============================================================
@@ -98,25 +97,26 @@ st.markdown(
         letter-spacing: -0.02em;
         margin: 0 0 0.35rem 0;
 
-        /* Evita que el emoji o el texto queden recortados */
-        display: block;
+        color: #0f172a !important;
+
         width: 100%;
-        overflow: visible;
-        white-space: normal;
-        word-break: normal;
-        overflow-wrap: normal;
+        max-width: 100%;
+        overflow: visible !important;
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
     }
 
     .subtitulo-principal {
-        color: #64748b;
+        color: #64748b !important;
         font-size: 1rem;
         line-height: 1.55;
         margin-bottom: 1.5rem;
 
-        display: block;
         width: 100%;
-        overflow: visible;
-        white-space: normal;
+        max-width: 100%;
+        overflow: visible !important;
+        white-space: normal !important;
     }
 
     .seccion-titulo {
@@ -126,21 +126,39 @@ st.markdown(
         margin-bottom: 0.15rem;
         line-height: 1.3;
 
-        display: block;
+        color: #0f172a !important;
+
         width: 100%;
-        overflow: visible;
-        white-space: normal;
+        max-width: 100%;
+        overflow: visible !important;
+        white-space: normal !important;
+        word-break: normal !important;
     }
 
     .seccion-descripcion {
-        color: #64748b;
+        color: #64748b !important;
         font-size: 0.88rem;
         line-height: 1.45;
         margin-bottom: 0.9rem;
 
-        display: block;
         width: 100%;
-        overflow: visible;
+        max-width: 100%;
+        overflow: visible !important;
+        white-space: normal !important;
+    }
+
+
+    /* ======================================================
+       SUBTITULOS NATIVOS DE STREAMLIT
+       ====================================================== */
+
+    h1,
+    h2,
+    h3 {
+        color: #0f172a !important;
+        overflow: visible !important;
+        white-space: normal !important;
+        word-break: normal !important;
     }
 
 
@@ -169,54 +187,28 @@ st.markdown(
         min-height: 95px;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 
-        /* Importante para celular */
         overflow: visible !important;
     }
 
     [data-testid="stMetricLabel"] {
         font-size: 0.82rem;
         font-weight: 600;
-        line-height: 1.25;
 
-        /* Evita que desaparezca el texto */
+        color: #475569 !important;
+
         overflow: visible !important;
         white-space: normal !important;
+        word-break: normal !important;
     }
 
     [data-testid="stMetricValue"] {
         font-size: 1.45rem;
         font-weight: 750;
-        line-height: 1.25;
+
+        color: #0f172a !important;
 
         overflow: visible !important;
         white-space: normal !important;
-    }
-
-
-    /* ======================================================
-       CAPTIONS / INFORMACIÓN DE ACTUALIZACIÓN
-       ====================================================== */
-
-    [data-testid="stCaptionContainer"] {
-        display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-        overflow: visible !important;
-        height: auto !important;
-        max-height: none !important;
-        white-space: normal !important;
-        line-height: 1.45 !important;
-        color: #64748b !important;
-    }
-
-    [data-testid="stCaptionContainer"] p {
-        display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-        overflow: visible !important;
-        white-space: normal !important;
-        color: #64748b !important;
-        line-height: 1.45 !important;
     }
 
 
@@ -279,8 +271,11 @@ st.markdown(
         border-radius: 14px;
         padding: 1rem 1.1rem;
         margin: 1rem 0;
-        color: #166534;
+        color: #166534 !important;
         line-height: 1.5;
+
+        overflow: visible !important;
+        white-space: normal !important;
     }
 
     .estado-alerta {
@@ -289,8 +284,11 @@ st.markdown(
         border-radius: 14px;
         padding: 1rem 1.1rem;
         margin: 1rem 0;
-        color: #92400e;
+        color: #92400e !important;
         line-height: 1.5;
+
+        overflow: visible !important;
+        white-space: normal !important;
     }
 
 
@@ -305,9 +303,22 @@ st.markdown(
         padding: 0.65rem 0.8rem;
         margin-top: -0.4rem;
         margin-bottom: 0.8rem;
-        color: #334155;
+        color: #334155 !important;
         font-size: 0.88rem;
         overflow-wrap: anywhere;
+    }
+
+
+    /* ======================================================
+       CAPTIONS
+       ====================================================== */
+
+    [data-testid="stCaptionContainer"] {
+        color: #64748b !important;
+    }
+
+    .stCaption {
+        color: #64748b !important;
     }
 
 
@@ -318,10 +329,15 @@ st.markdown(
     @media (max-width: 768px) {
 
         .block-container {
-            padding-top: 1rem;
+            padding-top: 0.8rem;
             padding-left: 0.7rem;
             padding-right: 0.7rem;
             padding-bottom: 2rem;
+
+            width: 100% !important;
+            max-width: 100% !important;
+
+            overflow: visible !important;
         }
 
 
@@ -330,52 +346,59 @@ st.markdown(
            -------------------------------------------------- */
 
         .titulo-principal {
-            font-size: 1.65rem;
+            font-size: 1.55rem;
             line-height: 1.25;
 
-            /* Más espacio para que no quede tapado */
-            margin-top: 0.35rem;
-            margin-bottom: 0.5rem;
-
             display: block !important;
-            visibility: visible !important;
-            opacity: 1 !important;
+
+            width: 100% !important;
+            max-width: 100% !important;
+
+            color: #0f172a !important;
 
             overflow: visible !important;
-            height: auto !important;
-            max-height: none !important;
-
             white-space: normal !important;
             word-break: normal !important;
-            overflow-wrap: normal !important;
+            overflow-wrap: break-word !important;
+
+            margin-right: 0 !important;
+            padding-right: 0 !important;
         }
 
 
         .subtitulo-principal {
             font-size: 0.88rem;
             line-height: 1.5;
-            margin-bottom: 1.2rem;
 
-            display: block !important;
-            visibility: visible !important;
-            opacity: 1 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+
+            color: #64748b !important;
 
             overflow: visible !important;
-            height: auto !important;
-            max-height: none !important;
-
             white-space: normal !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
         }
 
+
+        /* --------------------------------------------------
+           TITULOS DE SECCION
+           -------------------------------------------------- */
 
         .seccion-titulo {
             font-size: 1.15rem;
             line-height: 1.35;
 
-            display: block !important;
-            visibility: visible !important;
+            width: 100% !important;
+            max-width: 100% !important;
+
+            color: #0f172a !important;
+
             overflow: visible !important;
-            height: auto !important;
+            white-space: normal !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
         }
 
 
@@ -383,10 +406,31 @@ st.markdown(
             font-size: 0.82rem;
             line-height: 1.45;
 
-            display: block !important;
-            visibility: visible !important;
+            color: #64748b !important;
+
+            width: 100% !important;
+            max-width: 100% !important;
+
             overflow: visible !important;
-            height: auto !important;
+            white-space: normal !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
+        }
+
+
+        /* --------------------------------------------------
+           SUBHEADERS STREAMLIT
+           -------------------------------------------------- */
+
+        h1,
+        h2,
+        h3 {
+            color: #0f172a !important;
+
+            overflow: visible !important;
+            white-space: normal !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
         }
 
 
@@ -397,6 +441,10 @@ st.markdown(
         [data-testid="stHorizontalBlock"] {
             flex-wrap: wrap !important;
             gap: 0.55rem !important;
+
+            width: 100% !important;
+
+            overflow: visible !important;
         }
 
 
@@ -405,65 +453,37 @@ st.markdown(
            -------------------------------------------------- */
 
         [data-testid="stMetric"] {
-            min-height: 82px;
-            height: auto !important;
-            padding: 0.7rem 0.75rem;
+            min-height: 78px;
+            padding: 0.65rem 0.7rem;
             margin-bottom: 0.35rem;
 
+            background: #ffffff !important;
+
             overflow: visible !important;
         }
+
 
         [data-testid="stMetricLabel"] {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             line-height: 1.25;
 
-            display: block !important;
+            color: #475569 !important;
+
             overflow: visible !important;
             white-space: normal !important;
+            word-break: normal !important;
         }
+
 
         [data-testid="stMetricValue"] {
             font-size: 1.05rem;
-            line-height: 1.25;
+            line-height: 1.2;
 
-            display: block !important;
-            overflow: visible !important;
-            white-space: normal !important;
-        }
-
-
-        /* --------------------------------------------------
-           CAPTIONS
-           -------------------------------------------------- */
-
-        [data-testid="stCaptionContainer"] {
-            display: block !important;
-            visibility: visible !important;
-            opacity: 1 !important;
-
-            height: auto !important;
-            max-height: none !important;
+            color: #0f172a !important;
 
             overflow: visible !important;
             white-space: normal !important;
-
-            margin-top: 0.25rem !important;
-            margin-bottom: 0.25rem !important;
-        }
-
-        [data-testid="stCaptionContainer"] p {
-            display: block !important;
-            visibility: visible !important;
-            opacity: 1 !important;
-
-            height: auto !important;
-            max-height: none !important;
-
-            overflow: visible !important;
-            white-space: normal !important;
-
-            font-size: 0.78rem !important;
-            line-height: 1.45 !important;
+            word-break: normal !important;
         }
 
 
@@ -517,6 +537,7 @@ st.markdown(
 
         [data-testid="stDataFrame"] {
             font-size: 0.74rem;
+            width: 100% !important;
         }
 
 
@@ -526,20 +547,10 @@ st.markdown(
 
         .stCaption {
             font-size: 0.76rem;
-        }
+            color: #64748b !important;
 
-
-        /* --------------------------------------------------
-           SUBHEADERS
-           -------------------------------------------------- */
-
-        h1,
-        h2,
-        h3,
-        h4 {
             overflow: visible !important;
             white-space: normal !important;
-            word-break: normal !important;
         }
     }
 
@@ -551,85 +562,89 @@ st.markdown(
     @media (max-width: 480px) {
 
         .block-container {
-            padding-top: 1rem;
             padding-left: 0.5rem;
             padding-right: 0.5rem;
+
+            width: 100% !important;
+            max-width: 100% !important;
+
+            overflow: visible !important;
         }
 
 
         .titulo-principal {
-            font-size: 1.48rem;
+            font-size: 1.38rem;
             line-height: 1.25;
 
-            margin-top: 0.35rem;
-            margin-bottom: 0.5rem;
+            color: #0f172a !important;
 
-            display: block !important;
             overflow: visible !important;
-            height: auto !important;
+            white-space: normal !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
         }
 
 
         .subtitulo-principal {
             font-size: 0.82rem;
-            line-height: 1.5;
-            margin-bottom: 1rem;
 
-            display: block !important;
+            color: #64748b !important;
+
             overflow: visible !important;
-            height: auto !important;
+            white-space: normal !important;
         }
 
 
         .seccion-titulo {
             font-size: 1.05rem;
             line-height: 1.35;
+
+            color: #0f172a !important;
+
+            overflow: visible !important;
+            white-space: normal !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
         }
 
 
         .seccion-descripcion {
-            font-size: 0.78rem;
-            line-height: 1.45;
+            color: #64748b !important;
+
+            overflow: visible !important;
+            white-space: normal !important;
         }
 
 
         [data-testid="stMetric"] {
-            padding: 0.6rem;
-            min-height: 76px;
-            height: auto !important;
+            padding: 0.55rem;
+            min-height: 72px;
+
+            background: #ffffff !important;
+
+            overflow: visible !important;
         }
 
 
         [data-testid="stMetricLabel"] {
-            font-size: 0.66rem;
-            line-height: 1.25;
+            font-size: 0.64rem;
+
+            color: #475569 !important;
 
             overflow: visible !important;
             white-space: normal !important;
+            word-break: normal !important;
         }
 
 
         [data-testid="stMetricValue"] {
-            font-size: 0.94rem;
-            line-height: 1.25;
+            font-size: 0.92rem;
+
+            color: #0f172a !important;
 
             overflow: visible !important;
             white-space: normal !important;
-        }
-
-
-        [data-testid="stCaptionContainer"],
-        [data-testid="stCaptionContainer"] p {
-            font-size: 0.74rem !important;
-            line-height: 1.45 !important;
-
-            display: block !important;
-            visibility: visible !important;
-            opacity: 1 !important;
-
-            overflow: visible !important;
-            height: auto !important;
-            max-height: none !important;
+            word-break: normal !important;
         }
 
 
@@ -638,6 +653,7 @@ st.markdown(
             padding-left: 0.55rem !important;
             padding-right: 0.55rem !important;
         }
+
     }
 
     </style>
@@ -2579,4 +2595,3 @@ if st.button(
     st.switch_page(
         "pages/Historial.py"
     )
-
