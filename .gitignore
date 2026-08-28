@@ -14,4 +14,4 @@ clientes.json
 .streamlit/secrets.toml
 __pycache__/
 *.pyc
-usuarios.py
+

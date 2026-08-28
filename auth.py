@@ -10,7 +10,7 @@ from usuarios import verificar_usuario
 
 
 # ============================================================
-# CONFIGURACIÓN DE AUTENTICACIÓN
+# CONFIGURACIÓN
 # ============================================================
 
 def inicializar_autenticacion():
@@ -28,10 +28,6 @@ def inicializar_autenticacion():
 
 def mostrar_login():
 
-    # --------------------------------------------------------
-    # ENCABEZADO DEL LOGIN
-    # --------------------------------------------------------
-
     st.title("🔐 Iniciar sesión")
 
     st.write(
@@ -40,7 +36,6 @@ def mostrar_login():
     )
 
     st.write("")
-
 
     # --------------------------------------------------------
     # FORMULARIO
@@ -65,7 +60,6 @@ def mostrar_login():
             type="primary",
         )
 
-
     # --------------------------------------------------------
     # VALIDACIÓN
     # --------------------------------------------------------
@@ -82,11 +76,6 @@ def mostrar_login():
 
             return False
 
-
-        # ----------------------------------------------------
-        # VERIFICAR USUARIO
-        # ----------------------------------------------------
-
         if verificar_usuario(
             usuario,
             password,
@@ -97,19 +86,17 @@ def mostrar_login():
 
             st.rerun()
 
-
         else:
 
             st.error(
                 "❌ Usuario o contraseña incorrectos."
             )
 
-
     return False
 
 
 # ============================================================
-# VERIFICAR SI EL USUARIO ESTÁ AUTENTICADO
+# VERIFICAR AUTENTICACIÓN
 # ============================================================
 
 def usuario_autenticado():
@@ -128,28 +115,19 @@ def cerrar_sesion():
     st.session_state.autenticado = False
     st.session_state.usuario = None
 
-    # Limpiar también posibles datos temporales
-    # de la aplicación si los hubiera.
-
     st.rerun()
 
 
 # ============================================================
-# PROTEGER LA PÁGINA
+# PROTEGER PÁGINA
 # ============================================================
 
 def proteger():
 
     inicializar_autenticacion()
 
-    # --------------------------------------------------------
-    # Si NO está autenticado
-    # --------------------------------------------------------
-
     if not st.session_state.autenticado:
 
         mostrar_login()
 
-        # Detener la ejecución del resto de la aplicación
         st.stop()
-
