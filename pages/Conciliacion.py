@@ -11,6 +11,7 @@ import pandas as pd
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
+from auth import proteger
 
 # ============================================================
 # CONFIGURACIÓN
@@ -22,6 +23,11 @@ st.set_page_config(
     layout="wide",
 )
 
+# ============================================================
+# SEGURIDAD
+# ============================================================
+
+proteger()
 
 # ============================================================
 # ESTILOS GENERALES

@@ -12,6 +12,7 @@ from datetime import datetime
 
 import streamlit as st
 
+from auth import proteger, cerrar_sesion
 
 # ============================================================
 # CONFIGURACIÓN
@@ -23,6 +24,18 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+
+
+
+# ============================================================
+# PROTEGER LA APLICACIÓN
+# ============================================================
+
+proteger()
+
+
+
 
 
 # ============================================================
@@ -920,3 +933,15 @@ if pg.url_path == "/":
                 "pages/Clientes.py"
             )
 
+
+# ============================================================
+# CERRAR SESIÓN
+# ============================================================
+
+st.divider()
+
+if st.button(
+    "🚪 Cerrar sesión",
+    use_container_width=True,
+):
+    cerrar_sesion()

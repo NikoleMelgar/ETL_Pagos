@@ -11,3 +11,6 @@ resultado.py
 entradas/
 historial.json
 clientes.json
+.streamlit/secrets.toml
+__pycache__/
+*.pyc

@@ -10,6 +10,10 @@ from pathlib import Path
 import streamlit as st
 import pandas as pd
 
+from auth import proteger
+
+
+
 
 # ============================================================
 # CONFIGURACIÓN
@@ -20,6 +24,12 @@ st.set_page_config(
     page_icon="📚",
     layout="wide",
 )
+
+# ============================================================
+# SEGURIDAD
+# ============================================================
+
+proteger()
 
 
 # ============================================================

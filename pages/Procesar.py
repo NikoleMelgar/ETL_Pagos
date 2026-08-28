@@ -23,6 +23,7 @@ from openpyxl.styles import (
 from openpyxl.utils import get_column_letter
 from openpyxl.formatting.rule import FormulaRule
 
+from auth import proteger
 
 # ============================================================
 # RUTA DEL PROYECTO
@@ -65,6 +66,13 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+
+
+# ============================================================
+# PROTEGER LA APLICACIÓN
+# ============================================================
+
+proteger()
 
 # ============================================================
 # ESTILOS

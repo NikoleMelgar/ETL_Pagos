@@ -13,6 +13,7 @@ from datetime import datetime
 import streamlit as st
 import pandas as pd
 
+from auth import proteger
 
 # ============================================================
 # RUTA DEL PROYECTO
@@ -48,6 +49,11 @@ st.set_page_config(
     layout="wide",
 )
 
+# ============================================================
+# SEGURIDAD
+# ============================================================
+
+proteger()
 
 # ============================================================
 # ESTILOS
