@@ -8,10 +8,10 @@ env/
 salidas/
 historial/
 resultado.py
+usuarios.py
 entradas/
 historial.json
 clientes.json
 .streamlit/secrets.toml
 __pycache__/
 *.pyc
-usuarios.py
