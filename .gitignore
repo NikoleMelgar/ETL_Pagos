@@ -8,7 +8,6 @@ env/
 salidas/
 historial/
 resultado.py
-Add-Content .gitignore "usuarios.py"
 entradas/
 historial.json
 clientes.json
