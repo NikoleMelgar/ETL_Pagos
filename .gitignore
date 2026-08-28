@@ -8,10 +8,11 @@ env/
 salidas/
 historial/
 resultado.py
-usuarios.py
+Add-Content .gitignore "usuarios.py"
 entradas/
 historial.json
 clientes.json
 .streamlit/secrets.toml
 __pycache__/
 *.pyc
+usuarios.py
