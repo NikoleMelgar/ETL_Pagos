@@ -1,17 +1,35 @@
-#Esto evita que .env termine publicado.
-.env
-__pycache__/
-*.pyc
+# Entornos virtuales
 .venv/
 venv/
 env/
-salidas/
-historial/
-resultado.py
-entradas/
-historial.json
-clientes.json
-.streamlit/secrets.toml
-__pycache__/
-*.pyc
 
+# Variables de entorno
+.env
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Herramientas de desarrollo
+.vscode/
+
+# Archivos temporales
+*.tmp
+*.temp
+*.log
+
+# Archivos generados
+*.xlsx
+*.xls
+*.csv
+
+# Historial local
+historial.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
