@@ -150,6 +150,10 @@ ETL_Pagos/
 │   └── Procesar.py
 │
 ├── src/
+│   ├── .env.example
+│   ├── __init__.py
+│   ├── database.py
+│   └── load.py
 │
 ├── .gitignore
 ├── app.py
@@ -159,7 +163,20 @@ ETL_Pagos/
 └── README.md
 ```
 
-## Descripción de los componentes
+### Descripción de los componentes
+
+- **`etl/`**: contiene la lógica principal del procesamiento y la conciliación de datos.
+- **`etl/pipeline.py`**: contiene el flujo principal del proceso ETL.
+- **`etl/resultado.py`**: contiene funciones relacionadas con la preparación y consolidación de resultados.
+- **`pages/`**: contiene las páginas de la aplicación desarrollada con Streamlit.
+- **`app.py`**: es el punto de entrada principal de la aplicación.
+- **`auth.py`**: contiene la lógica relacionada con la autenticación y protección de acceso.
+- **`usuarios.py`**: contiene información o funciones relacionadas con los usuarios.
+- **`src/database.py`**: contiene la configuración y las funciones relacionadas con la base de datos.
+- **`src/load.py`**: contiene funciones relacionadas con la carga de datos procesados.
+- **`src/.env.example`**: contiene una plantilla de variables de entorno.
+- **`requirements.txt`**: contiene las dependencias necesarias para ejecutar el proyecto.
+- **`.streamlit/config.toml`**: contiene la configuración de la aplicación Streamlit.
 
 ### Carpeta `etl`
 
